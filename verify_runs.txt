@@ -1,0 +1,17 @@
+# Runs executed by verify.sh.  One run per line, whitespace-separated columns:
+#   name     reference output <folder>/expected/<name>.out (standard output, TIME lines ignored)
+#   folder   folder that holds the scripts and expected/
+#   kind     cert (a certificate: part of the proof) or float (a floating-point probe: not part of
+#            the proof; compared with a declared tolerance, see verify_compare.py)
+#   expect   ok = exit status 0
+#   modes    comma list of quick, full
+#   command  script and arguments; run as  $PYTHON -I -O <command>  inside a copy of the folder
+# Runs are started in the order listed, two at a time, and each pair finishes before the next
+# starts.  gateC_2d takes about 17 minutes on the reference machine and runs only in full mode.
+#
+# name            folder  kind   expect  modes       command
+fh_symbol_check   cert    cert   ok      quick,full  fh_symbol_check.py
+gateB_3d          cert    cert   ok      quick,full  gateB_3d.py
+gateC_ext2d       cert    cert   ok      quick,full  gateC_ext2d.py
+ext2d_probe       float   float  ok      quick,full  ext2d_probe.py 19 100 900 10000 1000000 100000000
+gateC_2d          cert    cert   ok      full        gateC_2d.py

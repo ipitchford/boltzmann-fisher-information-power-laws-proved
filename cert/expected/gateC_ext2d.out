@@ -1,0 +1,20 @@
+== C8: q >= 901 uniformly (n >= 900); reference P_s; M = 3000 phi-pieces graded towards pi/2, 32 lambda points per octave on [2^-4, 2^24] ==
+PASS C8.0 lambda grid: nodes exact, positive, strictly increasing; ends exactly 1/16 and 2^24 897 nodes
+PASS C8.1 phi-mesh: piece lengths positive, g_{N0} lower bounds increasing and >= 1 min piece length >= 0.000000174532
+PASS C8.2 region H: Theta_lam lower bounds positive at every node 
+PASS C8.3 region H: consecutive theta-ranges overlap or touch; first starts below 1/2, last ends at pi 897 boxes; theta from 0.4778; G_(-1/2)(n) <= 1.001831; tail b in [0.49908, 0.50056]
+PASS C8.3a region H: every box, the tail box included, has finite endpoints, theta_lo <= theta_hi and b_lo <= b_hi 897 boxes
+TIME region H enclosures 4.6s
+PASS C8.4 region H (lam >= 1/16, all n >= 900): symmetrised ratio bounds r in [0.9393, 1.1372] over 129 primary boxes; min on theta in [0.4778, 0.4951], max on theta in [1.5673, 1.5817]
+TIME region H ratio 0.0s
+PASS C8.5 region G inputs: theta <= Theta(1/16) <= 2 arctan(1/4) < pi/2; A(lam) >= A(1/16) >= 1 Theta(1/16) <= 0.4900; A(1/16) >= 7.64; R in [0.63518, 0.63804]; partner b in [0.48321, 0.50056]
+PASS C8.6 region G (lam <= 1/16, all n >= 900): analytic bounds, fac > 0 r >= min(Q_lo 0.9130, b(pi-theta)/R 0.7573) = 0.7573;  r <= max(1.5 Kt r(1/2) 2.0319, Kt(r(5/2) + ...) 4.0697, (b2 + b(pi-theta))/R 0.9842) = 4.0697;  b2 <= 0.1246, C(1/16) >= 4.0453
+PASS C8.7 CLAIM: c1/C2 >= 1/8 for every n >= 900 (q >= 901), hence Lambda_b >= 2 c1/C2 > 1/4 > gamma^2/4 c1 >= 0.7573, C2 <= 4.0697, c1/C2 >= 0.1860 (needed 1/8 = 0.125, margin 1.48x); Lambda_b >= 0.3721
+PASS C8.8 cross-check: per-n enclosures (n = 900, 4000; lam = 1/4, 1, 16) meet the uniform enclosures 6 points
+PASS NEGCTRL-detected NC8a per-n Theta_lam scaled by 1.05 misses the uniform enclosure at every check point 
+PASS NEGCTRL-detected NC8b kernel multiplied by (theta/pi)^2: certified c1/C2 falls below 1/8 c1/C2 >= 0.0660 only
+PASS NEGCTRL-detected NC8c demand c1/C2 >= 0.71 (above the true value for large n): not certified certified 0.1860
+PASS NEGCTRL-detected NC8d Lemma E3 guard refuses X0 = 1/2 (1 - (1+lambda_*)/(2 X0) <= 0) factor -0.0625
+PASS NEGCTRL-detected NC8e a planted box with theta_lo > theta_hi, or with b_lo > b_hi, is rejected by C8.3a box 448 of 897, endpoints swapped
+TIME total 4.7s
+OVERALL PASS

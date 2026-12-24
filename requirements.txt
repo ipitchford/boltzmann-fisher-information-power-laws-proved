@@ -1,0 +1,7 @@
+# The versions that produced the reference outputs in cert/expected/ and float/expected/ (ENVIRONMENT.md).
+# python-flint 0.9.0 bundles FLINT 3.6.0; the certificates import only it and the standard library.
+# NumPy and SciPy are needed only by the floating-point probe float/ext2d_probe.py, which is not part of the proof.
+# verify.sh compares outputs semantically (verify_compare.py, README.md "Checking the results").
+python-flint==0.9.0
+numpy==2.4.4
+scipy==1.17.1

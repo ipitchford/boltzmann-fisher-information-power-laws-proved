@@ -1,0 +1,671 @@
+PASS C0 lambda grid: nodes exact, positive and strictly increasing; ends exactly 2^-12 and 2^14 1665 nodes
+== C0: Lambda lower bounds in 2D (d = 2, Lambda_local = 4) ==
+   s = 1/10: Lambda_R = [2.3396618 +/- 1.80e-8]   Lambda_mix(kappa=1) = n/a
+   s = 1/4: Lambda_R = [2.4908920 +/- 8.88e-9]   Lambda_mix(kappa=1) = n/a
+   s = 1/2: Lambda_R = [2.8284271 +/- 2.48e-8]   Lambda_mix(kappa=1) = [2.8284271 +/- 2.48e-8]
+   s = 3/4: Lambda_R = [3.3092808 +/- 1.36e-8]   Lambda_mix(kappa=1) = [3.1602099 +/- 1.86e-8]
+   s = 9/10: Lambda_R = [3.6925818 +/- 2.17e-8]   Lambda_mix(kappa=1) = [3.5692559 +/- 2.31e-8]
+   s = 99/100: Lambda_R = [3.9671083 +/- 3.95e-8]   Lambda_mix(kappa=1) = [3.9493925 +/- 1.29e-8]
+   s = 1: Lambda_R = [4.0000000 +/- 3e-12]   Lambda_mix(kappa=1) = [4.0000000 +/- 3e-12]
+PASS C0 PC Lambda_R(1/2) = 2 sqrt(2) (Phi(mu) = sqrt(mu) at s = 1/2) [2.828427125 +/- 2.54e-10]
+PASS C0 PC Lambda_R(1) = 4 (Phi(mu) = mu at s = 1) [4.000000000 +/- 3e-14]
+PASS C0 PC Lambda_mix(1) = 4 (K_s -> infinity as s -> 1) [4.000000000 +/- 3e-14]
+PASS C0 PC Lambda_mix(1/2) = 2 sqrt(2) (b0 = 2 R_{1/2}) [2.828427125 +/- 2.54e-10]
+== C1: positive controls ==
+PASS C1 PC q=2 (2D Rutherford, rho2 == 1/4): every box enclosure contains 1/4 c1 >= 0.24656, C2 <= 0.25346, certified c1/C2 >= 0.9728
+PASS C1 PC q=3 (n = 2, closed form): every interior box contains rho2 at both of its endpoints certified c1/C2 >= 0.6957 (unsym), 0.7567 (sym)
+== C2: R_s alone; M = 256 graded phi-pieces, 64 lambda points per octave ==
+PASS C2 R_s sym q in [8/5, 81/50]: c1/C2>=0.654020 Lambda>=3.410874 product>=2.230780 gamma^2/4<=1.361112 needed c1/C2<=0.399051 | unsym c1/C2>=0.6254 (certifies)
+TIME qbox 3.3s
+PASS C2 R_s sym q in [81/50, 41/25]: c1/C2>=0.685138 Lambda>=3.351542 product>=2.296271 gamma^2/4<=1.238554 needed c1/C2<=0.369548 | unsym c1/C2>=0.6603 (certifies)
+TIME qbox 3.4s
+PASS C2 R_s sym q in [41/25, 83/50]: c1/C2>=0.713919 Lambda>=3.297732 product>=2.354313 gamma^2/4<=1.128907 needed c1/C2<=0.342329 | unsym c1/C2>=0.6929 (certifies)
+TIME qbox 3.2s
+PASS C2 R_s sym q in [83/50, 42/25]: c1/C2>=0.740399 Lambda>=3.248726 product>=2.405355 gamma^2/4<=1.030533 needed c1/C2<=0.317212 | unsym c1/C2>=0.7231 (certifies)
+TIME qbox 3.3s
+PASS C2 R_s sym q in [42/25, 17/10]: c1/C2>=0.764407 Lambda>=3.203923 product>=2.449102 gamma^2/4<=0.942042 needed c1/C2<=0.294028 | unsym c1/C2>=0.7506 (certifies)
+TIME qbox 3.2s
+PASS C2 R_s sym q in [17/10, 43/25]: c1/C2>=0.785904 Lambda>=3.162817 product>=2.485674 gamma^2/4<=0.862245 needed c1/C2<=0.272620 | unsym c1/C2>=0.7755 (certifies)
+TIME qbox 3.2s
+PASS C2 R_s sym q in [43/25, 87/50]: c1/C2>=0.805254 Lambda>=3.124980 product>=2.516403 gamma^2/4<=0.790124 needed c1/C2<=0.252842 | unsym c1/C2>=0.7979 (certifies)
+TIME qbox 3.2s
+PASS C2 R_s sym q in [87/50, 44/25]: c1/C2>=0.818137 Lambda>=3.090046 product>=2.528083 gamma^2/4<=0.724800 needed c1/C2<=0.234560 | unsym c1/C2>=0.8179 (certifies)
+TIME qbox 3.2s
+PASS C2 R_s sym q in [44/25, 89/50]: c1/C2>=0.829767 Lambda>=3.057701 product>=2.537182 gamma^2/4<=0.665513 needed c1/C2<=0.217652 | unsym c1/C2>=0.8291 (certifies)
+TIME qbox 3.2s
+PASS C2 R_s sym q in [89/50, 9/5]: c1/C2>=0.840448 Lambda>=3.027673 product>=2.544602 gamma^2/4<=0.611605 needed c1/C2<=0.202005 | unsym c1/C2>=0.8394 (certifies)
+TIME qbox 3.2s
+PASS C2 R_s sym q in [9/5, 91/50]: c1/C2>=0.850201 Lambda>=2.999729 product>=2.550374 gamma^2/4<=0.562501 needed c1/C2<=0.187517 | unsym c1/C2>=0.8477 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [91/50, 46/25]: c1/C2>=0.859008 Lambda>=2.973663 product>=2.554401 gamma^2/4<=0.517698 needed c1/C2<=0.174095 | unsym c1/C2>=0.8532 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [46/25, 93/50]: c1/C2>=0.865502 Lambda>=2.949297 product>=2.552624 gamma^2/4<=0.476758 needed c1/C2<=0.161652 | unsym c1/C2>=0.8583 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [93/50, 47/25]: c1/C2>=0.870467 Lambda>=2.926473 product>=2.547401 gamma^2/4<=0.439292 needed c1/C2<=0.150110 | unsym c1/C2>=0.8631 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [47/25, 19/10]: c1/C2>=0.875018 Lambda>=2.905052 product>=2.541973 gamma^2/4<=0.404959 needed c1/C2<=0.139399 | unsym c1/C2>=0.8676 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [19/10, 48/25]: c1/C2>=0.879294 Lambda>=2.884912 product>=2.536687 gamma^2/4<=0.373457 needed c1/C2<=0.129452 | unsym c1/C2>=0.8719 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [48/25, 97/50]: c1/C2>=0.883323 Lambda>=2.865943 product>=2.531554 gamma^2/4<=0.344518 needed c1/C2<=0.120211 | unsym c1/C2>=0.8759 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [97/50, 49/25]: c1/C2>=0.887113 Lambda>=2.848049 product>=2.526543 gamma^2/4<=0.317905 needed c1/C2<=0.111622 | unsym c1/C2>=0.8797 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [49/25, 99/50]: c1/C2>=0.890694 Lambda>=2.831142 product>=2.521683 gamma^2/4<=0.293403 needed c1/C2<=0.103635 | unsym c1/C2>=0.8832 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [99/50, 2]: c1/C2>=0.894070 Lambda>=2.815145 product>=2.516939 gamma^2/4<=0.270825 needed c1/C2<=0.096203 | unsym c1/C2>=0.8866 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [2, 21/10]: c1/C2>=0.637374 Lambda>=2.696338 product>=1.718578 gamma^2/4<=0.250001 needed c1/C2<=0.092719 | unsym c1/C2>=0.6209 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [21/10, 11/5]: c1/C2>=0.682821 Lambda>=2.648206 product>=1.808251 gamma^2/4<=0.167356 needed c1/C2<=0.063196 | unsym c1/C2>=0.6662 (certifies)
+TIME qbox 3.2s
+PASS C2 R_s sym q in [11/5, 23/10]: c1/C2>=0.719396 Lambda>=2.609280 product>=1.877107 gamma^2/4<=0.111112 needed c1/C2<=0.042584 | unsym c1/C2>=0.7031 (certifies)
+TIME qbox 3.2s
+PASS C2 R_s sym q in [23/10, 12/5]: c1/C2>=0.735323 Lambda>=2.577184 product>=1.895063 gamma^2/4<=0.072486 needed c1/C2<=0.028126 | unsym c1/C2>=0.7332 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [12/5, 5/2]: c1/C2>=0.739622 Lambda>=2.550289 product>=1.886252 gamma^2/4<=0.045919 needed c1/C2<=0.018006 | unsym c1/C2>=0.7310 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [5/2, 13/5]: c1/C2>=0.732637 Lambda>=2.527443 product>=1.851698 gamma^2/4<=0.027778 needed c1/C2<=0.010991 | unsym c1/C2>=0.7130 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [13/5, 27/10]: c1/C2>=0.719686 Lambda>=2.507807 product>=1.804834 gamma^2/4<=0.015626 needed c1/C2<=0.006231 | unsym c1/C2>=0.6922 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [27/10, 14/5]: c1/C2>=0.704986 Lambda>=2.490757 product>=1.755950 gamma^2/4<=0.007786 needed c1/C2<=0.003126 | unsym c1/C2>=0.6700 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [14/5, 29/10]: c1/C2>=0.689124 Lambda>=2.475821 product>=1.706148 gamma^2/4<=0.003087 needed c1/C2<=0.001247 | unsym c1/C2>=0.6474 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [29/10, 3]: c1/C2>=0.673053 Lambda>=2.462634 product>=1.657484 gamma^2/4<=0.000693 needed c1/C2<=0.000282 | unsym c1/C2>=0.6248 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [3, 13/4]: c1/C2>=0.535095 Lambda>=2.394926 product>=1.281515 gamma^2/4<=0.003087 needed c1/C2<=0.001289 | unsym c1/C2>=0.4898 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [13/4, 7/2]: c1/C2>=0.514755 Lambda>=2.378832 product>=1.224517 gamma^2/4<=0.010001 needed c1/C2<=0.004204 | unsym c1/C2>=0.4582 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [7/2, 15/4]: c1/C2>=0.492545 Lambda>=2.365974 product>=1.165350 gamma^2/4<=0.018596 needed c1/C2<=0.007860 | unsym c1/C2>=0.4272 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [15/4, 4]: c1/C2>=0.470071 Lambda>=2.355483 product>=1.107245 gamma^2/4<=0.027778 needed c1/C2<=0.011793 | unsym c1/C2>=0.3982 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [4, 17/4]: c1/C2>=0.448369 Lambda>=2.346770 product>=1.052220 gamma^2/4<=0.036983 needed c1/C2<=0.015759 | unsym c1/C2>=0.3713 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [17/4, 9/2]: c1/C2>=0.427721 Lambda>=2.339426 product>=1.000623 gamma^2/4<=0.045919 needed c1/C2<=0.019629 | unsym c1/C2>=0.3468 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [9/2, 19/4]: c1/C2>=0.408075 Lambda>=2.333158 product>=0.952103 gamma^2/4<=0.054445 needed c1/C2<=0.023336 | unsym c1/C2>=0.3248 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [19/4, 5]: c1/C2>=0.390319 Lambda>=2.327748 product>=0.908566 gamma^2/4<=0.062501 needed c1/C2<=0.026850 | unsym c1/C2>=0.3051 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [5, 21/4]: c1/C2>=0.373613 Lambda>=2.323033 product>=0.867915 gamma^2/4<=0.070070 needed c1/C2<=0.030163 | unsym c1/C2>=0.2873 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [21/4, 11/2]: c1/C2>=0.358168 Lambda>=2.318890 product>=0.830552 gamma^2/4<=0.077161 needed c1/C2<=0.033275 | unsym c1/C2>=0.2712 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [11/2, 23/4]: c1/C2>=0.344010 Lambda>=2.315222 product>=0.796461 gamma^2/4<=0.083796 needed c1/C2<=0.036194 | unsym c1/C2>=0.2566 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [23/4, 6]: c1/C2>=0.330610 Lambda>=2.311953 product>=0.764356 gamma^2/4<=0.090001 needed c1/C2<=0.038929 | unsym c1/C2>=0.2434 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [6, 25/4]: c1/C2>=0.318268 Lambda>=2.309021 product>=0.734889 gamma^2/4<=0.095805 needed c1/C2<=0.041492 | unsym c1/C2>=0.2314 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [25/4, 13/2]: c1/C2>=0.306886 Lambda>=2.306378 product>=0.707797 gamma^2/4<=0.101240 needed c1/C2<=0.043896 | unsym c1/C2>=0.2204 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [13/2, 27/4]: c1/C2>=0.295961 Lambda>=2.303984 product>=0.681890 gamma^2/4<=0.106333 needed c1/C2<=0.046152 | unsym c1/C2>=0.2103 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [27/4, 7]: c1/C2>=0.285826 Lambda>=2.301804 product>=0.657916 gamma^2/4<=0.111112 needed c1/C2<=0.048272 | unsym c1/C2>=0.2010 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [7, 29/4]: c1/C2>=0.276410 Lambda>=2.299812 product>=0.635693 gamma^2/4<=0.115601 needed c1/C2<=0.050265 | unsym c1/C2>=0.1925 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [29/4, 15/2]: c1/C2>=0.267648 Lambda>=2.297986 product>=0.615053 gamma^2/4<=0.119823 needed c1/C2<=0.052143 | unsym c1/C2>=0.1846 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [15/2, 31/4]: c1/C2>=0.259482 Lambda>=2.296304 product>=0.595851 gamma^2/4<=0.123800 needed c1/C2<=0.053913 | unsym c1/C2>=0.1773 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [31/4, 8]: c1/C2>=0.251460 Lambda>=2.294751 product>=0.577040 gamma^2/4<=0.127552 needed c1/C2<=0.055584 | unsym c1/C2>=0.1705 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [8, 33/4]: c1/C2>=0.244337 Lambda>=2.293313 product>=0.560341 gamma^2/4<=0.131094 needed c1/C2<=0.057164 | unsym c1/C2>=0.1642 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [33/4, 17/2]: c1/C2>=0.237276 Lambda>=2.291977 product>=0.543831 gamma^2/4<=0.134445 needed c1/C2<=0.058659 | unsym c1/C2>=0.1584 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [17/2, 35/4]: c1/C2>=0.230639 Lambda>=2.290734 product>=0.528333 gamma^2/4<=0.137618 needed c1/C2<=0.060076 | unsym c1/C2>=0.1529 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [35/4, 9]: c1/C2>=0.224392 Lambda>=2.289573 product>=0.513762 gamma^2/4<=0.140626 needed c1/C2<=0.061420 | unsym c1/C2>=0.1477 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [9, 37/4]: c1/C2>=0.218504 Lambda>=2.288487 product>=0.500043 gamma^2/4<=0.143481 needed c1/C2<=0.062697 | unsym c1/C2>=0.1429 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [37/4, 19/2]: c1/C2>=0.212947 Lambda>=2.287469 product>=0.487110 gamma^2/4<=0.146194 needed c1/C2<=0.063911 | unsym c1/C2>=0.1383 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [19/2, 39/4]: c1/C2>=0.207696 Lambda>=2.286513 product>=0.474900 gamma^2/4<=0.148776 needed c1/C2<=0.065067 | unsym c1/C2>=0.1341 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [39/4, 10]: c1/C2>=0.202363 Lambda>=2.285613 product>=0.462525 gamma^2/4<=0.151235 needed c1/C2<=0.066169 | unsym c1/C2>=0.1300 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [10, 41/4]: c1/C2>=0.197662 Lambda>=2.284765 product>=0.451613 gamma^2/4<=0.153580 needed c1/C2<=0.067219 | unsym c1/C2>=0.1262 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [41/4, 21/2]: c1/C2>=0.192849 Lambda>=2.283964 product>=0.440460 gamma^2/4<=0.155818 needed c1/C2<=0.068223 | unsym c1/C2>=0.1227 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [21/2, 43/4]: c1/C2>=0.188621 Lambda>=2.283207 product>=0.430662 gamma^2/4<=0.157956 needed c1/C2<=0.069182 | unsym c1/C2>=0.1193 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [43/4, 11]: c1/C2>=0.184258 Lambda>=2.282489 product>=0.420567 gamma^2/4<=0.160001 needed c1/C2<=0.070099 | unsym c1/C2>=0.1160 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [11, 45/4]: c1/C2>=0.180441 Lambda>=2.281809 product>=0.411733 gamma^2/4<=0.161958 needed c1/C2<=0.070978 | unsym c1/C2>=0.1130 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [45/4, 23/2]: c1/C2>=0.176469 Lambda>=2.281162 product>=0.402554 gamma^2/4<=0.163833 needed c1/C2<=0.071820 | unsym c1/C2>=0.1101 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [23/2, 47/4]: c1/C2>=0.172682 Lambda>=2.280548 product>=0.393811 gamma^2/4<=0.165631 needed c1/C2<=0.072628 | unsym c1/C2>=0.1073 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [47/4, 12]: c1/C2>=0.169063 Lambda>=2.279963 product>=0.385459 gamma^2/4<=0.167356 needed c1/C2<=0.073403 | unsym c1/C2>=0.1046 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [12, 49/4]: c1/C2>=0.165750 Lambda>=2.279405 product>=0.377813 gamma^2/4<=0.169013 needed c1/C2<=0.074148 | unsym c1/C2>=0.1021 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [49/4, 25/2]: c1/C2>=0.162608 Lambda>=2.278872 product>=0.370563 gamma^2/4<=0.170605 needed c1/C2<=0.074864 | unsym c1/C2>=0.0997 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [25/2, 51/4]: c1/C2>=0.159427 Lambda>=2.278364 product>=0.363234 gamma^2/4<=0.172137 needed c1/C2<=0.075553 | unsym c1/C2>=0.0974 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [51/4, 13]: c1/C2>=0.156378 Lambda>=2.277878 product>=0.356210 gamma^2/4<=0.173612 needed c1/C2<=0.076217 | unsym c1/C2>=0.0952 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [13, 53/4]: c1/C2>=0.153451 Lambda>=2.277412 product>=0.349472 gamma^2/4<=0.175032 needed c1/C2<=0.076856 | unsym c1/C2>=0.0931 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [53/4, 27/2]: c1/C2>=0.150641 Lambda>=2.276966 product>=0.343004 gamma^2/4<=0.176401 needed c1/C2<=0.077472 | unsym c1/C2>=0.0911 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [27/2, 55/4]: c1/C2>=0.147939 Lambda>=2.276539 product>=0.336791 gamma^2/4<=0.177721 needed c1/C2<=0.078066 | unsym c1/C2>=0.0892 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [55/4, 14]: c1/C2>=0.145342 Lambda>=2.276128 product>=0.330818 gamma^2/4<=0.178995 needed c1/C2<=0.078640 | unsym c1/C2>=0.0873 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [14, 57/4]: c1/C2>=0.142678 Lambda>=2.275734 product>=0.324698 gamma^2/4<=0.180225 needed c1/C2<=0.079194 | unsym c1/C2>=0.0856 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [57/4, 29/2]: c1/C2>=0.140144 Lambda>=2.275355 product>=0.318878 gamma^2/4<=0.181413 needed c1/C2<=0.079730 | unsym c1/C2>=0.0839 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [29/2, 59/4]: c1/C2>=0.137829 Lambda>=2.274991 product>=0.313560 gamma^2/4<=0.182562 needed c1/C2<=0.080248 | unsym c1/C2>=0.0822 (certifies)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [59/4, 15]: c1/C2>=0.135597 Lambda>=2.274640 product>=0.308434 gamma^2/4<=0.183674 needed c1/C2<=0.080749 | unsym c1/C2>=0.0806 (does not certify)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [15, 61/4]: c1/C2>=0.133444 Lambda>=2.274302 product>=0.303492 gamma^2/4<=0.184750 needed c1/C2<=0.081234 | unsym c1/C2>=0.0791 (does not certify)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [61/4, 31/2]: c1/C2>=0.131326 Lambda>=2.273976 product>=0.298632 gamma^2/4<=0.185791 needed c1/C2<=0.081704 | unsym c1/C2>=0.0776 (does not certify)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [31/2, 63/4]: c1/C2>=0.129084 Lambda>=2.273661 product>=0.293493 gamma^2/4<=0.186800 needed c1/C2<=0.082159 | unsym c1/C2>=0.0762 (does not certify)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [63/4, 16]: c1/C2>=0.127148 Lambda>=2.273358 product>=0.289054 gamma^2/4<=0.187778 needed c1/C2<=0.082600 | unsym c1/C2>=0.0748 (does not certify)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [16, 65/4]: c1/C2>=0.125277 Lambda>=2.273065 product>=0.284764 gamma^2/4<=0.188727 needed c1/C2<=0.083028 | unsym c1/C2>=0.0735 (does not certify)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [65/4, 33/2]: c1/C2>=0.123202 Lambda>=2.272781 product>=0.280011 gamma^2/4<=0.189647 needed c1/C2<=0.083443 | unsym c1/C2>=0.0723 (does not certify)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [33/2, 67/4]: c1/C2>=0.121454 Lambda>=2.272508 product>=0.276005 gamma^2/4<=0.190540 needed c1/C2<=0.083846 | unsym c1/C2>=0.0710 (does not certify)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [67/4, 17]: c1/C2>=0.119762 Lambda>=2.272243 product>=0.272129 gamma^2/4<=0.191407 needed c1/C2<=0.084237 | unsym c1/C2>=0.0698 (does not certify)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [17, 69/4]: c1/C2>=0.117866 Lambda>=2.271986 product>=0.267789 gamma^2/4<=0.192249 needed c1/C2<=0.084617 | unsym c1/C2>=0.0687 (does not certify)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [69/4, 35/2]: c1/C2>=0.116281 Lambda>=2.271737 product>=0.264160 gamma^2/4<=0.193068 needed c1/C2<=0.084987 | unsym c1/C2>=0.0676 (does not certify)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [35/2, 71/4]: c1/C2>=0.114703 Lambda>=2.271497 product>=0.260547 gamma^2/4<=0.193863 needed c1/C2<=0.085346 | unsym c1/C2>=0.0665 (does not certify)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [71/4, 18]: c1/C2>=0.113005 Lambda>=2.271263 product>=0.256665 gamma^2/4<=0.194637 needed c1/C2<=0.085696 | unsym c1/C2>=0.0654 (does not certify)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [18, 73/4]: c1/C2>=0.111563 Lambda>=2.271037 product>=0.253364 gamma^2/4<=0.195390 needed c1/C2<=0.086036 | unsym c1/C2>=0.0644 (does not certify)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [73/4, 37/2]: c1/C2>=0.109918 Lambda>=2.270817 product>=0.249605 gamma^2/4<=0.196123 needed c1/C2<=0.086367 | unsym c1/C2>=0.0634 (does not certify)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [37/2, 75/4]: c1/C2>=0.108561 Lambda>=2.270604 product>=0.246501 gamma^2/4<=0.196836 needed c1/C2<=0.086689 | unsym c1/C2>=0.0625 (does not certify)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [75/4, 19]: c1/C2>=0.107004 Lambda>=2.270397 product>=0.242942 gamma^2/4<=0.197531 needed c1/C2<=0.087003 | unsym c1/C2>=0.0615 (does not certify)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [19, 77/4]: c1/C2>=0.105726 Lambda>=2.270196 product>=0.240020 gamma^2/4<=0.198208 needed c1/C2<=0.087309 | unsym c1/C2>=0.0606 (does not certify)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [77/4, 39/2]: c1/C2>=0.104249 Lambda>=2.270000 product>=0.236647 gamma^2/4<=0.198868 needed c1/C2<=0.087607 | unsym c1/C2>=0.0597 (does not certify)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [39/2, 79/4]: c1/C2>=0.103044 Lambda>=2.269810 product>=0.233891 gamma^2/4<=0.199512 needed c1/C2<=0.087898 | unsym c1/C2>=0.0589 (does not certify)
+TIME qbox 3.1s
+PASS C2 R_s sym q in [79/4, 20]: c1/C2>=0.101642 Lambda>=2.269625 product>=0.230689 gamma^2/4<=0.200139 needed c1/C2<=0.088182 | unsym c1/C2>=0.0581 (does not certify)
+TIME qbox 3.1s
+== C3: frontiers of the R_s-alone ranges ==
+PASS C3 R_s sym q in [79/50, 8/5]: c1/C2>=0.620557 Lambda>=3.476594 product>=2.157427 gamma^2/4<=1.498514 needed c1/C2<=0.431030
+TIME qbox 3.1s
+PASS C3 R_s sym q in [39/25, 79/50]: c1/C2>=0.584627 Lambda>=3.549757 product>=2.075284 gamma^2/4<=1.653062 needed c1/C2<=0.465683
+TIME qbox 3.1s
+PASS C3 R_s sym q in [77/50, 39/25]: c1/C2>=0.546491 Lambda>=3.631657 product>=1.984670 gamma^2/4<=1.827504 needed c1/C2<=0.503215
+TIME qbox 3.1s
+EDGE C3 R_s sym q in [38/25, 77/50]: c1/C2>=0.506291 Lambda>=3.723903 product>=1.885378 gamma^2/4<=2.025148 needed c1/C2<=0.543825  (not certified: halve the box)
+TIME qbox 3.1s
+PASS C3 R_s sym q in [153/100, 77/50]: c1/C2>=0.566955 Lambda>=3.746246 product>=2.123955 gamma^2/4<=1.923194 needed c1/C2<=0.513366
+TIME qbox 3.1s
+EDGE C3 R_s sym q in [151/100, 153/100]: c1/C2>=0.485290 Lambda>=3.774517 product>=1.831738 gamma^2/4<=2.133891 needed c1/C2<=0.565342  (not certified: halve the box)
+TIME qbox 3.1s
+PASS C3 R_s sym q in [38/25, 153/100]: c1/C2>=0.546057 Lambda>=3.797782 product>=2.073807 gamma^2/4<=2.025148 needed c1/C2<=0.533245
+TIME qbox 3.1s
+EDGE C3 R_s sym q in [3/2, 38/25]: c1/C2>=0.463994 Lambda>=3.828498 product>=1.776402 gamma^2/4<=2.250001 needed c1/C2<=0.587698  (not certified: halve the box)
+TIME qbox 3.1s
+EDGE C3 R_s sym q in [151/100, 38/25]: c1/C2>=0.524414 Lambda>=3.852760 product>=2.020441 gamma^2/4<=2.133891 needed c1/C2<=0.553861  (not certified: halve the box)
+TIME qbox 3.1s
+PASS C3 R_s sym q in [303/200, 38/25]: c1/C2>=0.556180 Lambda>=3.864583 product>=2.149406 gamma^2/4<=2.078637 needed c1/C2<=0.537869
+TIME qbox 3.1s
+EDGE C3 R_s sym q in [301/200, 303/200]: c1/C2>=0.513633 Lambda>=3.881632 product>=1.993737 gamma^2/4<=2.190987 needed c1/C2<=0.564450  (not certified: halve the box)
+TIME qbox 3.1s
+EDGE C3 R_s sym q in [151/100, 303/200]: c1/C2>=0.545129 Lambda>=3.893712 product>=2.122576 gamma^2/4<=2.133891 needed c1/C2<=0.548036  (not certified: halve the box)
+TIME qbox 3.1s
+PASS C3 R_s sym q in [121/80, 303/200]: c1/C2>=0.561378 Lambda>=3.899675 product>=2.189192 gamma^2/4<=2.106039 needed c1/C2<=0.540055
+TIME qbox 3.1s
+EDGE C3 R_s sym q in [603/400, 121/80]: c1/C2>=0.539821 Lambda>=3.908649 product>=2.109974 gamma^2/4<=2.162204 needed c1/C2<=0.553185  (not certified: halve the box)
+TIME qbox 3.1s
+PASS C3 R_s sym q in [151/100, 121/80]: c1/C2>=0.555795 Lambda>=3.914677 product>=2.175760 gamma^2/4<=2.133891 needed c1/C2<=0.545100
+TIME qbox 3.1s
+EDGE C3 R_s sym q in [301/200, 151/100]: c1/C2>=0.534211 Lambda>=3.923843 product>=2.096163 gamma^2/4<=2.190987 needed c1/C2<=0.558378  (not certified: halve the box)
+TIME qbox 3.1s
+PASS C3 R_s sym q in [603/400, 151/100]: c1/C2>=0.550462 Lambda>=3.929937 product>=2.163282 gamma^2/4<=2.162204 needed c1/C2<=0.550188
+TIME qbox 3.1s
+EDGE C3 R_s sym q in [601/400, 603/400]: c1/C2>=0.528567 Lambda>=3.939300 product>=2.082185 gamma^2/4<=2.220249 needed c1/C2<=0.563615  (not certified: halve the box)
+TIME qbox 3.1s
+EDGE C3 R_s sym q in [301/200, 603/400]: c1/C2>=0.544811 Lambda>=3.945461 product>=2.149531 gamma^2/4<=2.190987 needed c1/C2<=0.555319  (not certified: halve the box)
+TIME qbox 3.1s
+PASS C3 R_s sym q in [241/160, 603/400]: c1/C2>=0.552885 Lambda>=3.948522 product>=2.183079 gamma^2/4<=2.176536 needed c1/C2<=0.551228
+TIME qbox 3.1s
+EDGE C3 R_s sym q in [1203/800, 241/160]: c1/C2>=0.541952 Lambda>=3.953324 product>=2.142513 gamma^2/4<=2.205557 needed c1/C2<=0.557900  (not certified: halve the box)
+TIME qbox 3.1s
+EDGE C3 R_s sym q in [301/200, 241/160]: c1/C2>=0.550191 Lambda>=3.956401 product>=2.176777 gamma^2/4<=2.190987 needed c1/C2<=0.553783  (not certified: halve the box)
+TIME qbox 3.1s
+PASS C3 R_s sym q in [2409/1600, 241/160]: c1/C2>=0.554395 Lambda>=3.957935 product>=2.194261 gamma^2/4<=2.183746 needed c1/C2<=0.551739
+TIME qbox 3.1s
+EDGE C3 R_s sym q in [2407/1600, 2409/1600]: c1/C2>=0.548841 Lambda>=3.960367 product>=2.173613 gamma^2/4<=2.198257 needed c1/C2<=0.555064  (not certified: halve the box)
+TIME qbox 3.1s
+PASS C3 R_s sym q in [301/200, 2409/1600]: c1/C2>=0.553044 Lambda>=3.961905 product>=2.191110 gamma^2/4<=2.190987 needed c1/C2<=0.553014
+TIME qbox 3.1s
+EDGE C3 R_s sym q in [1203/800, 301/200]: c1/C2>=0.547326 Lambda>=3.964350 product>=2.169795 gamma^2/4<=2.205557 needed c1/C2<=0.556348  (not certified: halve the box)
+TIME qbox 3.1s
+EDGE C3 R_s sym q in [2407/1600, 301/200]: c1/C2>=0.551691 Lambda>=3.965892 product>=2.187950 gamma^2/4<=2.198257 needed c1/C2<=0.554291  (not certified: halve the box)
+TIME qbox 3.1s
+PASS C3 R_s sym q in [963/640, 301/200]: c1/C2>=0.553881 Lambda>=3.966662 product>=2.197061 gamma^2/4<=2.194618 needed c1/C2<=0.553266
+TIME qbox 3.1s
+EDGE C3 R_s sym q in [4813/3200, 963/640]: c1/C2>=0.551014 Lambda>=3.967892 product>=2.186367 gamma^2/4<=2.201903 needed c1/C2<=0.554930  (not certified: halve the box)
+TIME qbox 3.1s
+EDGE C3 R_s sym q in [2407/1600, 963/640]: c1/C2>=0.553204 Lambda>=3.968663 product>=2.195483 gamma^2/4<=2.198257 needed c1/C2<=0.553904  (not certified: halve the box)
+TIME qbox 3.1s
+PASS C3 R_s sym q in [20, 81/4]: c1/C2>=0.100504 Lambda>=2.269445 product>=0.228088 gamma^2/4<=0.200751 needed c1/C2<=0.088458
+TIME qbox 3.1s
+PASS C3 R_s sym q in [81/4, 41/2]: c1/C2>=0.099170 Lambda>=2.269269 product>=0.225044 gamma^2/4<=0.201348 needed c1/C2<=0.088729
+TIME qbox 3.1s
+PASS C3 R_s sym q in [41/2, 83/4]: c1/C2>=0.098094 Lambda>=2.269099 product>=0.222585 gamma^2/4<=0.201931 needed c1/C2<=0.088992
+TIME qbox 3.1s
+PASS C3 R_s sym q in [83/4, 21]: c1/C2>=0.096824 Lambda>=2.268932 product>=0.219687 gamma^2/4<=0.202501 needed c1/C2<=0.089250
+TIME qbox 3.1s
+PASS C3 R_s sym q in [21, 85/4]: c1/C2>=0.095746 Lambda>=2.268770 product>=0.217226 gamma^2/4<=0.203056 needed c1/C2<=0.089501
+TIME qbox 3.1s
+PASS C3 R_s sym q in [85/4, 43/2]: c1/C2>=0.094595 Lambda>=2.268612 product>=0.214599 gamma^2/4<=0.203600 needed c1/C2<=0.089747
+TIME qbox 3.1s
+PASS C3 R_s sym q in [43/2, 87/4]: c1/C2>=0.093413 Lambda>=2.268458 product>=0.211905 gamma^2/4<=0.204130 needed c1/C2<=0.089987
+TIME qbox 3.1s
+PASS C3 R_s sym q in [87/4, 22]: c1/C2>=0.092473 Lambda>=2.268308 product>=0.209759 gamma^2/4<=0.204649 needed c1/C2<=0.090221
+TIME qbox 3.1s
+PASS C3 R_s sym q in [22, 89/4]: c1/C2>=0.091345 Lambda>=2.268161 product>=0.207187 gamma^2/4<=0.205156 needed c1/C2<=0.090451
+TIME qbox 3.1s
+EDGE C3 R_s sym q in [89/4, 45/2]: c1/C2>=0.090427 Lambda>=2.268018 product>=0.205090 gamma^2/4<=0.205652 needed c1/C2<=0.090675  (not certified: halve the box)
+TIME qbox 3.1s
+PASS C3 R_s sym q in [89/4, 179/8]: c1/C2>=0.091856 Lambda>=2.271368 product>=0.208639 gamma^2/4<=0.205406 needed c1/C2<=0.090433
+TIME qbox 3.1s
+EDGE C3 R_s sym q in [179/8, 181/8]: c1/C2>=0.089911 Lambda>=2.267948 product>=0.203914 gamma^2/4<=0.205896 needed c1/C2<=0.090785  (not certified: halve the box)
+TIME qbox 3.1s
+PASS C3 R_s sym q in [179/8, 45/2]: c1/C2>=0.091297 Lambda>=2.271277 product>=0.207361 gamma^2/4<=0.205652 needed c1/C2<=0.090545
+TIME qbox 3.1s
+EDGE C3 R_s sym q in [45/2, 91/4]: c1/C2>=0.089375 Lambda>=2.267878 product>=0.202692 gamma^2/4<=0.206137 needed c1/C2<=0.090895  (not certified: halve the box)
+TIME qbox 3.1s
+PASS C3 R_s sym q in [45/2, 181/8]: c1/C2>=0.090744 Lambda>=2.271188 product>=0.206098 gamma^2/4<=0.205896 needed c1/C2<=0.090656
+TIME qbox 3.1s
+EDGE C3 R_s sym q in [181/8, 183/8]: c1/C2>=0.088845 Lambda>=2.267810 product>=0.201485 gamma^2/4<=0.206376 needed c1/C2<=0.091003  (not certified: halve the box)
+TIME qbox 3.1s
+EDGE C3 R_s sym q in [181/8, 91/4]: c1/C2>=0.090198 Lambda>=2.271100 product>=0.204850 gamma^2/4<=0.206137 needed c1/C2<=0.090766  (not certified: halve the box)
+TIME qbox 3.1s
+PASS C3 R_s sym q in [181/8, 363/16]: c1/C2>=0.090885 Lambda>=2.272676 product>=0.206552 gamma^2/4<=0.206017 needed c1/C2<=0.090650
+TIME qbox 3.1s
+EDGE C3 R_s sym q in [363/16, 365/16]: c1/C2>=0.089928 Lambda>=2.271057 product>=0.204231 gamma^2/4<=0.206257 needed c1/C2<=0.090820  (not certified: halve the box)
+TIME qbox 3.1s
+EDGE C3 R_s sym q in [363/16, 91/4]: c1/C2>=0.090610 Lambda>=2.272628 product>=0.205923 gamma^2/4<=0.206137 needed c1/C2<=0.090705  (not certified: halve the box)
+TIME qbox 3.1s
+PASS C3 R_s sym q in [363/16, 727/32]: c1/C2>=0.090954 Lambda>=2.273487 product>=0.206783 gamma^2/4<=0.206077 needed c1/C2<=0.090644
+TIME qbox 3.1s
+EDGE C3 R_s sym q in [727/32, 729/32]: c1/C2>=0.090473 Lambda>=2.272604 product>=0.205610 gamma^2/4<=0.206197 needed c1/C2<=0.090732  (not certified: halve the box)
+TIME qbox 3.1s
+PASS C3 R_s sym q in [727/32, 91/4]: c1/C2>=0.090816 Lambda>=2.273462 product>=0.206467 gamma^2/4<=0.206137 needed c1/C2<=0.090671
+TIME qbox 3.1s
+EDGE C3 R_s sym q in [91/4, 365/16]: c1/C2>=0.090337 Lambda>=2.272580 product>=0.205298 gamma^2/4<=0.206257 needed c1/C2<=0.090759  (not certified: halve the box)
+TIME qbox 3.1s
+EDGE C3 R_s sym q in [91/4, 729/32]: c1/C2>=0.090679 Lambda>=2.273437 product>=0.206153 gamma^2/4<=0.206197 needed c1/C2<=0.090699  (not certified: halve the box)
+TIME qbox 3.1s
+PASS C3 R_s sym q in [91/4, 1457/64]: c1/C2>=0.090850 Lambda>=2.273866 product>=0.206581 gamma^2/4<=0.206167 needed c1/C2<=0.090668
+TIME qbox 3.1s
+EDGE C3 R_s sym q in [1457/64, 1459/64]: c1/C2>=0.090610 Lambda>=2.273424 product>=0.205996 gamma^2/4<=0.206227 needed c1/C2<=0.090712  (not certified: halve the box)
+TIME qbox 3.1s
+PASS C3 R_s sym q in [1457/64, 729/32]: c1/C2>=0.090781 Lambda>=2.273853 product>=0.206424 gamma^2/4<=0.206197 needed c1/C2<=0.090682
+TIME qbox 3.1s
+EDGE C3 R_s sym q in [729/32, 365/16]: c1/C2>=0.090542 Lambda>=2.273412 product>=0.205839 gamma^2/4<=0.206257 needed c1/C2<=0.090726  (not certified: halve the box)
+TIME qbox 3.1s
+PASS C3 R_s sym q in [729/32, 1459/64]: c1/C2>=0.090713 Lambda>=2.273840 product>=0.206266 gamma^2/4<=0.206227 needed c1/C2<=0.090696
+TIME qbox 3.1s
+EDGE C3 R_s sym q in [1459/64, 1461/64]: c1/C2>=0.090473 Lambda>=2.273399 product>=0.205682 gamma^2/4<=0.206287 needed c1/C2<=0.090740  (not certified: halve the box)
+TIME qbox 3.1s
+EDGE C3 R_s sym q in [1459/64, 365/16]: c1/C2>=0.090644 Lambda>=2.273827 product>=0.206109 gamma^2/4<=0.206257 needed c1/C2<=0.090709  (not certified: halve the box)
+TIME qbox 3.1s
+PASS C3 R_s unsym q in [79/50, 8/5]: c1/C2>=0.588169 Lambda>=3.476594 product>=2.044827 gamma^2/4<=1.498514 needed c1/C2<=0.431030
+TIME qbox 3.2s
+PASS C3 R_s unsym q in [39/25, 79/50]: c1/C2>=0.548719 Lambda>=3.549757 product>=1.947821 gamma^2/4<=1.653062 needed c1/C2<=0.465683
+TIME qbox 3.1s
+PASS C3 R_s unsym q in [77/50, 39/25]: c1/C2>=0.507267 Lambda>=3.631657 product>=1.842223 gamma^2/4<=1.827504 needed c1/C2<=0.503215
+TIME qbox 3.1s
+EDGE C3 R_s unsym q in [38/25, 77/50]: c1/C2>=0.464080 Lambda>=3.723903 product>=1.728189 gamma^2/4<=2.025148 needed c1/C2<=0.543825  (not certified: halve the box)
+TIME qbox 3.1s
+PASS C3 R_s unsym q in [153/100, 77/50]: c1/C2>=0.516662 Lambda>=3.746246 product>=1.935544 gamma^2/4<=1.923194 needed c1/C2<=0.513366
+TIME qbox 3.1s
+EDGE C3 R_s unsym q in [151/100, 153/100]: c1/C2>=0.441942 Lambda>=3.774517 product>=1.668119 gamma^2/4<=2.133891 needed c1/C2<=0.565342  (not certified: halve the box)
+TIME qbox 3.1s
+EDGE C3 R_s unsym q in [38/25, 153/100]: c1/C2>=0.494151 Lambda>=3.797782 product>=1.876681 gamma^2/4<=2.025148 needed c1/C2<=0.533245  (not certified: halve the box)
+TIME qbox 3.1s
+PASS C3 R_s unsym q in [61/40, 153/100]: c1/C2>=0.521283 Lambda>=3.809128 product>=1.985636 gamma^2/4<=1.973357 needed c1/C2<=0.518060
+TIME qbox 3.1s
+EDGE C3 R_s unsym q in [303/200, 61/40]: c1/C2>=0.482742 Lambda>=3.824822 product>=1.846404 gamma^2/4<=2.078637 needed c1/C2<=0.543460  (not certified: halve the box)
+TIME qbox 3.1s
+EDGE C3 R_s unsym q in [38/25, 61/40]: c1/C2>=0.509786 Lambda>=3.836401 product>=1.955744 gamma^2/4<=2.025148 needed c1/C2<=0.527877  (not certified: halve the box)
+TIME qbox 3.1s
+PASS C3 R_s unsym q in [609/400, 61/40]: c1/C2>=0.523572 Lambda>=3.842119 product>=2.011628 gamma^2/4<=1.999045 needed c1/C2<=0.520298
+TIME qbox 3.1s
+EDGE C3 R_s unsym q in [607/400, 609/400]: c1/C2>=0.503996 Lambda>=3.850376 product>=1.940577 gamma^2/4<=2.051676 needed c1/C2<=0.532851  (not certified: halve the box)
+TIME qbox 3.1s
+EDGE C3 R_s unsym q in [38/25, 609/400]: c1/C2>=0.517761 Lambda>=3.856153 product>=1.996568 gamma^2/4<=2.025148 needed c1/C2<=0.525174  (not certified: halve the box)
+TIME qbox 3.1s
+PASS C3 R_s unsym q in [1217/800, 609/400]: c1/C2>=0.524711 Lambda>=3.859023 product>=2.024872 gamma^2/4<=2.012044 needed c1/C2<=0.521387
+TIME qbox 3.1s
+EDGE C3 R_s unsym q in [243/160, 1217/800]: c1/C2>=0.514845 Lambda>=3.863257 product>=1.988981 gamma^2/4<=2.038359 needed c1/C2<=0.527627  (not certified: halve the box)
+TIME qbox 3.1s
+EDGE C3 R_s unsym q in [38/25, 1217/800]: c1/C2>=0.521789 Lambda>=3.866142 product>=2.017314 gamma^2/4<=2.025148 needed c1/C2<=0.523817  (not certified: halve the box)
+TIME qbox 3.1s
+PASS C3 R_s unsym q in [2433/1600, 1217/800]: c1/C2>=0.525278 Lambda>=3.867580 product>=2.031558 gamma^2/4<=2.018583 needed c1/C2<=0.521924
+TIME qbox 3.1s
+EDGE C3 R_s unsym q in [2431/1600, 2433/1600]: c1/C2>=0.520326 Lambda>=3.869723 product>=2.013520 gamma^2/4<=2.031740 needed c1/C2<=0.525035  (not certified: halve the box)
+TIME qbox 3.1s
+PASS C3 R_s unsym q in [38/25, 2433/1600]: c1/C2>=0.523814 Lambda>=3.871165 product>=2.027772 gamma^2/4<=2.025148 needed c1/C2<=0.523137
+TIME qbox 3.1s
+EDGE C3 R_s unsym q in [243/160, 38/25]: c1/C2>=0.518861 Lambda>=3.873320 product>=2.009717 gamma^2/4<=2.038359 needed c1/C2<=0.526257  (not certified: halve the box)
+TIME qbox 3.2s
+EDGE C3 R_s unsym q in [2431/1600, 38/25]: c1/C2>=0.522348 Lambda>=3.874765 product>=2.023976 gamma^2/4<=2.031740 needed c1/C2<=0.524352  (not certified: halve the box)
+TIME qbox 3.1s
+PASS C3 R_s unsym q in [4863/3200, 38/25]: c1/C2>=0.524095 Lambda>=3.875487 product>=2.031125 gamma^2/4<=2.028441 needed c1/C2<=0.523403
+TIME qbox 3.1s
+EDGE C3 R_s unsym q in [4861/3200, 4863/3200]: c1/C2>=0.521614 Lambda>=3.876571 product>=2.022074 gamma^2/4<=2.035046 needed c1/C2<=0.524961  (not certified: halve the box)
+TIME qbox 3.1s
+EDGE C3 R_s unsym q in [2431/1600, 4863/3200]: c1/C2>=0.523361 Lambda>=3.877294 product>=2.029225 gamma^2/4<=2.031740 needed c1/C2<=0.524010  (not certified: halve the box)
+TIME qbox 3.1s
+EDGE C3 R_s unsym q in [59/4, 15]: c1/C2>=0.080679 Lambda>=2.274640 product>=0.183517 gamma^2/4<=0.183674 needed c1/C2<=0.080749  (not certified: halve the box)
+TIME qbox 3.1s
+PASS C3 R_s unsym q in [59/4, 119/8]: c1/C2>=0.082639 Lambda>=2.279856 product>=0.188405 gamma^2/4<=0.183123 needed c1/C2<=0.080322
+TIME qbox 3.1s
+EDGE C3 R_s unsym q in [119/8, 121/8]: c1/C2>=0.079910 Lambda>=2.274469 product>=0.181753 gamma^2/4<=0.184216 needed c1/C2<=0.080993  (not certified: halve the box)
+TIME qbox 3.1s
+PASS C3 R_s unsym q in [119/8, 15]: c1/C2>=0.081832 Lambda>=2.279637 product>=0.186548 gamma^2/4<=0.183674 needed c1/C2<=0.080572
+TIME qbox 3.1s
+EDGE C3 R_s unsym q in [15, 61/4]: c1/C2>=0.079154 Lambda>=2.274302 product>=0.180021 gamma^2/4<=0.184750 needed c1/C2<=0.081234  (not certified: halve the box)
+TIME qbox 3.1s
+PASS C3 R_s unsym q in [15, 121/8]: c1/C2>=0.081041 Lambda>=2.279423 product>=0.184727 gamma^2/4<=0.184216 needed c1/C2<=0.080817
+TIME qbox 3.1s
+EDGE C3 R_s unsym q in [121/8, 123/8]: c1/C2>=0.078413 Lambda>=2.274137 product>=0.178322 gamma^2/4<=0.185275 needed c1/C2<=0.081471  (not certified: halve the box)
+TIME qbox 3.1s
+EDGE C3 R_s unsym q in [121/8, 61/4]: c1/C2>=0.080264 Lambda>=2.279212 product>=0.182940 gamma^2/4<=0.184750 needed c1/C2<=0.081059  (not certified: halve the box)
+TIME qbox 3.2s
+PASS C3 R_s unsym q in [121/8, 243/16]: c1/C2>=0.081211 Lambda>=2.281758 product>=0.185305 gamma^2/4<=0.184484 needed c1/C2<=0.080852
+TIME qbox 3.3s
+EDGE C3 R_s unsym q in [243/16, 245/16]: c1/C2>=0.079881 Lambda>=2.279108 product>=0.182059 gamma^2/4<=0.185013 needed c1/C2<=0.081178  (not certified: halve the box)
+TIME qbox 3.3s
+EDGE C3 R_s unsym q in [243/16, 61/4]: c1/C2>=0.080820 Lambda>=2.281642 product>=0.184402 gamma^2/4<=0.184750 needed c1/C2<=0.080972  (not certified: halve the box)
+TIME qbox 3.3s
+PASS C3 R_s unsym q in [243/16, 487/32]: c1/C2>=0.081294 Lambda>=2.282857 product>=0.185583 gamma^2/4<=0.184617 needed c1/C2<=0.080871
+TIME qbox 3.3s
+EDGE C3 R_s unsym q in [487/32, 489/32]: c1/C2>=0.080625 Lambda>=2.281585 product>=0.183954 gamma^2/4<=0.184882 needed c1/C2<=0.081032  (not certified: halve the box)
+TIME qbox 3.2s
+PASS C3 R_s unsym q in [487/32, 61/4]: c1/C2>=0.081097 Lambda>=2.282797 product>=0.185129 gamma^2/4<=0.184750 needed c1/C2<=0.080932
+TIME qbox 3.1s
+EDGE C3 R_s unsym q in [61/4, 245/16]: c1/C2>=0.080431 Lambda>=2.281528 product>=0.183507 gamma^2/4<=0.185013 needed c1/C2<=0.081092  (not certified: halve the box)
+TIME qbox 3.2s
+EDGE C3 R_s unsym q in [61/4, 489/32]: c1/C2>=0.080902 Lambda>=2.282737 product>=0.184678 gamma^2/4<=0.184882 needed c1/C2<=0.080991  (not certified: halve the box)
+TIME qbox 3.2s
+PASS C3 R_s unsym q in [61/4, 977/64]: c1/C2>=0.081138 Lambda>=2.283397 product>=0.185271 gamma^2/4<=0.184816 needed c1/C2<=0.080939
+TIME qbox 3.1s
+EDGE C3 R_s unsym q in [977/64, 979/64]: c1/C2>=0.080804 Lambda>=2.282707 product>=0.184453 gamma^2/4<=0.184947 needed c1/C2<=0.081021  (not certified: halve the box)
+TIME qbox 3.2s
+PASS C3 R_s unsym q in [977/64, 489/32]: c1/C2>=0.081040 Lambda>=2.283366 product>=0.185044 gamma^2/4<=0.184882 needed c1/C2<=0.080969
+TIME qbox 3.1s
+EDGE C3 R_s unsym q in [489/32, 245/16]: c1/C2>=0.080707 Lambda>=2.282678 product>=0.184228 gamma^2/4<=0.185013 needed c1/C2<=0.081051  (not certified: halve the box)
+TIME qbox 3.1s
+EDGE C3 R_s unsym q in [489/32, 979/64]: c1/C2>=0.080942 Lambda>=2.283336 product>=0.184818 gamma^2/4<=0.184947 needed c1/C2<=0.080999  (not certified: halve the box)
+TIME qbox 3.1s
+PASS C2/C3 R_s alone, symmetrised (ISV (1.7)): contiguous certified q-range [963/640, 1459/64] = [1.50469, 22.7969]; min certified c1/C2 on core boxes 0.1016
+INFO R_s alone, pointwise (unsym): certified q-range [4863/3200, 489/32] = [1.51969, 15.2812]
+== C4: mixture b0 = R_s + R_{1/2} (kappa = 1), pointwise comparison, q in [3/2, 8/5] ==
+PASS C4 mix unsym q in [3/2, 301/200]: c1/C2>=0.859174 Lambda>=3.938251 product>=3.383645 gamma^2/4<=2.250001 needed c1/C2<=0.571320 
+TIME qbox 3.1s
+PASS C4 mix unsym q in [301/200, 151/100]: c1/C2>=0.871768 Lambda>=3.891172 product>=3.392203 gamma^2/4<=2.190987 needed c1/C2<=0.563066 
+TIME qbox 3.1s
+PASS C4 mix unsym q in [151/100, 303/200]: c1/C2>=0.875400 Lambda>=3.846627 product>=3.367337 gamma^2/4<=2.133891 needed c1/C2<=0.554744 
+TIME qbox 3.1s
+PASS C4 mix unsym q in [303/200, 38/25]: c1/C2>=0.877004 Lambda>=3.804444 product>=3.336513 gamma^2/4<=2.078637 needed c1/C2<=0.546371 
+TIME qbox 3.1s
+PASS C4 mix unsym q in [38/25, 61/40]: c1/C2>=0.878595 Lambda>=3.764457 product>=3.307434 gamma^2/4<=2.025148 needed c1/C2<=0.537966 
+TIME qbox 3.1s
+PASS C4 mix unsym q in [61/40, 153/100]: c1/C2>=0.877584 Lambda>=3.726525 product>=3.270341 gamma^2/4<=1.973357 needed c1/C2<=0.529544 
+TIME qbox 3.1s
+PASS C4 mix unsym q in [153/100, 307/200]: c1/C2>=0.863464 Lambda>=3.690516 product>=3.186628 gamma^2/4<=1.923194 needed c1/C2<=0.521118 
+TIME qbox 3.1s
+PASS C4 mix unsym q in [307/200, 77/50]: c1/C2>=0.846658 Lambda>=3.656304 product>=3.095642 gamma^2/4<=1.874597 needed c1/C2<=0.512703 
+TIME qbox 3.1s
+PASS C4 mix unsym q in [77/50, 309/200]: c1/C2>=0.830695 Lambda>=3.623775 product>=3.010254 gamma^2/4<=1.827504 needed c1/C2<=0.504310 
+TIME qbox 3.1s
+PASS C4 mix unsym q in [309/200, 31/20]: c1/C2>=0.815521 Lambda>=3.592823 product>=2.930025 gamma^2/4<=1.781858 needed c1/C2<=0.495950 
+TIME qbox 3.1s
+PASS C4 mix unsym q in [31/20, 311/200]: c1/C2>=0.801088 Lambda>=3.563351 product>=2.854560 gamma^2/4<=1.737604 needed c1/C2<=0.487632 
+TIME qbox 3.1s
+PASS C4 mix unsym q in [311/200, 39/25]: c1/C2>=0.787351 Lambda>=3.535267 product>=2.783499 gamma^2/4<=1.694688 needed c1/C2<=0.479367 
+TIME qbox 3.1s
+PASS C4 mix unsym q in [39/25, 313/200]: c1/C2>=0.774269 Lambda>=3.508487 product>=2.716516 gamma^2/4<=1.653062 needed c1/C2<=0.471161 
+TIME qbox 3.1s
+PASS C4 mix unsym q in [313/200, 157/100]: c1/C2>=0.761804 Lambda>=3.482934 product>=2.653313 gamma^2/4<=1.612676 needed c1/C2<=0.463022 
+TIME qbox 3.1s
+PASS C4 mix unsym q in [157/100, 63/40]: c1/C2>=0.749919 Lambda>=3.458535 product>=2.593622 gamma^2/4<=1.573485 needed c1/C2<=0.454957 
+TIME qbox 3.1s
+PASS C4 mix unsym q in [63/40, 79/50]: c1/C2>=0.738582 Lambda>=3.435223 product>=2.537194 gamma^2/4<=1.535445 needed c1/C2<=0.446971 
+TIME qbox 3.1s
+PASS C4 mix unsym q in [79/50, 317/200]: c1/C2>=0.727761 Lambda>=3.412934 product>=2.483803 gamma^2/4<=1.498514 needed c1/C2<=0.439069 
+TIME qbox 3.1s
+PASS C4 mix unsym q in [317/200, 159/100]: c1/C2>=0.717430 Lambda>=3.391612 product>=2.433245 gamma^2/4<=1.462653 needed c1/C2<=0.431256 
+TIME qbox 3.1s
+PASS C4 mix unsym q in [159/100, 319/200]: c1/C2>=0.707560 Lambda>=3.371201 product>=2.385328 gamma^2/4<=1.427823 needed c1/C2<=0.423536 
+TIME qbox 3.1s
+PASS C4 mix unsym q in [319/200, 8/5]: c1/C2>=0.698127 Lambda>=3.351652 product>=2.339880 gamma^2/4<=1.393988 needed c1/C2<=0.415911 
+TIME qbox 3.1s
+PASS C4 mixture certifies every q in (3/2, 8/5] (box [3/2, 151/100] includes the limit s = 1) min certified c1/C2 0.6981
+== C6: periodised reference P_s (kernel of (-Delta)^s on S^1, Lambda >= 2^(1+s)), symmetrised comparison ==
+PASS C6 PC s = 1/2: P_{1/2}(theta) = 1/(4 sin^2(theta/2)) at theta = 7/10 (Hurwitz-zeta evaluation) [1.00000000000 +/- 3e-17]
+PASS C6 P_s sym q in [20, 22]: c1/C2>=0.624093 Lambda>=2.033280 product>=1.268956 gamma^2/4<=0.204649 needed c1/C2<=0.100650
+TIME qbox 3.4s
+PASS C6 P_s sym q in [22, 24]: c1/C2>=0.640632 Lambda>=2.030365 product>=1.300718 gamma^2/4<=0.208413 needed c1/C2<=0.102648
+TIME qbox 3.4s
+PASS C6 P_s sym q in [24, 26]: c1/C2>=0.653929 Lambda>=2.027918 product>=1.326115 gamma^2/4<=0.211601 needed c1/C2<=0.104344
+TIME qbox 3.4s
+PASS C6 P_s sym q in [26, 28]: c1/C2>=0.665275 Lambda>=2.025837 product>=1.347740 gamma^2/4<=0.214335 needed c1/C2<=0.105801
+TIME qbox 3.4s
+PASS C6 P_s sym q in [28, 30]: c1/C2>=0.674503 Lambda>=2.024045 product>=1.365224 gamma^2/4<=0.216707 needed c1/C2<=0.107066
+TIME qbox 3.4s
+PASS C6 P_s sym q in [30, 32]: c1/C2>=0.682458 Lambda>=2.022485 product>=1.380262 gamma^2/4<=0.218783 needed c1/C2<=0.108176
+TIME qbox 3.4s
+PASS C6 P_s sym q in [32, 36]: c1/C2>=0.552096 Lambda>=2.019902 product>=1.115181 gamma^2/4<=0.222245 needed c1/C2<=0.110028
+TIME qbox 3.4s
+PASS C6 P_s sym q in [36, 40]: c1/C2>=0.575508 Lambda>=2.017852 product>=1.161291 gamma^2/4<=0.225017 needed c1/C2<=0.111513
+TIME qbox 3.4s
+PASS C6 P_s sym q in [40, 44]: c1/C2>=0.594483 Lambda>=2.016184 product>=1.198588 gamma^2/4<=0.227286 needed c1/C2<=0.112731
+TIME qbox 3.4s
+PASS C6 P_s sym q in [44, 48]: c1/C2>=0.609737 Lambda>=2.014802 product>=1.228500 gamma^2/4<=0.229177 needed c1/C2<=0.113747
+TIME qbox 3.4s
+PASS C6 P_s sym q in [48, 52]: c1/C2>=0.622320 Lambda>=2.013637 product>=1.253128 gamma^2/4<=0.230777 needed c1/C2<=0.114607
+TIME qbox 3.4s
+PASS C6 P_s sym q in [52, 56]: c1/C2>=0.632789 Lambda>=2.012642 product>=1.273578 gamma^2/4<=0.232149 needed c1/C2<=0.115346
+TIME qbox 3.5s
+PASS C6 P_s sym q in [56, 60]: c1/C2>=0.641525 Lambda>=2.011782 product>=1.290609 gamma^2/4<=0.233339 needed c1/C2<=0.115986
+TIME qbox 3.4s
+PASS C6 P_s sym q in [60, 64]: c1/C2>=0.649142 Lambda>=2.011032 product>=1.305446 gamma^2/4<=0.234379 needed c1/C2<=0.116547
+TIME qbox 3.4s
+PASS C6 P_s sym q in [64, 72]: c1/C2>=0.526625 Lambda>=2.009786 product>=1.058404 gamma^2/4<=0.236114 needed c1/C2<=0.117483
+TIME qbox 3.5s
+PASS C6 P_s sym q in [72, 80]: c1/C2>=0.549142 Lambda>=2.008793 product>=1.103113 gamma^2/4<=0.237503 needed c1/C2<=0.118232
+TIME qbox 3.4s
+PASS C6 P_s sym q in [80, 88]: c1/C2>=0.566937 Lambda>=2.007983 product>=1.138400 gamma^2/4<=0.238638 needed c1/C2<=0.118845
+TIME qbox 3.5s
+PASS C6 P_s sym q in [88, 96]: c1/C2>=0.581677 Lambda>=2.007309 product>=1.167606 gamma^2/4<=0.239585 needed c1/C2<=0.119357
+TIME qbox 3.4s
+PASS C6 P_s sym q in [96, 104]: c1/C2>=0.594094 Lambda>=2.006740 product>=1.192194 gamma^2/4<=0.240386 needed c1/C2<=0.119790
+TIME qbox 3.6s
+PASS C6 P_s sym q in [104, 112]: c1/C2>=0.604705 Lambda>=2.006254 product>=1.213192 gamma^2/4<=0.241073 needed c1/C2<=0.120161
+TIME qbox 3.6s
+PASS C6 P_s sym q in [112, 120]: c1/C2>=0.613683 Lambda>=2.005833 product>=1.230946 gamma^2/4<=0.241668 needed c1/C2<=0.120483
+TIME qbox 3.6s
+PASS C6 P_s sym q in [120, 128]: c1/C2>=0.621456 Lambda>=2.005465 product>=1.246309 gamma^2/4<=0.242188 needed c1/C2<=0.120764
+TIME qbox 3.6s
+PASS C6 P_s sym q in [128, 144]: c1/C2>=0.503981 Lambda>=2.004853 product>=1.010409 gamma^2/4<=0.243056 needed c1/C2<=0.121234
+TIME qbox 3.6s
+PASS C6 P_s sym q in [144, 160]: c1/C2>=0.525760 Lambda>=2.004364 product>=1.053815 gamma^2/4<=0.243751 needed c1/C2<=0.121610
+TIME qbox 3.6s
+PASS C6 P_s sym q in [160, 176]: c1/C2>=0.543801 Lambda>=2.003964 product>=1.089759 gamma^2/4<=0.244319 needed c1/C2<=0.121918
+TIME qbox 3.6s
+PASS C6 P_s sym q in [176, 192]: c1/C2>=0.550081 Lambda>=2.003632 product>=1.102160 gamma^2/4<=0.244792 needed c1/C2<=0.122175
+TIME qbox 3.6s
+PASS C6 P_s sym q in [192, 208]: c1/C2>=0.543572 Lambda>=2.003351 product>=1.088966 gamma^2/4<=0.245193 needed c1/C2<=0.122392
+TIME qbox 3.4s
+PASS C6 P_s sym q in [208, 224]: c1/C2>=0.534305 Lambda>=2.003110 product>=1.070273 gamma^2/4<=0.245536 needed c1/C2<=0.122578
+TIME qbox 3.4s
+PASS C6 P_s sym q in [224, 240]: c1/C2>=0.519802 Lambda>=2.002902 product>=1.041113 gamma^2/4<=0.245834 needed c1/C2<=0.122739
+TIME qbox 3.4s
+PASS C6 P_s sym q in [240, 256]: c1/C2>=0.504986 Lambda>=2.002720 product>=1.011346 gamma^2/4<=0.246094 needed c1/C2<=0.122880
+TIME qbox 3.4s
+PASS C6 P_s sym q in [256, 288]: c1/C2>=0.395015 Lambda>=2.002416 product>=0.790985 gamma^2/4<=0.246528 needed c1/C2<=0.123116
+TIME qbox 3.4s
+PASS C6 P_s sym q in [288, 320]: c1/C2>=0.375307 Lambda>=2.002174 product>=0.751430 gamma^2/4<=0.246876 needed c1/C2<=0.123304
+TIME qbox 3.4s
+PASS C6 P_s sym q in [320, 352]: c1/C2>=0.354794 Lambda>=2.001975 product>=0.710289 gamma^2/4<=0.247160 needed c1/C2<=0.123458
+TIME qbox 3.4s
+PASS C6 P_s sym q in [352, 384]: c1/C2>=0.334168 Lambda>=2.001810 product>=0.668942 gamma^2/4<=0.247396 needed c1/C2<=0.123587
+TIME qbox 3.4s
+PASS C6 P_s sym q in [384, 416]: c1/C2>=0.313847 Lambda>=2.001670 product>=0.628219 gamma^2/4<=0.247597 needed c1/C2<=0.123695
+TIME qbox 3.4s
+PASS C6 P_s sym q in [416, 448]: c1/C2>=0.294077 Lambda>=2.001551 product>=0.588611 gamma^2/4<=0.247768 needed c1/C2<=0.123788
+TIME qbox 3.4s
+PASS C6 P_s sym q in [448, 480]: c1/C2>=0.274997 Lambda>=2.001447 product>=0.550392 gamma^2/4<=0.247917 needed c1/C2<=0.123869
+TIME qbox 3.4s
+PASS C6 P_s sym q in [480, 512]: c1/C2>=0.256675 Lambda>=2.001356 product>=0.513700 gamma^2/4<=0.248047 needed c1/C2<=0.123940
+TIME qbox 3.5s
+PASS C6 P_s sym q in [512, 576]: c1/C2>=0.160136 Lambda>=2.001205 product>=0.320466 gamma^2/4<=0.248264 needed c1/C2<=0.124058
+TIME qbox 3.6s
+PASS C6 P_s sym q in [576, 640]: c1/C2>=0.136894 Lambda>=2.001085 product>=0.273936 gamma^2/4<=0.248438 needed c1/C2<=0.124152
+TIME qbox 3.6s
+EDGE C6 P_s sym q in [640, 704]: c1/C2>=0.114845 Lambda>=2.000986 product>=0.229803 gamma^2/4<=0.248580 needed c1/C2<=0.124229  (not certified: halve the box)
+TIME qbox 3.6s
+PASS C6 P_s sym q in [640, 672]: c1/C2>=0.176604 Lambda>=2.001033 product>=0.353391 gamma^2/4<=0.248512 needed c1/C2<=0.124192
+TIME qbox 3.6s
+EDGE C6 P_s sym q in [672, 736]: c1/C2>=0.104307 Lambda>=2.000943 product>=0.208713 gamma^2/4<=0.248642 needed c1/C2<=0.124263  (not certified: halve the box)
+TIME qbox 3.7s
+PASS C6 P_s sym q in [672, 704]: c1/C2>=0.162718 Lambda>=2.000986 product>=0.325597 gamma^2/4<=0.248580 needed c1/C2<=0.124229
+TIME qbox 3.6s
+EDGE C6 P_s sym q in [704, 768]: c1/C2>=0.094096 Lambda>=2.000903 product>=0.188278 gamma^2/4<=0.248698 needed c1/C2<=0.124293  (not certified: halve the box)
+TIME qbox 3.6s
+PASS C6 P_s sym q in [704, 736]: c1/C2>=0.149455 Lambda>=2.000943 product>=0.299052 gamma^2/4<=0.248642 needed c1/C2<=0.124263
+TIME qbox 3.6s
+EDGE C6 P_s sym q in [736, 800]: c1/C2>=0.084207 Lambda>=2.000867 product>=0.168487 gamma^2/4<=0.248751 needed c1/C2<=0.124322  (not certified: halve the box)
+TIME qbox 3.6s
+PASS C6 P_s sym q in [736, 768]: c1/C2>=0.136778 Lambda>=2.000903 product>=0.273680 gamma^2/4<=0.248698 needed c1/C2<=0.124293
+TIME qbox 3.6s
+EDGE C6 P_s sym q in [768, 832]: c1/C2>=0.074630 Lambda>=2.000834 product>=0.149323 gamma^2/4<=0.248799 needed c1/C2<=0.124348  (not certified: halve the box)
+TIME qbox 3.5s
+PASS C6 P_s sym q in [768, 800]: c1/C2>=0.124647 Lambda>=2.000867 product>=0.249403 gamma^2/4<=0.248751 needed c1/C2<=0.124322
+TIME qbox 3.5s
+EDGE C6 P_s sym q in [800, 864]: c1/C2>=0.065357 Lambda>=2.000803 product>=0.130766 gamma^2/4<=0.248843 needed c1/C2<=0.124372  (not certified: halve the box)
+TIME qbox 3.5s
+EDGE C6 P_s sym q in [800, 832]: c1/C2>=0.113028 Lambda>=2.000834 product>=0.226150 gamma^2/4<=0.248799 needed c1/C2<=0.124348  (not certified: halve the box)
+TIME qbox 3.5s
+PASS C6 P_s sym q in [800, 816]: c1/C2>=0.139286 Lambda>=2.000850 product>=0.278691 gamma^2/4<=0.248775 needed c1/C2<=0.124335
+TIME qbox 3.5s
+EDGE C6 P_s sym q in [816, 848]: c1/C2>=0.107399 Lambda>=2.000818 product>=0.214886 gamma^2/4<=0.248821 needed c1/C2<=0.124360  (not certified: halve the box)
+TIME qbox 3.4s
+PASS C6 P_s sym q in [816, 832]: c1/C2>=0.133005 Lambda>=2.000834 product>=0.266122 gamma^2/4<=0.248799 needed c1/C2<=0.124348
+TIME qbox 3.4s
+EDGE C6 P_s sym q in [832, 864]: c1/C2>=0.101885 Lambda>=2.000803 product>=0.203853 gamma^2/4<=0.248843 needed c1/C2<=0.124372  (not certified: halve the box)
+TIME qbox 3.4s
+PASS C6 P_s sym q in [832, 848]: c1/C2>=0.126867 Lambda>=2.000818 product>=0.253839 gamma^2/4<=0.248821 needed c1/C2<=0.124360
+TIME qbox 3.4s
+EDGE C6 P_s sym q in [848, 880]: c1/C2>=0.096483 Lambda>=2.000788 product>=0.193043 gamma^2/4<=0.248864 needed c1/C2<=0.124383  (not certified: halve the box)
+TIME qbox 3.4s
+EDGE C6 P_s sym q in [848, 864]: c1/C2>=0.120867 Lambda>=2.000803 product>=0.241832 gamma^2/4<=0.248843 needed c1/C2<=0.124372  (not certified: halve the box)
+TIME qbox 3.4s
+PASS C6 P_s sym q in [848, 856]: c1/C2>=0.133643 Lambda>=2.000810 product>=0.267394 gamma^2/4<=0.248832 needed c1/C2<=0.124366
+TIME qbox 3.4s
+EDGE C6 P_s sym q in [856, 872]: c1/C2>=0.117917 Lambda>=2.000795 product>=0.235928 gamma^2/4<=0.248854 needed c1/C2<=0.124378  (not certified: halve the box)
+TIME qbox 3.4s
+PASS C6 P_s sym q in [856, 864]: c1/C2>=0.130536 Lambda>=2.000803 product>=0.261177 gamma^2/4<=0.248843 needed c1/C2<=0.124372
+TIME qbox 3.4s
+EDGE C6 P_s sym q in [864, 880]: c1/C2>=0.114999 Lambda>=2.000788 product>=0.230089 gamma^2/4<=0.248864 needed c1/C2<=0.124383  (not certified: halve the box)
+TIME qbox 3.4s
+PASS C6 P_s sym q in [864, 872]: c1/C2>=0.127464 Lambda>=2.000795 product>=0.255030 gamma^2/4<=0.248854 needed c1/C2<=0.124378
+TIME qbox 3.4s
+EDGE C6 P_s sym q in [872, 888]: c1/C2>=0.112113 Lambda>=2.000781 product>=0.224314 gamma^2/4<=0.248874 needed c1/C2<=0.124389  (not certified: halve the box)
+TIME qbox 3.4s
+PASS C6 P_s sym q in [872, 880]: c1/C2>=0.124428 Lambda>=2.000788 product>=0.248954 gamma^2/4<=0.248864 needed c1/C2<=0.124383
+TIME qbox 3.4s
+EDGE C6 P_s sym q in [880, 896]: c1/C2>=0.109258 Lambda>=2.000774 product>=0.218601 gamma^2/4<=0.248884 needed c1/C2<=0.124394  (not certified: halve the box)
+TIME qbox 3.4s
+EDGE C6 P_s sym q in [880, 888]: c1/C2>=0.121426 Lambda>=2.000781 product>=0.242947 gamma^2/4<=0.248874 needed c1/C2<=0.124389  (not certified: halve the box)
+TIME qbox 3.4s
+PASS C6 P_s sym q in [880, 884]: c1/C2>=0.127650 Lambda>=2.000785 product>=0.255400 gamma^2/4<=0.248869 needed c1/C2<=0.124386
+TIME qbox 3.4s
+EDGE C6 P_s sym q in [884, 892]: c1/C2>=0.119937 Lambda>=2.000778 product>=0.239969 gamma^2/4<=0.248879 needed c1/C2<=0.124392  (not certified: halve the box)
+TIME qbox 3.4s
+PASS C6 P_s sym q in [884, 888]: c1/C2>=0.126124 Lambda>=2.000781 product>=0.252347 gamma^2/4<=0.248874 needed c1/C2<=0.124389
+TIME qbox 3.4s
+EDGE C6 P_s sym q in [888, 896]: c1/C2>=0.118457 Lambda>=2.000774 product>=0.237007 gamma^2/4<=0.248884 needed c1/C2<=0.124394  (not certified: halve the box)
+TIME qbox 3.4s
+PASS C6 P_s sym q in [888, 892]: c1/C2>=0.124607 Lambda>=2.000778 product>=0.249311 gamma^2/4<=0.248879 needed c1/C2<=0.124392
+TIME qbox 3.4s
+EDGE C6 P_s sym q in [892, 900]: c1/C2>=0.116986 Lambda>=2.000771 product>=0.234062 gamma^2/4<=0.248889 needed c1/C2<=0.124397  (not certified: halve the box)
+TIME qbox 3.4s
+EDGE C6 P_s sym q in [892, 896]: c1/C2>=0.123098 Lambda>=2.000774 product>=0.246292 gamma^2/4<=0.248884 needed c1/C2<=0.124394  (not certified: halve the box)
+TIME qbox 3.4s
+PASS C6 P_s sym q in [892, 894]: c1/C2>=0.126189 Lambda>=2.000776 product>=0.252476 gamma^2/4<=0.248882 needed c1/C2<=0.124393
+TIME qbox 3.4s
+EDGE C6 P_s sym q in [894, 898]: c1/C2>=0.122347 Lambda>=2.000772 product>=0.244789 gamma^2/4<=0.248887 needed c1/C2<=0.124396  (not certified: halve the box)
+TIME qbox 3.4s
+PASS C6 P_s sym q in [894, 896]: c1/C2>=0.125428 Lambda>=2.000774 product>=0.250954 gamma^2/4<=0.248884 needed c1/C2<=0.124394
+TIME qbox 3.4s
+EDGE C6 P_s sym q in [896, 900]: c1/C2>=0.121598 Lambda>=2.000771 product>=0.243290 gamma^2/4<=0.248889 needed c1/C2<=0.124397  (not certified: halve the box)
+TIME qbox 3.4s
+PASS C6 P_s sym q in [896, 898]: c1/C2>=0.124670 Lambda>=2.000772 product>=0.249437 gamma^2/4<=0.248887 needed c1/C2<=0.124396
+TIME qbox 3.5s
+EDGE C6 P_s sym q in [898, 902]: c1/C2>=0.120851 Lambda>=2.000769 product>=0.241795 gamma^2/4<=0.248892 needed c1/C2<=0.124398  (not certified: halve the box)
+TIME qbox 3.5s
+EDGE C6 P_s sym q in [898, 900]: c1/C2>=0.123914 Lambda>=2.000771 product>=0.247924 gamma^2/4<=0.248889 needed c1/C2<=0.124397  (not certified: halve the box)
+TIME qbox 3.6s
+PASS C6 P_s sym q in [898, 899]: c1/C2>=0.125454 Lambda>=2.000772 product>=0.251006 gamma^2/4<=0.248888 needed c1/C2<=0.124396
+TIME qbox 3.6s
+EDGE C6 P_s sym q in [899, 901]: c1/C2>=0.123537 Lambda>=2.000770 product>=0.247169 gamma^2/4<=0.248891 needed c1/C2<=0.124398  (not certified: halve the box)
+TIME qbox 3.5s
+PASS C6 P_s sym q in [899, 900]: c1/C2>=0.125075 Lambda>=2.000771 product>=0.250246 gamma^2/4<=0.248889 needed c1/C2<=0.124397
+TIME qbox 3.4s
+EDGE C6 P_s sym q in [900, 902]: c1/C2>=0.123160 Lambda>=2.000769 product>=0.246415 gamma^2/4<=0.248892 needed c1/C2<=0.124398  (not certified: halve the box)
+TIME qbox 3.4s
+PASS C6 P_s sym q in [900, 901]: c1/C2>=0.124696 Lambda>=2.000770 product>=0.249488 gamma^2/4<=0.248891 needed c1/C2<=0.124398
+TIME qbox 3.4s
+EDGE C6 P_s sym q in [901, 903]: c1/C2>=0.122784 Lambda>=2.000768 product>=0.245663 gamma^2/4<=0.248893 needed c1/C2<=0.124399  (not certified: halve the box)
+TIME qbox 3.4s
+EDGE C6 P_s sym q in [901, 902]: c1/C2>=0.124317 Lambda>=2.000769 product>=0.248730 gamma^2/4<=0.248892 needed c1/C2<=0.124398  (not certified: halve the box)
+TIME qbox 3.4s
+PASS C6 P_s alone, symmetrised: contiguous certified q-range from 20 [20, 901] = [20, 901.00]
+PASS C2-C6 2D CLAIM: |gamma| <= 2 sqrt(Lambda_b) for every q in (3/2, Q_top] Q_top = 901 = 901.00 (mixture on (3/2, 8/5], R_s sym on [8/5, 1459/64], P_s sym on [20, 901])
+== C5: negative controls (each must be detected as a failure) ==
+PASS NEGCTRL-detected NC1 wrong reference exponent s-1/20 at q in [5/2, 27/10]: ratio must be 0 certified ratio 0.0000
+PASS NEGCTRL-detected NC2 q=2 boxes all contain wrong constant 6/25 (true constant 1/4; certified range [0.24656, 0.25346])
+PASS NEGCTRL-detected NC2 q=2 boxes all contain wrong constant 13/50 (true constant 1/4; certified range [0.24656, 0.25346])
+PASS NEGCTRL-detected NC3 demand c1/C2 >= float+0.01 at q = 31/20 (float unsym 0.5947, sym 0.6584) certified 0.5940 / 0.6515
+PASS NEGCTRL-detected NC3 demand c1/C2 >= float+0.01 at q = 3 (float unsym 0.6960, sym 0.7603) certified 0.6957 / 0.7567
+PASS NEGCTRL-detected NC3 demand c1/C2 >= float+0.01 at q = 10 (float unsym 0.1362, sym 0.2146) certified 0.1360 / 0.2129
+PASS NEGCTRL-detected NC4 R_s alone at q in [3/2, 1501/1000] (float: sym ratio 0.551 < needed 0.562) certified sym 0.5398, needed 0.5638
+PASS NEGCTRL-detected NC5 mixture with kappa = 8 at q in [3/2, 301/200] (float ratio 0.23 < needed 0.56) certified 0.2190, needed 0.5929
+PASS NEGCTRL-detected NC6 P_s alone at q in [3/2, 1501/1000] (float: sym ratio 0.42 < needed 0.56) certified sym 0.4115, needed 0.5633
+PASS C7 symmetrised comparison: Theta-ranges non-decreasing in every box list (window search valid) 301 box lists checked, 0 fell back to ratio 0
+== SUMMARY (certified boxes only; Lambda column = range of the certified lower bounds for Lambda_b0) ==
+SUMMARY R_s alone, symmetrised: 129 boxes covering [963/640, 1459/64]; min certified c1/C2 0.090713; Lambda lower bounds in [2.268161, 3.966662]
+SUMMARY mixture R_s + R_1/2, pointwise: 20 boxes covering [3/2, 8/5]; min certified c1/C2 0.698127; Lambda lower bounds in [3.351652, 3.938251]
+SUMMARY P_s alone, symmetrised: 61 boxes covering [20, 901]; min certified c1/C2 0.124428; Lambda lower bounds in [2.000770, 2.033280]
+TIME total 1039.7s
+OVERALL gateC_2d: PASS

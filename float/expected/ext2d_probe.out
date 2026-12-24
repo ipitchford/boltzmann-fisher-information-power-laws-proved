@@ -1,0 +1,30 @@
+  n=19 kappa=0.00: sym c1/C2 = 0.9125 (need 0.0983, margin 9.29x); argmin theta 0.189, argmax theta 1.57; range [1.0456, 1.1459]
+  n=19 kappa=0.10: sym c1/C2 = 0.7664 (need 0.1001, margin 7.66x); argmin theta 0.405, argmax theta 2.33e-06; range [0.8375, 1.0928]
+  n=19 kappa=0.30: sym c1/C2 = 0.5358 (need 0.1001, margin 5.35x); argmin theta 0.58, argmax theta 2.17e-06; range [0.5855, 1.0928]
+  n=19 kappa=1.00: sym c1/C2 = 0.2580 (need 0.1001, margin 2.58x); argmin theta 0.764, argmax theta 2.17e-06; range [0.2819, 1.0928]
+  pointwise b/(2s P_s) on (0, pi/2]: [0.7810, 1.1459]; b(pi/2)=0.3802, b(pi)~0.4668 at theta 3.141591
+  n=100 kappa=0.00: sym c1/C2 = 0.8157 (need 0.1196, margin 6.82x); argmin theta 0.0952, argmax theta 1.57; range [0.9110, 1.1168]
+  n=100 kappa=0.10: sym c1/C2 = 0.6942 (need 0.1200, margin 5.78x); argmin theta 0.151, argmax theta 2.05e-06; range [0.7120, 1.0256]
+  n=100 kappa=0.30: sym c1/C2 = 0.4792 (need 0.1200, margin 3.99x); argmin theta 0.194, argmax theta 2.05e-06; range [0.4915, 1.0255]
+  n=100 kappa=1.00: sym c1/C2 = 0.2290 (need 0.1200, margin 1.91x); argmin theta 0.235, argmax theta 2.05e-06; range [0.2347, 1.0253]
+  pointwise b/(2s P_s) on (0, pi/2]: [0.3837, 1.1168]; b(pi/2)=0.3584, b(pi)~0.4932 at theta 3.141591
+  n=900 kappa=0.00: sym c1/C2 = 0.7475 (need 0.1244, margin 6.01x); argmin theta 0.0362, argmax theta 1.57; range [0.8307, 1.1113]
+  n=900 kappa=0.10: sym c1/C2 = 0.6357 (need 0.1244, margin 5.11x); argmin theta 0.0512, argmax theta 2.04e-06; range [0.6379, 1.0035]
+  n=900 kappa=0.30: sym c1/C2 = 0.4335 (need 0.1244, margin 3.48x); argmin theta 0.0623, argmax theta 2.01e-06; range [0.4347, 1.0028]
+  n=900 kappa=1.00: sym c1/C2 = 0.2052 (need 0.1244, margin 1.65x); argmin theta 0.0728, argmax theta 2.01e-06; range [0.2053, 1.0003]
+  pointwise b/(2s P_s) on (0, pi/2]: [0.1364, 1.1113]; b(pi/2)=0.3541, b(pi)~0.4992 at theta 3.141591
+  n=10000 kappa=0.00: sym c1/C2 = 0.7198 (need 0.1249, margin 5.76x); argmin theta 0.0115, argmax theta 1.57; range [0.7995, 1.1108]
+  n=10000 kappa=0.10: sym c1/C2 = 0.6137 (need 0.1250, margin 4.91x); argmin theta 0.0155, argmax theta 2.01e-06; range [0.6100, 0.9940]
+  n=10000 kappa=0.30: sym c1/C2 = 0.4194 (need 0.1250, margin 3.36x); argmin theta 0.0186, argmax theta 2.01e-06; range [0.4136, 0.9862]
+  n=10000 kappa=1.00: sym c1/C2 = 0.2025 (need 0.1250, margin 1.62x); argmin theta 0.0215, argmax theta 2.01e-06; range [0.1944, 0.9600]
+  pointwise b/(2s P_s) on (0, pi/2]: [0.0420, 1.1108]; b(pi/2)=0.3536, b(pi)~0.4999 at theta 3.141591
+  n=1e+06 kappa=0.00: sym c1/C2 = 0.7084 (need 0.1250, margin 5.67x); argmin theta 0.00116, argmax theta 1.57; range [0.7868, 1.1107]
+  n=1e+06 kappa=0.10: sym c1/C2 = 0.7086 (need 0.1250, margin 5.67x); argmin theta 0.00157, argmax theta 1.57; range [0.5989, 0.8452]
+  n=1e+06 kappa=0.30: sym c1/C2 = 0.7039 (need 0.1250, margin 5.63x); argmin theta 0.00187, argmax theta 2.01e-06; range [0.4053, 0.5758]
+  n=1e+06 kappa=1.00: sym c1/C2 = 0.5967 (need 0.1250, margin 4.77x); argmin theta 0.00215, argmax theta 2.01e-06; range [0.1901, 0.3186]
+  pointwise b/(2s P_s) on (0, pi/2]: [0.0042, 1.1107]; b(pi/2)=0.3536, b(pi)~0.5000 at theta 3.141591
+  n=1e+08 kappa=0.00: sym c1/C2 = 0.7072 (need 0.1250, margin 5.66x); argmin theta 0.000116, argmax theta 1.57; range [0.7855, 1.1107]
+  n=1e+08 kappa=0.10: sym c1/C2 = 0.7073 (need 0.1250, margin 5.66x); argmin theta 0.000158, argmax theta 1.57; range [0.5978, 0.8452]
+  n=1e+08 kappa=0.30: sym c1/C2 = 0.7073 (need 0.1250, margin 5.66x); argmin theta 0.000187, argmax theta 1.57; range [0.4044, 0.5718]
+  n=1e+08 kappa=1.00: sym c1/C2 = 0.7073 (need 0.1250, margin 5.66x); argmin theta 0.000213, argmax theta 1.57; range [0.1897, 0.2682]
+  pointwise b/(2s P_s) on (0, pi/2]: [0.0004, 1.1107]; b(pi/2)=0.3536, b(pi)~0.5000 at theta 3.141591

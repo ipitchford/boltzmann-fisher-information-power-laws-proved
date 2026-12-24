@@ -1,0 +1,419 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 24 December 2026 for 0.1.0-candidate from the paper, PROOFS.md, REPORT.md, PRIOR_ART_SEARCH.md (searches of 24 December 2026, 01:15-01:34 UTC, retrievals at 04:22, 05:40 and 05:46 UTC, the re-check of 07:52-07:58 UTC and the full-text screen of 08:05-08:23 UTC), the Hexagon queries of 06:46-06:59 UTC, the pre-release screen of 08:55-08:56 UTC and the record of two rounds of AI-assisted adversarial review of the same day. It records scrutiny performed, not historical priority; a negative search is not proof of novelty.",
+ "contributionMap": [
+  {
+   "claim": "Theorem 1: for m ≥ 1 and 0 < s < 1 the chordal Riesz kernel R_s(θ) = sin(θ/2)^(−m−2s) on S^m equals ∫ h_t ω_s(t) dt almost everywhere, with ω_s ≥ 0 completely monotone, ∫ min(1, t) ω_s(t) dt < ∞ and h_t the heat kernel of S^m; consequently Λ_{R_s} ≥ d Φ_s(2Λlocal)/Φ_s(2d), d = m + 1",
+   "unit": "statement",
+   "paperLocation": "Section 1.2, Theorem 1; proof in Section 3 (Lemmas 3.1-3.3, Remark 3.4)",
+   "searches": [
+    {
+     "date": "2026-12-24",
+     "corpus": "arXiv API, OpenAlex (15 results per query), Semantic Scholar and a web search engine, 01:16-01:32 UTC (PRIOR_ART_SEARCH.md, Search 3); Semantic Scholar and the arXiv API returned HTTP 429 and were not used after 01:29:45 and 01:25:50 UTC",
+     "query": "abs:\"complete Bernstein\" AND abs:sphere; abs:\"subordinate Brownian motion\" AND abs:sphere; abs:\"Pick function\" AND abs:gamma; abs:\"Bernstein function\" AND abs:\"Laplace-Beltrami\"; complete Bernstein function gamma function ratio; Pick function ratio of gamma functions; conformal fractional Laplacian sphere heat semigroup subordination; spherical hypersingular integrals Riesz kernel sphere; stable-like process sphere chordal distance; positive definite functions on spheres chordal distance completely monotone heat kernel mixture"
+    },
+    {
+     "date": "2026-12-24",
+     "corpus": "OpenAlex: all 49 works citing ISV (record W4414909087, newest first, 01:16:52 UTC); Semantic Scholar: the 32 citations of arXiv:2409.01183 (01:17:17 UTC); every title screened and six abstracts read (PRIOR_ART_SEARCH.md, Search 1)",
+     "query": "cites:W4414909087; citations of arXiv:2409.01183"
+    },
+    {
+     "date": "2026-12-24",
+     "corpus": "Hexagon index of formalised and computer-checked works (hexagonmath.org works API): 13 queries at 06:46-06:47 UTC by the batch coordinator, and the remaining two result pages (28 works) of the query \"kinetic\", retrieved by the publisher at 06:59 UTC; 82 distinct works, none on the Boltzmann or Landau equation, Fisher information along kinetic flows, angular collision kernels or the ISV condition; the one result for \"Silvestre\" is an unrelated paper on the SQG equation (2612.02082)",
+     "query": "Boltzmann; Fisher information; Imbert; Silvestre; Villani; Landau equation; collision kernel; inverse power; kinetic; carre du champ; homogeneous Boltzmann; soft potentials; angular kernel"
+    },
+    {
+     "date": "2026-12-24",
+     "corpus": "re-check, 07:52-07:58 UTC (PRIOR_ART_SEARCH.md, \"Re-check and full-text screen\"): OpenAlex works citing ISV (49); arXiv API, the newest 300 submissions in each of math.AP, math-ph and math.CA screened for kinetic terms; the arXiv keyword query of Search 3 (52 records, 51 at 01:24:30 UTC); the full texts of arXiv:2612.36337v1 (Du) and arXiv:2612.39622v1 (Liu) read at the relevant lines",
+     "query": "cites:W4414909087; cat:math.AP, cat:math-ph, cat:math.CA (newest first); abs:\"Fisher information\" AND abs:Boltzmann"
+    },
+    {
+     "date": "2026-12-24",
+     "corpus": "full-text screen, 08:05-08:23 UTC (PRIOR_ART_SEARCH.md): the 49 works citing ISV in OpenAlex and the 52 arXiv records of the keyword query, 90 works in all; 85 screened in full text (pdftotext, flagged passages read), five only through OpenAlex full-text search (two HAL documents timed out, three PhilPapers essays refused with HTTP 403)",
+     "query": "OpenAlex full-text search within the 49: \"two dimensions\", \"two-dimensional\", \"inverse power\", \"power law\", \"heat kernel\", \"completely monotone\", \"Riesz\", \"Fisher information\"; in the 85 texts, the constant within six lines of a two-dimensional or inverse-power term, \"heat kernel\" within four lines of a subordination term, and \"power law\"/\"inverse power\" within ten lines of a two-dimensional term and \"Fisher\""
+    },
+    {
+     "date": "2026-12-24",
+     "corpus": "pre-release screen, 08:55-08:56 UTC (publisher): OpenAlex works citing ISV (the same 49); the newest 300 arXiv submissions in math.AP, math-ph and math.CA (no submission newer than at 07:52 UTC, so no new listing since the full-text screen); the arXiv keyword query (52, unchanged); OpenAlex relevance search for works published since 20 December 2026 (77 titles; the only one on the kinetic theory of gases is Du's)",
+     "query": "cites:W4414909087; cat:math.AP, cat:math-ph, cat:math.CA; abs:\"Fisher information\" AND abs:Boltzmann; search=Fisher information Boltzmann, from_publication_date:2026-12-20"
+    }
+   ],
+   "closestPriorWork": "K. Du, arXiv:2612.36337v1 (posted on 22 December 2026), Appendix A: for m = 2 the chordal Riesz kernel sin^(−2−2s)(θ/2) on S² is a mixture of heat kernels with a positive weight, by the skew-product decomposition of Brownian motion, and is used as a reference kernel for ISV in 3D. Bouzeffour, Mathematics 14 (2026) 3886, Theorem 1: gamma ratios at a shifted square root are complete Bernstein functions, which for m ≥ 2 gives the main step (that Φ_s is a complete Bernstein function; Remark 3.4); spheres are not discussed. Frank and Lieb (Corollary 4.3) give the eigenvalues of the kernel on spherical harmonics, attributed to Beckner; Jin, Li and Xiong (eq. (1.4)) give the hypersingular representation, attributed to Pavlov and Samko; De Napoli and Stinga (Theorem 6.3) treat a kernel of chordal Riesz form only asymptotically",
+   "verdict": "partially-known-cited",
+   "verdictNote": "for m = 2 the heat-kernel mixture (with a positive weight) and its use as a reference kernel for ISV are in Du's Appendix A, found on the re-check of 24 December and credited (paper, after Theorem 1 and Related work); the complete Bernstein step for m ≥ 2 follows from Theorem 1 of Bouzeffour and is credited to it; the proof in the paper is independent and also covers m = 1; the statement for m ≠ 2 and the completely monotone weight were not found, the full-text screen of 90 works included; the dated searches of 24 December 2026 are of limited scope (PRIOR_ART_SEARCH.md, \"Not covered\") and are not a proof of novelty; no priority is claimed"
+  },
+  {
+   "claim": "Method: the chordal Riesz kernel R_s (and on the circle the kernel P_s of (−Δ)^s) as subordinate reference kernels in the reduction of ISV, with the comparison constants c1 and C2 enclosed in ball arithmetic uniformly over boxes of exponents, through an exact one-variable parametrisation of b_col and monotonicity lemmas; for 2D q ≥ 901, analytic lemmas at grazing angles and enclosures valid for all such q at once",
+   "unit": "method",
+   "paperLocation": "Section 1.3; Sections 4-8",
+   "searches": [
+    {
+     "date": "2026-12-24",
+     "corpus": "OpenAlex: all 49 works citing ISV (record W4414909087, newest first, 01:16:52 UTC); Semantic Scholar: the 32 citations of arXiv:2409.01183 (01:17:17 UTC); every title screened and six abstracts read (PRIOR_ART_SEARCH.md, Search 1)",
+     "query": "cites:W4414909087; citations of arXiv:2409.01183"
+    },
+    {
+     "date": "2026-12-24",
+     "corpus": "GitHub, read only: commits, metadata and contents of luissilvestre/collisionkernel (01:16:39 UTC; last commit 29 August 2024) and repository search (01:32:26 UTC) (PRIOR_ART_SEARCH.md, Search 2)",
+     "query": "luissilvestre/collisionkernel; subordinate Brownian motion sphere; complete Bernstein function"
+    },
+    {
+     "date": "2026-12-24",
+     "corpus": "arXiv API, OpenAlex (15 results per query), Semantic Scholar and a web search engine, 01:16-01:32 UTC (PRIOR_ART_SEARCH.md, Search 3); Semantic Scholar and the arXiv API returned HTTP 429 and were not used after 01:29:45 and 01:25:50 UTC",
+     "query": "abs:\"complete Bernstein\" AND abs:sphere; abs:\"subordinate Brownian motion\" AND abs:sphere; abs:\"Pick function\" AND abs:gamma; abs:\"Bernstein function\" AND abs:\"Laplace-Beltrami\"; complete Bernstein function gamma function ratio; Pick function ratio of gamma functions; conformal fractional Laplacian sphere heat semigroup subordination; spherical hypersingular integrals Riesz kernel sphere; stable-like process sphere chordal distance; positive definite functions on spheres chordal distance completely monotone heat kernel mixture"
+    },
+    {
+     "date": "2026-12-24",
+     "corpus": "re-check, 07:52-07:58 UTC (PRIOR_ART_SEARCH.md, \"Re-check and full-text screen\"): OpenAlex works citing ISV (49); arXiv API, the newest 300 submissions in each of math.AP, math-ph and math.CA screened for kinetic terms; the arXiv keyword query of Search 3 (52 records, 51 at 01:24:30 UTC); the full texts of arXiv:2612.36337v1 (Du) and arXiv:2612.39622v1 (Liu) read at the relevant lines",
+     "query": "cites:W4414909087; cat:math.AP, cat:math-ph, cat:math.CA (newest first); abs:\"Fisher information\" AND abs:Boltzmann"
+    },
+    {
+     "date": "2026-12-24",
+     "corpus": "full-text screen, 08:05-08:23 UTC (PRIOR_ART_SEARCH.md): the 49 works citing ISV in OpenAlex and the 52 arXiv records of the keyword query, 90 works in all; 85 screened in full text (pdftotext, flagged passages read), five only through OpenAlex full-text search (two HAL documents timed out, three PhilPapers essays refused with HTTP 403)",
+     "query": "OpenAlex full-text search within the 49: \"two dimensions\", \"two-dimensional\", \"inverse power\", \"power law\", \"heat kernel\", \"completely monotone\", \"Riesz\", \"Fisher information\"; in the 85 texts, the constant within six lines of a two-dimensional or inverse-power term, \"heat kernel\" within four lines of a subordination term, and \"power law\"/\"inverse power\" within ten lines of a two-dimensional term and \"Fisher\""
+    },
+    {
+     "date": "2026-12-24",
+     "corpus": "pre-release screen, 08:55-08:56 UTC (publisher): OpenAlex works citing ISV (the same 49); the newest 300 arXiv submissions in math.AP, math-ph and math.CA (no submission newer than at 07:52 UTC, so no new listing since the full-text screen); the arXiv keyword query (52, unchanged); OpenAlex relevance search for works published since 20 December 2026 (77 titles; the only one on the kinetic theory of gases is Du's)",
+     "query": "cites:W4414909087; cat:math.AP, cat:math-ph, cat:math.CA; abs:\"Fisher information\" AND abs:Boltzmann; search=Fisher information Boltzmann, from_publication_date:2026-12-20"
+    }
+   ],
+   "closestPriorWork": "ISV (Sections 1.3 and 9, Appendix A): the reduction to a reference kernel with two-sided bounds, the subordination bound (Proposition 9.3) and the floating-point comparisons (code: Silvestre, luissilvestre/collisionkernel); Villani (arXiv:2501.00925v5, Theorem 22.4) and Imbert (arXiv:2509.03045) attribute the subordination technique to Silvestre and Imbert; K. Du, arXiv:2612.36337v1 (posted on 22 December 2026), Lemma A.1: in 3D the chordal Riesz kernel on S² as reference kernel, with an analytic comparison with the collision kernel",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the reduction and the subordination technique are those of ISV and are cited; in 3D the same reference kernel is used analytically by Du (credited); the 2D reference kernels used here and the certified enclosures were not found; the dated searches of 24 December 2026 are of limited scope (PRIOR_ART_SEARCH.md, \"Not covered\") and are not a proof of novelty; no priority is claimed"
+  },
+  {
+   "claim": "Lemma 2.2: on S¹ the inequality (9.2) of ISV holds with Λlocal = 4 for every smooth even positive f, and 4 cannot be increased",
+   "unit": "proof",
+   "paperLocation": "Section 2, Lemma 2.2",
+   "searches": [
+    {
+     "date": "2026-12-24",
+     "corpus": "the target paper, arXiv:2409.01183v1, Section 9 (Theorem 9.4 and the text before it), read at 01:31 UTC; Guillen-Silvestre and Ji are cited as ISV cite them and were not read",
+     "query": "the constant of ISV (9.2) in dimension d = 2: Theorem 9.4 of ISV at d = 2"
+    }
+   ],
+   "closestPriorWork": "ISV Theorem 9.4, whose case d = 2 gives d + 3 − 1/(d − 1) = 4 (ISV credit its proof to Ji, arXiv:2408.13954); ISV also state (p. 26) that (9.2) was proved earlier by Guillen and Silvestre (arXiv:2311.09420) with the optimal constant in 2D and with 4.73 in 3D",
+   "verdict": "known-cited",
+   "verdictNote": "the value and its optimality are known (ISV Theorem 9.4; Guillen and Silvestre as quoted by ISV) and are credited; the paper gives a short proof so that the 2D results do not depend on the proofs of Guillen-Silvestre and Ji; no novelty is claimed for the lemma"
+  },
+  {
+   "claim": "Theorem 2 (3D, q ∈ (2, 7/3]): c1 R_s ≤ b_col ≤ C2 R_s on (0, π) with c1/C2 ≥ 0.8431, Λ_{R_s} ≥ 4.7897 and Λ_{b_col} ≥ 4.0391 > 9/4 ≥ γ²/4; with Λlocal = 4.73 in place of 11/2, Λ_{R_s} ≥ 4.2624 and Λ_{b_col} − γ²/4 ≥ 1.9379",
+   "unit": "statement",
+   "paperLocation": "Section 1.2, Theorem 2; proof in Section 5 (cert/gateB_3d.py)",
+   "searches": [
+    {
+     "date": "2026-12-24",
+     "corpus": "OpenAlex: all 49 works citing ISV (record W4414909087, newest first, 01:16:52 UTC); Semantic Scholar: the 32 citations of arXiv:2409.01183 (01:17:17 UTC); every title screened and six abstracts read (PRIOR_ART_SEARCH.md, Search 1)",
+     "query": "cites:W4414909087; citations of arXiv:2409.01183"
+    },
+    {
+     "date": "2026-12-24",
+     "corpus": "arXiv API (the newest 30 of 51 records for the first query) and OpenAlex, 01:16-01:25 UTC (PRIOR_ART_SEARCH.md, Search 3)",
+     "query": "abs:\"Fisher information\" AND abs:Boltzmann; the same with \"power law\", \"inverse power\" or \"power-law\"; abs:\"Fisher information\" AND abs:\"interval arithmetic\"; abs:\"Fisher information\" AND abs:Boltzmann AND abs:\"two dimensions\"; Fisher information Boltzmann equation monotonicity"
+    },
+    {
+     "date": "2026-12-24",
+     "corpus": "GitHub, read only: commits, metadata and contents of luissilvestre/collisionkernel (01:16:39 UTC; last commit 29 August 2024) and repository search (01:32:26 UTC) (PRIOR_ART_SEARCH.md, Search 2)",
+     "query": "luissilvestre/collisionkernel; subordinate Brownian motion sphere; complete Bernstein function"
+    },
+    {
+     "date": "2026-12-24",
+     "corpus": "Hexagon index of formalised and computer-checked works (hexagonmath.org works API): 13 queries at 06:46-06:47 UTC by the batch coordinator, and the remaining two result pages (28 works) of the query \"kinetic\", retrieved by the publisher at 06:59 UTC; 82 distinct works, none on the Boltzmann or Landau equation, Fisher information along kinetic flows, angular collision kernels or the ISV condition; the one result for \"Silvestre\" is an unrelated paper on the SQG equation (2612.02082)",
+     "query": "Boltzmann; Fisher information; Imbert; Silvestre; Villani; Landau equation; collision kernel; inverse power; kinetic; carre du champ; homogeneous Boltzmann; soft potentials; angular kernel"
+    },
+    {
+     "date": "2026-12-24",
+     "corpus": "re-check, 07:52-07:58 UTC (PRIOR_ART_SEARCH.md, \"Re-check and full-text screen\"): OpenAlex works citing ISV (49); arXiv API, the newest 300 submissions in each of math.AP, math-ph and math.CA screened for kinetic terms; the arXiv keyword query of Search 3 (52 records, 51 at 01:24:30 UTC); the full texts of arXiv:2612.36337v1 (Du) and arXiv:2612.39622v1 (Liu) read at the relevant lines",
+     "query": "cites:W4414909087; cat:math.AP, cat:math-ph, cat:math.CA (newest first); abs:\"Fisher information\" AND abs:Boltzmann"
+    },
+    {
+     "date": "2026-12-24",
+     "corpus": "full-text screen, 08:05-08:23 UTC (PRIOR_ART_SEARCH.md): the 49 works citing ISV in OpenAlex and the 52 arXiv records of the keyword query, 90 works in all; 85 screened in full text (pdftotext, flagged passages read), five only through OpenAlex full-text search (two HAL documents timed out, three PhilPapers essays refused with HTTP 403)",
+     "query": "OpenAlex full-text search within the 49: \"two dimensions\", \"two-dimensional\", \"inverse power\", \"power law\", \"heat kernel\", \"completely monotone\", \"Riesz\", \"Fisher information\"; in the 85 texts, the constant within six lines of a two-dimensional or inverse-power term, \"heat kernel\" within four lines of a subordination term, and \"power law\"/\"inverse power\" within ten lines of a two-dimensional term and \"Fisher\""
+    },
+    {
+     "date": "2026-12-24",
+     "corpus": "pre-release screen, 08:55-08:56 UTC (publisher): OpenAlex works citing ISV (the same 49); the newest 300 arXiv submissions in math.AP, math-ph and math.CA (no submission newer than at 07:52 UTC, so no new listing since the full-text screen); the arXiv keyword query (52, unchanged); OpenAlex relevance search for works published since 20 December 2026 (77 titles; the only one on the kinetic theory of gases is Du's)",
+     "query": "cites:W4414909087; cat:math.AP, cat:math-ph, cat:math.CA; abs:\"Fisher information\" AND abs:Boltzmann; search=Fisher information Boltzmann, from_publication_date:2026-12-20"
+    }
+   ],
+   "closestPriorWork": "K. Du, arXiv:2612.36337v1 (posted on 22 December 2026), Lemma A.1: an analytic proof of the condition in 3D for 2 < q ≤ 3, with Λ_b ≥ 1 + (13/32)(2s)^(1+2s) (about 2.12 at q = 7/3 and 4.25 as q → 2) and the chordal Riesz kernel on S² as reference. ISV (Section 1.3 and Appendix A): the condition checked by floating-point computation for 2 < q < 7/3 in 3D, with code in luissilvestre/collisionkernel; ISV Proposition 7.11 (Λ_b ≥ 1) covers q ≥ 7/3",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the condition in this range is known: Du proved it analytically for 2 < q ≤ 3 (credited in the abstract, Sections 1.1-1.2, after Corollary 4 and in Related work); Theorem 2 was obtained without knowledge of Du's paper, which the first search of 24 December screened by title and abstract only, and is an independent computer-assisted proof with sharper constants on the smaller range 2 < q ≤ 7/3; the dated searches of 24 December 2026 are of limited scope (PRIOR_ART_SEARCH.md, \"Not covered\") and are not a proof of novelty; no priority is claimed"
+  },
+  {
+   "claim": "Theorem 3 (2D, every q > 3/2): Λ_{b_col} > γ²/4, with references R_s + R_{1/2} on (3/2, 8/5], R_s on [8/5, 1459/64] and P_s on [20, 901], and for every q ≥ 901 at once c1 ≥ 0.7573, C2 ≤ 4.0697 and Λ_{b_col} ≥ 0.3721 > 1/4 > γ²/4",
+   "unit": "statement",
+   "paperLocation": "Section 1.2, Theorem 3; proof in Sections 6 and 7 (cert/gateC_2d.py, cert/gateC_ext2d.py)",
+   "searches": [
+    {
+     "date": "2026-12-24",
+     "corpus": "OpenAlex: all 49 works citing ISV (record W4414909087, newest first, 01:16:52 UTC); Semantic Scholar: the 32 citations of arXiv:2409.01183 (01:17:17 UTC); every title screened and six abstracts read (PRIOR_ART_SEARCH.md, Search 1)",
+     "query": "cites:W4414909087; citations of arXiv:2409.01183"
+    },
+    {
+     "date": "2026-12-24",
+     "corpus": "arXiv API (the newest 30 of 51 records for the first query) and OpenAlex, 01:16-01:25 UTC (PRIOR_ART_SEARCH.md, Search 3)",
+     "query": "abs:\"Fisher information\" AND abs:Boltzmann; the same with \"power law\", \"inverse power\" or \"power-law\"; abs:\"Fisher information\" AND abs:\"interval arithmetic\"; abs:\"Fisher information\" AND abs:Boltzmann AND abs:\"two dimensions\"; Fisher information Boltzmann equation monotonicity"
+    },
+    {
+     "date": "2026-12-24",
+     "corpus": "GitHub, read only: commits, metadata and contents of luissilvestre/collisionkernel (01:16:39 UTC; last commit 29 August 2024) and repository search (01:32:26 UTC) (PRIOR_ART_SEARCH.md, Search 2)",
+     "query": "luissilvestre/collisionkernel; subordinate Brownian motion sphere; complete Bernstein function"
+    },
+    {
+     "date": "2026-12-24",
+     "corpus": "Hexagon index of formalised and computer-checked works (hexagonmath.org works API): 13 queries at 06:46-06:47 UTC by the batch coordinator, and the remaining two result pages (28 works) of the query \"kinetic\", retrieved by the publisher at 06:59 UTC; 82 distinct works, none on the Boltzmann or Landau equation, Fisher information along kinetic flows, angular collision kernels or the ISV condition; the one result for \"Silvestre\" is an unrelated paper on the SQG equation (2612.02082)",
+     "query": "Boltzmann; Fisher information; Imbert; Silvestre; Villani; Landau equation; collision kernel; inverse power; kinetic; carre du champ; homogeneous Boltzmann; soft potentials; angular kernel"
+    },
+    {
+     "date": "2026-12-24",
+     "corpus": "re-check, 07:52-07:58 UTC (PRIOR_ART_SEARCH.md, \"Re-check and full-text screen\"): OpenAlex works citing ISV (49); arXiv API, the newest 300 submissions in each of math.AP, math-ph and math.CA screened for kinetic terms; the arXiv keyword query of Search 3 (52 records, 51 at 01:24:30 UTC); the full texts of arXiv:2612.36337v1 (Du) and arXiv:2612.39622v1 (Liu) read at the relevant lines",
+     "query": "cites:W4414909087; cat:math.AP, cat:math-ph, cat:math.CA (newest first); abs:\"Fisher information\" AND abs:Boltzmann"
+    },
+    {
+     "date": "2026-12-24",
+     "corpus": "full-text screen, 08:05-08:23 UTC (PRIOR_ART_SEARCH.md): the 49 works citing ISV in OpenAlex and the 52 arXiv records of the keyword query, 90 works in all; 85 screened in full text (pdftotext, flagged passages read), five only through OpenAlex full-text search (two HAL documents timed out, three PhilPapers essays refused with HTTP 403)",
+     "query": "OpenAlex full-text search within the 49: \"two dimensions\", \"two-dimensional\", \"inverse power\", \"power law\", \"heat kernel\", \"completely monotone\", \"Riesz\", \"Fisher information\"; in the 85 texts, the constant within six lines of a two-dimensional or inverse-power term, \"heat kernel\" within four lines of a subordination term, and \"power law\"/\"inverse power\" within ten lines of a two-dimensional term and \"Fisher\""
+    },
+    {
+     "date": "2026-12-24",
+     "corpus": "pre-release screen, 08:55-08:56 UTC (publisher): OpenAlex works citing ISV (the same 49); the newest 300 arXiv submissions in math.AP, math-ph and math.CA (no submission newer than at 07:52 UTC, so no new listing since the full-text screen); the arXiv keyword query (52, unchanged); OpenAlex relevance search for works published since 20 December 2026 (77 titles; the only one on the kinetic theory of gases is Du's)",
+     "query": "cites:W4414909087; cat:math.AP, cat:math-ph, cat:math.CA; abs:\"Fisher information\" AND abs:Boltzmann; search=Fisher information Boltzmann, from_publication_date:2026-12-20"
+    }
+   ],
+   "closestPriorWork": "ISV (Appendix A): the condition checked by floating-point computation for q > 3/2 in 2D; for large q ISV state that it holds, without a proof or a threshold (Appendix A.3). Villani (arXiv:2501.00925v5): §22 supports the 2D range numerically; Example 19.2 covers, by continuity, an unspecified range of q around the Maxwell case q = 3 for another positivity criterion (Theorem 19.1). Ding (Zenodo, 2 December 2026, doi 10.5281/zenodo.24743749) constructs in 2D singular angular measures with Λ = 0 for which the Fisher information can increase; these are not power-law kernels. Du's paper contains nothing in two dimensions",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "no proof of the condition for these kernels in 2D was found, the full-text screen of 90 works included; Villani's notes are credited for the numerical support and the continuity argument near q = 3; Ding's construction is complementary; the dated searches of 24 December 2026 are of limited scope (PRIOR_ART_SEARCH.md, \"Not covered\") and are not a proof of novelty; no priority is claimed"
+  },
+  {
+   "claim": "Corollary 4: for inverse-power-law potentials with q > 2 in 3D and q > 3/2 in 2D, the hypothesis |γ| ≤ 2√Λ_b of ISV Theorem 1.2 holds; in the proof of ISV Theorem 1.1 for these potentials the floating-point step is replaced by a proof",
+   "unit": "proof",
+   "paperLocation": "Section 1.2, Corollary 4 and the text after it",
+   "searches": [
+    {
+     "date": "2026-12-24",
+     "corpus": "OpenAlex: all 49 works citing ISV (record W4414909087, newest first, 01:16:52 UTC); Semantic Scholar: the 32 citations of arXiv:2409.01183 (01:17:17 UTC); every title screened and six abstracts read (PRIOR_ART_SEARCH.md, Search 1)",
+     "query": "cites:W4414909087; citations of arXiv:2409.01183"
+    },
+    {
+     "date": "2026-12-24",
+     "corpus": "arXiv API (the newest 30 of 51 records for the first query) and OpenAlex, 01:16-01:25 UTC (PRIOR_ART_SEARCH.md, Search 3)",
+     "query": "abs:\"Fisher information\" AND abs:Boltzmann; the same with \"power law\", \"inverse power\" or \"power-law\"; abs:\"Fisher information\" AND abs:\"interval arithmetic\"; abs:\"Fisher information\" AND abs:Boltzmann AND abs:\"two dimensions\"; Fisher information Boltzmann equation monotonicity"
+    },
+    {
+     "date": "2026-12-24",
+     "corpus": "Hexagon index of formalised and computer-checked works (hexagonmath.org works API): 13 queries at 06:46-06:47 UTC by the batch coordinator, and the remaining two result pages (28 works) of the query \"kinetic\", retrieved by the publisher at 06:59 UTC; 82 distinct works, none on the Boltzmann or Landau equation, Fisher information along kinetic flows, angular collision kernels or the ISV condition; the one result for \"Silvestre\" is an unrelated paper on the SQG equation (2612.02082)",
+     "query": "Boltzmann; Fisher information; Imbert; Silvestre; Villani; Landau equation; collision kernel; inverse power; kinetic; carre du champ; homogeneous Boltzmann; soft potentials; angular kernel"
+    },
+    {
+     "date": "2026-12-24",
+     "corpus": "re-check, 07:52-07:58 UTC (PRIOR_ART_SEARCH.md, \"Re-check and full-text screen\"): OpenAlex works citing ISV (49); arXiv API, the newest 300 submissions in each of math.AP, math-ph and math.CA screened for kinetic terms; the arXiv keyword query of Search 3 (52 records, 51 at 01:24:30 UTC); the full texts of arXiv:2612.36337v1 (Du) and arXiv:2612.39622v1 (Liu) read at the relevant lines",
+     "query": "cites:W4414909087; cat:math.AP, cat:math-ph, cat:math.CA (newest first); abs:\"Fisher information\" AND abs:Boltzmann"
+    },
+    {
+     "date": "2026-12-24",
+     "corpus": "full-text screen, 08:05-08:23 UTC (PRIOR_ART_SEARCH.md): the 49 works citing ISV in OpenAlex and the 52 arXiv records of the keyword query, 90 works in all; 85 screened in full text (pdftotext, flagged passages read), five only through OpenAlex full-text search (two HAL documents timed out, three PhilPapers essays refused with HTTP 403)",
+     "query": "OpenAlex full-text search within the 49: \"two dimensions\", \"two-dimensional\", \"inverse power\", \"power law\", \"heat kernel\", \"completely monotone\", \"Riesz\", \"Fisher information\"; in the 85 texts, the constant within six lines of a two-dimensional or inverse-power term, \"heat kernel\" within four lines of a subordination term, and \"power law\"/\"inverse power\" within ten lines of a two-dimensional term and \"Fisher\""
+    },
+    {
+     "date": "2026-12-24",
+     "corpus": "pre-release screen, 08:55-08:56 UTC (publisher): OpenAlex works citing ISV (the same 49); the newest 300 arXiv submissions in math.AP, math-ph and math.CA (no submission newer than at 07:52 UTC, so no new listing since the full-text screen); the arXiv keyword query (52, unchanged); OpenAlex relevance search for works published since 20 December 2026 (77 titles; the only one on the kinetic theory of gases is Du's)",
+     "query": "cites:W4414909087; cat:math.AP, cat:math-ph, cat:math.CA; abs:\"Fisher information\" AND abs:Boltzmann; search=Fisher information Boltzmann, from_publication_date:2026-12-20"
+    }
+   ],
+   "closestPriorWork": "ISV Theorems 1.1 and 1.2, whose inverse-power-law case rests on the floating-point check of Appendix A; Imbert (arXiv:2509.03045, Theorem 4) surveys the result; K. Du, arXiv:2612.36337v1 (posted on 22 December 2026), Lemma A.1, had already replaced the floating-point step in 3D by an analytic proof for 2 < q ≤ 3, which also supplies the hypothesis of ISV Theorem 1.6 for 2 < q < 7/3",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the theorems and the reduction are those of ISV, cited from arXiv:2409.01183v1 and not re-proved; in 3D the floating-point step was already replaced analytically by Du (credited); in 2D no proof of that step was found; the dated searches of 24 December 2026 are of limited scope (PRIOR_ART_SEARCH.md, \"Not covered\") and are not a proof of novelty; no priority is claimed"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "F. Bouzeffour, Complete Bernstein functions from gamma ratios with square root arguments, Mathematics 14(21) (2026) 3886",
+   "usedFor": "credit for the complete Bernstein step of Theorem 1 for m ≥ 2 (Remark 3.4, Related work)",
+   "readWhat": "publisher's PDF (20 pages, open access): Theorem 1, its Stieltjes density (eq. (8)) and Lemma 4; spheres, Laplace-Beltrami operators and kinetic theory are not mentioned",
+   "evidenceLocator": "https://doi.org/10.3390/math14213886",
+   "date": "2026-12-24"
+  },
+  {
+   "citation": "R. L. Frank, E. H. Lieb, A new, rearrangement-free proof of the sharp Hardy-Littlewood-Sobolev inequality, arXiv:1010.5821v3",
+   "usedFor": "the Funk-Hecke eigenvalues of the kernel (Lemma 3.1)",
+   "readWhat": "Corollary 4.3, eq. (4.7), attributed there to Beckner (1993), which was not consulted",
+   "evidenceLocator": "https://arxiv.org/abs/1010.5821v3",
+   "date": "2026-12-24"
+  },
+  {
+   "citation": "T. Jin, Y. Y. Li, J. Xiong, On a fractional Nirenberg problem, part I, arXiv:1111.1332v1 (J. Eur. Math. Soc.)",
+   "usedFor": "the hypersingular representation of the gamma-ratio operator, attributed to Pavlov and Samko",
+   "readWhat": "eq. (1.4) and the text around it",
+   "evidenceLocator": "https://arxiv.org/abs/1111.1332v1",
+   "date": "2026-12-24"
+  },
+  {
+   "citation": "K. Castillo, Complete Bernstein functions and scaled ultraspherical zeros, arXiv:2609.19186",
+   "usedFor": "the characterisation of complete Bernstein functions by the Pick property (as stated from Schilling, Song and Vondraček, Theorems 6.2 and 6.9)",
+   "readWhat": "Theorem 2.1 and its attribution",
+   "evidenceLocator": "https://arxiv.org/abs/2609.19186",
+   "date": "2026-12-24"
+  },
+  {
+   "citation": "C. Imbert, L. Silvestre, C. Villani, On the monotonicity of the Fisher information for the Boltzmann equation, arXiv:2409.01183v1 (Invent. Math. 243(1) (2026) 127-179)",
+   "usedFor": "every statement of ISV used (Section 2 of the paper), and the floating-point check that the paper replaces",
+   "readWhat": "the statements recalled in Section 2 of the paper, Section 9 and Appendix A, with line references in PROOFS.md; the published text was not compared with v1",
+   "evidenceLocator": "https://arxiv.org/abs/2409.01183v1",
+   "date": "2026-12-24"
+  },
+  {
+   "citation": "W. Ding, Salem sets of collision angles for the planar Boltzmann equation, Zenodo, 2 December 2026 (version 1, record 24743750, CC BY 4.0)",
+   "usedFor": "related work (a complementary construction) and a cross-check of the numbering of five ISV results in the published version",
+   "readWhat": "abstract, introduction with Theorem 1.1 and bibliography; the PDF searched for potentials and power laws (19 pages, SHA-256 4486fe43…3a62)",
+   "evidenceLocator": "https://doi.org/10.5281/zenodo.24743750",
+   "date": "2026-12-24"
+  },
+  {
+   "citation": "P. L. De Napoli, P. R. Stinga, arXiv:1709.00448v2",
+   "usedFor": "the closest related item for Theorem 1",
+   "readWhat": "Theorem 6.3: a power of a Dirichlet-to-Neumann operator on S^(n−1), whose kernel is of chordal Riesz form only asymptotically",
+   "evidenceLocator": "https://arxiv.org/abs/1709.00448v2",
+   "date": "2026-12-24"
+  },
+  {
+   "citation": "D. Applebaum, T. Le Ngan, arXiv:1703.00334",
+   "usedFor": "prior-art screening for Theorem 1",
+   "readWhat": "Section 6: invariant Feller processes on spheres; no chordal Riesz kernel and no gamma-ratio complete Bernstein function",
+   "evidenceLocator": "https://arxiv.org/abs/1703.00334",
+   "date": "2026-12-24"
+  },
+  {
+   "citation": "C. Imbert, Fisher information for solutions of the Boltzmann equation, arXiv:2509.03045 (Journées Équations aux Dérivées Partielles, 2026)",
+   "usedFor": "context and attribution of the very-soft-potential computations",
+   "readWhat": "Theorem 4 and the surrounding text",
+   "evidenceLocator": "https://arxiv.org/abs/2509.03045",
+   "date": "2026-12-24"
+  },
+  {
+   "citation": "C. Villani, Fisher information in kinetic theory, arXiv:2501.00925v5",
+   "usedFor": "attribution of the subordination technique; credit for the numerical support of the 2D range and for the continuity argument near q = 3 (paper, Related work)",
+   "readWhat": "Theorem 22.4 and Example 22.5; §22 after Remark 22.7 (a numerical comparison of the inverse-power-law kernels with combinations of heat kernels for 2D q > 3/2 and 3D 2 < q < 7/3, described there as not a purely mathematical proof); Examples 19.2 and 19.3",
+   "evidenceLocator": "https://arxiv.org/abs/2501.00925v5",
+   "date": "2026-12-24"
+  },
+  {
+   "citation": "K. Du, Cumulative collisions and quantitative chaos in Kac's program, arXiv:2612.36337v1 [math.AP], posted on 22 December 2026",
+   "usedFor": "credit for the analytic proof of the condition in 3D for 2 < q ≤ 3 (Lemma A.1) and for the heat-kernel mixture of the chordal Riesz kernel on S² with a positive weight (Appendix A)",
+   "readWhat": "Lemma A.1, its proof and the representation of the reference kernel in Appendix A, read at the relevant lines on the re-check of 24 December; the 60-page PDF (SHA-256 3700a076…57a9d4) searched for two-dimensional results, of which it has none",
+   "evidenceLocator": "https://arxiv.org/abs/2612.36337v1",
+   "date": "2026-12-24"
+  },
+  {
+   "citation": "C. Liu, arXiv:2612.39622v1",
+   "usedFor": "prior-art screening (re-check)",
+   "readWhat": "§1.2, assumptions (1.6) and (H): collision kernels that are mixtures of heat kernels with a weight of inverse-power-law order; the inverse-power-law kernels themselves are not treated",
+   "evidenceLocator": "https://arxiv.org/abs/2612.39622v1",
+   "date": "2026-12-24"
+  },
+  {
+   "citation": "L. Silvestre, collisionkernel (GitHub repository)",
+   "usedFor": "the floating-point computations of ISV that the certificates replace",
+   "readWhat": "commit history (last commit 29 August 2024), metadata and file listing: Julia files and notebooks of floating-point subordination experiments in 3D and 2D",
+   "evidenceLocator": "https://github.com/luissilvestre/collisionkernel",
+   "date": "2026-12-24"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "The statements of ISV are used as they appear in arXiv:2409.01183v1; the published text (Invent. Math. 243(1) (2026) 127-179) was not compared with the preprint directly",
+   "closingQuestion": "Do the statements used have the same numbers and content in the published version?",
+   "triedOrSearched": "the publisher's site presented an automated-access check, which was not bypassed; one request for the HAL deposit (hal-04687106) at 04:21:55-04:23:55 UTC returned HTTP 504 and was not repeated; Ding, who cites the published version, refers to Theorem 1.2, Propositions 7.6, 7.11 and 9.11 and Lemma 8.1 under the same numbers and summarises their conclusions consistently with v1 (Theorem 1.2 and Proposition 7.11 are used here)",
+   "estimatedCost": "about an hour for a reader with access to the published text",
+   "cheap": true,
+   "decision": "OPEN",
+   "reasonOpen": "stated in the paper (Section 9) and REPORT.md (§7.1)",
+   "whyNotClosedNow": "access to the published text needs a person to pass the publisher's access check, which an automated run does not bypass; the candidate is frozen"
+  },
+  {
+   "limitation": "In 3D the local constant 11/2 is ISV Theorem 9.4, whose proof ISV credit to Ji; that proof is not reproduced",
+   "closingQuestion": "Does Theorem 2 depend on the value 11/2?",
+   "triedOrSearched": "every q-box of the 3D certificate was redone with 4.73, the earlier value of Guillen and Silvestre quoted by ISV (p. 26): it passes with Λ_{R_s} ≥ 4.2624 and Λ_{b_col} − γ²/4 ≥ 1.9379 (line B4 of cert/expected/gateB_3d.out)",
+   "estimatedCost": "days to weeks (a proof of a local constant on S² from scratch)",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "Theorem 2 holds with either cited value, but both are cited and neither proof is reproduced; in 2D the constant 4 is proved (Lemma 2.2)"
+  },
+  {
+   "limitation": "The Funk-Hecke formula is taken from Frank-Lieb and the characterisation of complete Bernstein functions from Schilling-Song-Vondraček as stated by Castillo; the monograph, Beckner (1993) and Pavlov-Samko (1984) were not consulted",
+   "closingQuestion": "Would reading the three primary sources change any step?",
+   "triedOrSearched": "the eigenvalue formula checked in Frank-Lieb (Corollary 4.3, eq. (4.7)) and, in ball arithmetic, against quadrature and an exact Beta sum (cert/fh_symbol_check.py: 150 checks and 45 negative controls); the hypersingular representation in Jin-Li-Xiong (eq. (1.4)); the Pick property is proved in the paper (Lemma 3.2)",
+   "estimatedCost": "hours with library access to the monograph and the 1984 note",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "stated in the paper (Section 9); needs library access outside this release"
+  },
+  {
+   "limitation": "The proof relies on Arb's ball arithmetic and on the code that implements the lemmas; it is not formally verified and has not been peer reviewed",
+   "closingQuestion": "Would an independent re-implementation (the 2D mesh, the Hurwitz-zeta reference P_s, the mixture code, the q ≥ 901 certificate) or a formalisation in a proof assistant close this?",
+   "triedOrSearched": "two rounds of AI-assisted adversarial review of the proofs and the code on 24 December 2026, the second returning PASS; exact checks of every floating-point choice (grids, branches, search seeds) and negative controls in the certificates; the release replay (REPLAY_RECEIPT.md)",
+   "estimatedCost": "weeks",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "outside the scope of this release; stated in the paper (Section 9) and REPORT.md (§7.3)"
+  },
+  {
+   "limitation": "The certified constants are not optimal: the 2D end points 963/640, 1459/64 and 901 depend on the mesh and box sizes; in Theorem 3(d) the margin is a factor 1.48 and the grazing-region constant 4.07 is about 3.7 times the floating-point maximum",
+   "closingQuestion": "Does any claim need sharper constants?",
+   "triedOrSearched": "no: the certified ranges overlap ((3/2, 8/5], [8/5, 1459/64], [20, 901], [901, ∞)) and every box has a certified margin (Theorems 2 and 3)",
+   "estimatedCost": "none for the claims; sharper constants would take days of mesh and lemma work",
+   "cheap": false,
+   "decision": "CLOSED"
+  },
+  {
+   "limitation": "b_col itself is not shown to be subordinate, and the hard-disc limit q = ∞ is not part of Theorem 3",
+   "closingQuestion": "Can the hard-disc limit or the subordination of b_col be added?",
+   "triedOrSearched": "ISV note that for large q in 2D b_col is not monotone decreasing on [0, π/2], so it cannot be subordinate (p. 32), and treat hard discs separately (p. 4)",
+   "estimatedCost": "unknown; a separate argument",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "not claimed; the hard-disc case is treated by ISV separately"
+  },
+  {
+   "limitation": "Other platforms: the λ-grid nodes are binary64 values of 2^(j/k) from the platform's pow, so another C library could change some printed digits (REPORT.md §7.6)",
+   "closingQuestion": "Do the certificates pass, under the semantic comparison of verify.sh, on Linux?",
+   "triedOrSearched": "the commands of the research CI were run on 24 December 2026 in python:3.13-slim containers (CPython 3.13.18, glibc 2.41, python-flint 0.9.0 with FLINT 3.6.0): verify.sh quick passed on linux/arm64 and, under emulation, on linux/amd64, and verify.sh full passed on linux/arm64 (5 of 5 runs; gateC_2d in 935 s); every output, timing lines removed, was byte-identical to the reference outputs (REPLAY_RECEIPT.md). The full suite has not been run on x86-64 hardware. After the text revision, a scratch commit of the final release tree passed the same commands again in the same containers: verify.sh quick on linux/arm64 and, under emulation, on linux/amd64, with every output, timing lines removed, byte-identical to the reference outputs",
+   "estimatedCost": "about 20 minutes of machine time in containers (done)",
+   "cheap": true,
+   "decision": "CLOSED"
+  }
+ ],
+ "review": {
+  "kind": "AI-assisted adversarial review (not peer review)",
+  "date": "2026-12-24",
+  "rounds": [
+   "Round 1 (03:54-03:57 UTC): overall fail on one gap (the displayed minimum Λ_{R_s} ≥ 4.80193 was selected by a floating-point comparison, and a monotonicity claim was not certified) and three minor items (the λ-grid was not described exactly; a docstring reversed the monotonicity of Q; \"no floating-point step remains\" was too literal). All resolved and none disputed: the minimum is now the exact minimum of 400 exact lower end points (number unchanged), the monotonicity claim was withdrawn, exact grid checks B2 and C0 were added, and the docstring and wording were corrected",
+   "Round 2 (06:06-06:09 UTC): overall PASS; the four round-1 items resolved. Three minor items, all fixed by 06:18 UTC: the description of Ding's summaries of ISV (now \"under the same numbers ... consistently\", with the Proposition 9.11 difference stated); region-H boxes were not checked for empty b-ranges (check C8.3a and negative control NC8e added); one floating-point print in C8.1 (now rounded outward)"
+  ],
+  "afterReview": "wording, metadata and licence edits only before freezing (06:20-06:27 UTC): the scope wording of the abstract, Section 1.2, README, AI_INDEX and REPORT.md (11/2 credited by ISV to Ji, 4.73 of Guillen and Silvestre, the hard-disc limit not treated, 4.0391 as the smallest per-box product), PDF metadata, the page count and the licence header; no claim, number, code or reference output changed; the PDF was rebuilt (16 pages, no warnings) and the changed page inspected. After the re-check of 07:52-07:58 UTC found Du's Lemma A.1, the release was stopped before any push, DOI reservation or deposit; the text was revised to credit Du and Villani's notes and to lead with the two-dimensional result (abstract, Sections 1.1-1.2, the remark after Corollary 4, Related work, bibliography, README, AI_INDEX, REPORT.md, PROOFS.md, PRIOR_ART_SEARCH.md) and refrozen at 08:35:11 UTC; no claim, number, program, run list or reference output changed (every program and reference output is byte-identical to the replayed files). The batch coordinator audited the refrozen package at 08:40 UTC (hashes, word differences read in full, credit wording, leak checks): PASS. The revision was not sent for a further review round"
+ },
+ "extensionScout": {
+  "by": "publisher, compiled from the frozen paper (Sections 1 and 9, Related work), REPORT.md (§7) and the batch brief: the extensions the package records as done or as limitations",
+  "date": "2026-12-24",
+  "proposals": [
+   "cover every 2D q > 3/2, including all large q at once, and 3D q ∈ (2, 7/3]",
+   "prove the 2D local constant instead of citing it",
+   "make the 3D result independent of the value 11/2 credited to Ji",
+   "compare the published ISV text with arXiv v1",
+   "the hard-disc limit q = ∞ in 2D",
+   "show that b_col itself is subordinate",
+   "an independent re-implementation or a formalisation of the certificates"
+  ],
+  "actions": [
+   "done: Theorem 3, with Theorem 3(d) uniform in q ≥ 901; in 3D, Theorem 2, an independent proof with sharper constants of a range that Du had proved analytically (2 < q ≤ 3)",
+   "done: Lemma 2.2 (Λlocal = 4 on S¹, optimal)",
+   "done in part: Theorem 2 also holds with 4.73 of Guillen and Silvestre (line B4); both values are cited",
+   "not done: the publisher's access check was not bypassed; Ding's citations cross-check two of the statements used",
+   "not done: ISV treat hard discs separately; stated as a limitation",
+   "not done: ISV note that it fails for large q in 2D; not claimed",
+   "not done: stated as a limitation (paper, Section 9)"
+  ]
+ }
+}

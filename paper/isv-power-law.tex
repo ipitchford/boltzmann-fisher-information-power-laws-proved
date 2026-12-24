@@ -1,0 +1,786 @@
+\documentclass[11pt,a4paper]{article}
+% Text: CC0-1.0.  Code in the accompanying bundle: MIT.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[final]{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[shortlabels]{enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Anonymous},pdftitle={The Imbert\textendash Silvestre\textendash Villani condition for inverse-power-law collision kernels in dimensions two and three: a computer-assisted proof}}
+
+\emergencystretch=2em
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\bcol}{b_{\mathrm{col}}}
+\newcommand{\Lloc}{\Lambda_{\mathrm{local}}}
+\newcommand{\Th}{\Theta}
+\newcommand{\Tl}{\Theta_\lambda}
+\DeclareMathOperator{\sinc}{sinc}
+
+\title{The Imbert--Silvestre--Villani condition for inverse-power-law collision kernels in dimensions two and three: a computer-assisted proof}
+\author{Anonymous}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Imbert, Silvestre and Villani proved that the Fisher information is non-increasing along the space-homogeneous Boltzmann flow with collision kernel $|v-v_*|^\gamma b(\cos\theta)$ whenever $|\gamma|\le2\sqrt{\Lambda_b}$, where $\Lambda_b$ is the best constant in a functional inequality on the sphere attached to the angular kernel $b$.
+For inverse-power-law potentials the angular kernel has no closed form, and the condition was checked by floating-point computation in two dimensions for every $q>3/2$ and in three dimensions for exponents $2<q<7/3$ (the very soft potentials not covered by their analytic bound).
+This paper proves the two-dimensional case, replacing the floating-point check by a proof: the condition holds for every $q>3/2$, with the local constant $4$ proved here, and for $q\ge901$ the bound $\Lambda_b\ge0.372>1/4$ is uniform in $q$, through analytic estimates at grazing angles and enclosures that are valid for all $q\ge901$ at once. The hard-disc limit $q=\infty$ itself is not treated.
+The analytic ingredient is that the chordal Riesz kernel $\sin(\theta/2)^{-m-2s}$ on the sphere $S^m$ is a mixture of heat kernels with a completely monotone weight, for every $m\ge1$ and $0<s<1$; for $m\ge2$ the key step follows from a recent theorem of Bouzeffour on ratios of gamma functions.
+The remaining step is an enclosure, in ball arithmetic and uniformly over boxes of exponents, of the ratio between the collision kernel and explicit reference kernels.
+In three dimensions, Du has proved the condition analytically for $2<q\le3$, using the chordal Riesz kernel on $S^2$ as reference and showing that it is a mixture of heat kernels with a positive weight. The method here gives an independent, computer-assisted proof for $2<q\le7/3$ with sharper constants: $\Lambda_b\ge4.039>\gamma^2/4$, where the bound of Du is about $2.12$ at $q=7/3$. This uses the local constant $11/2$ of Theorem~9.4 of Imbert, Silvestre and Villani, whose proof they credit to Ji, and still holds with the older value $4.73$ of Guillen and Silvestre.
+The proof is computer-assisted and AI-assisted. It has been checked internally, including an AI-assisted adversarial review of the proofs and the code; it has not been peer reviewed and is not formally verified in a proof assistant.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The condition of Imbert, Silvestre and Villani}
+Let $f(t,v)\ge0$, $v\in\R^d$, solve the space-homogeneous Boltzmann equation with collision kernel $B(|v-v_*|,\cos\theta)$, where $\theta$ is the deviation angle.
+In \cite{ISV25}, Imbert, Silvestre and Villani (ISV) proved that the Fisher information $\int|\nabla f|^2/f\dd v$ is non-increasing in time for a large class of kernels.
+For a kernel of the form $B=|v-v_*|^\gamma b(\cos\theta)$ their Theorem~1.2 requires
+\begin{equation}\label{eq:cond}
+  |\gamma|\le2\sqrt{\Lambda_b},
+\end{equation}
+where $\Lambda_b\ge0$ is the largest constant in a functional inequality, (1.4) of \cite{ISV25}, for even positive functions on $S^{d-1}$; it is recalled in Section~\ref{sec:framework}.
+
+For a repulsive potential proportional to $r^{1-q}$ (force $\propto r^{-q}$), $B=|v-v_*|^\gamma\bcol(\cos\theta)$, where the angular kernel $\bcol$ has no closed form, and
+\[
+  \gamma=\frac{q-5}{q-1},\quad s=\frac1{q-1}\quad(d=3),\qquad\qquad \gamma=\frac{q-3}{q-1},\quad s=\frac1{2(q-1)}\quad(d=2),
+\]
+with $\bcol(\cos\theta)\sim c\,\theta^{-(d-1)-2s}$ as $\theta\to0$.
+ISV consider $q>2$ in 3D and $q>3/2$ in 2D \cite[Section~1.2]{ISV25}.
+In 3D every kernel has $\Lambda_b\ge1$ \cite[Proposition~7.11]{ISV25}, which gives \eqref{eq:cond} when $|\gamma|\le2$, that is for $q\ge7/3$.
+For $2<q<7/3$ in 3D (very soft potentials, $-3<\gamma<-2$) and for every $q>3/2$ in 2D, ISV compared $\bcol$ with explicit kernels for which $\Lambda$ can be bounded below, and checked \eqref{eq:cond} by floating-point computation \cite[Section~1.3 and Appendix~A]{ISV25}.
+They noted that a proof that $\bcol$ itself is a mixture of heat kernels seemed out of reach.
+In three dimensions, Du \cite[Lemma~A.1]{Du26} has since proved \eqref{eq:cond} analytically for $2<q\le3$ (see Related work).
+
+\subsection{Results}
+Section~\ref{sec:framework} recalls the facts used from \cite{ISV25}.
+The first result is analytic.
+
+\begin{theorem}[subordination of the chordal Riesz kernel]\label{thm:S}
+Let $m\ge1$, $0<s<1$, and let $R_s(\theta)=\sin(\theta/2)^{-m-2s}$ on $S^m$, where $\theta$ is the angle between two points.
+There is a completely monotone function $\omega_s\ge0$ on $(0,\infty)$ with $\int_0^\infty\min(1,t)\,\omega_s(t)\dd t<\infty$ such that $R_s=\int_0^\infty h_t\,\omega_s(t)\dd t$ almost everywhere, where $h_t$ is the heat kernel of $S^m$.
+Consequently, with $d=m+1$, $R(z)=\Gamma(z+s)/\Gamma(z-s)$ and
+\begin{equation}\label{eq:Phi}
+  \Phi_s(\mu)=R\Bigl(\tfrac12+\sqrt{\mu+\tfrac{(m-1)^2}4}\Bigr)-R\Bigl(\tfrac m2\Bigr),
+\end{equation}
+the constant of $R_s$ satisfies $\Lambda_{R_s}\ge d\,\Phi_s(2\Lloc)/\Phi_s(2d)$, where $\Lloc$ is any constant for which the inequality \eqref{eq:92} of Section~\ref{sec:framework} holds.
+\end{theorem}
+
+For $m\ge2$ the main step, that $\Phi_s$ is a complete Bernstein function, is a consequence of a theorem of Bouzeffour \cite[Theorem~1]{Bou26}; our proof is independent and also covers $m=1$ (Section~\ref{sec:S}).
+For $m=2$, Du \cite[Appendix~A]{Du26} shows by the skew-product decomposition of Brownian motion that $R_s$ is a mixture of heat kernels with a positive weight, and uses it as a reference kernel in three dimensions.
+In 3D one may take $\Lloc=11/2$ \cite[Theorem~9.4]{ISV25}, whose proof ISV credit to Ji \cite{Ji24}, so that $\Lambda_{R_s}\ge3\Phi_s(11)/\Phi_s(6)$; in 2D, $\Lloc=4$ (Lemma~\ref{lem:loc2d}), so that $\Lambda_{R_s}\ge2\Phi_s(8)/\Phi_s(4)$.
+
+\begin{theorem}[three dimensions]\label{thm:3D}
+Let $d=3$ and $q\in(2,7/3]$.
+Then $c_1R_s\le\bcol\le C_2R_s$ on $(0,\pi)$ with $c_1/C_2\ge0.8431$, $\Lambda_{R_s}\ge4.7897$, and hence
+\[
+  \Lambda_{\bcol}\ge4.0391>\tfrac94\ge\tfrac{\gamma^2}4 .
+\]
+If $\Lloc=11/2$ is replaced by $4.73$, then $\Lambda_{R_s}\ge4.2624$ and $\Lambda_{\bcol}-\gamma^2/4\ge1.9379$ for every $q\in(2,7/3]$.
+\end{theorem}
+
+\begin{theorem}[two dimensions]\label{thm:2D}
+Let $d=2$ and $q>3/2$.
+Then $\Lambda_{\bcol}>\gamma^2/4$.
+More precisely, the comparison \eqref{eq:comp} holds with the following references and certified constants:
+\begin{enumerate}[(a)]
+\item $q\in(3/2,8/5]$: reference $R_s+R_{1/2}$, pointwise, $c_1/C_2\ge0.6981$;
+\item $q\in[8/5,1459/64]$: reference $R_s$, symmetrised, $c_1/C_2\ge0.0907$;
+\item $q\in[20,901]$: reference $P_s$, the kernel of $(-\Delta)^s$ on the circle, symmetrised, $c_1/C_2\ge0.1244$;
+\item $q\ge901$: reference $P_s$, symmetrised, $c_1\ge0.7573$ and $C_2\le4.0697$ for every such $q$ (normalisation \eqref{eq:b2D}), so $c_1/C_2\ge0.1860$ and $\Lambda_{\bcol}\ge0.3721>1/4>\gamma^2/4$.
+\end{enumerate}
+\end{theorem}
+
+In Theorem~\ref{thm:3D} and in Theorem~\ref{thm:2D}(a)--(c) the constants are minima over boxes of exponents. On every box the product of the certified $c_1/C_2$ and the certified lower bound for $\Lambda$ of the reference exceeds the certified upper bound for $\gamma^2/4$, and the minima need not be attained on the same box (Sections~\ref{sec:3D} and~\ref{sec:2D}); thus the bound $4.0391$ of Theorem~\ref{thm:3D}, the smallest of the products, is larger than $0.8431\cdot4.7897$.
+Parts~(a)--(c) use $\Lloc=4$, which Lemma~\ref{lem:loc2d} proves, so Theorem~\ref{thm:2D} does not rely on the proof of \cite[Theorem~9.4]{ISV25}; part~(d) needs only $\Lloc\ge1$ (Remark~\ref{rem:Lloc}).
+
+\begin{corollary}\label{cor:main}
+For inverse-power-law potentials with $q>2$ in 3D and $q>3/2$ in 2D, the hypothesis \eqref{eq:cond} of \cite[Theorem~1.2]{ISV25} holds.
+In the proof of \cite[Theorem~1.1]{ISV25} for these potentials, the floating-point step is replaced by a proof.
+\end{corollary}
+
+In three dimensions the floating-point step, for $2<q<7/3$, had already been replaced by the analytic proof of Du \cite[Lemma~A.1]{Du26}, which covers $2<q\le3$ with the bound $\Lambda_{\bcol}\ge1+\frac{13}{32}(2s)^{1+2s}$, about $2.12$ at $q=7/3$; Theorem~\ref{thm:3D} is an independent, computer-assisted proof with the sharper bound $\Lambda_{\bcol}\ge4.0391$.
+The two-dimensional case is not treated in \cite{Du26}.
+The corollary rests on the results of \cite{ISV25} listed in Section~\ref{sec:framework}, which were not re-checked here.
+ISV also deduce global existence of smooth solutions for very soft potentials in 3D from Theorem~1.2 \cite[Theorem~1.6]{ISV25}, under its hypothesis; for the inverse-power-law kernels with $2<q<7/3$, Theorem~\ref{thm:3D} supplies that hypothesis, as does \cite[Lemma~A.1]{Du26}.
+The other assumptions of \cite[Theorem~1.6]{ISV25} were not re-examined.
+
+\subsection{Method in brief}
+ISV reduce \eqref{eq:cond} to two inputs (Section~\ref{sec:framework}): a reference kernel $b_0$ with an explicit lower bound for $\Lambda_{b_0}$, and two-sided bounds $c_1b_0\le\bcol\le C_2b_0$, possibly after symmetrisation; then $\Lambda_{\bcol}\ge(c_1/C_2)\Lambda_{b_0}$.
+Lower bounds for $\Lambda_{b_0}$ are available when $b_0$ is \emph{subordinate}, that is, a mixture $\int h_t\,\omega\dd t$ of heat kernels with $\omega\ge0$ \cite[Proposition~9.3]{ISV25}.
+Theorem~\ref{thm:S} shows that the chordal Riesz kernel, which has the same singularity as $\bcol$, is subordinate.
+The bounds $c_1$ and $C_2$ come from an exact parametrisation of $\bcol$ by one variable $\lambda\in(0,\infty)$ (Section~\ref{sec:kernel}) and from monotonicity properties that turn values at finitely many exact points into enclosures over whole boxes in $(\lambda,q)$.
+For large $q$ in 2D the kernel develops a boundary layer and the enclosures must be uniform in $q$; this is done by analytic lemmas near grazing angles and by enclosures valid for all $q\ge901$ at once (Section~\ref{sec:large}).
+
+\subsection{Conventions and sources}
+All statement, equation and page numbers of \cite{ISV25} refer to the preprint arXiv:2409.01183v1, and the statements recalled in Section~\ref{sec:framework} are taken from it; the published text was not compared with the preprint directly.
+Ding \cite{Din26}, who cites the published version, refers to Theorem~1.2, Propositions~7.6, 7.11 and~9.11 and Lemma~8.1 of \cite{ISV25} under the same numbers as the preprint and summarises their conclusions consistently with it (for Proposition~9.11 Ding records the bound $\Lambda\ge d$, where the preprint states the equality $\Lambda_b=d$); Theorem~1.2 and Proposition~7.11 are among the statements used here.
+The plain-text file \texttt{PROOFS.md} of the accompanying bundle also cites line numbers of the output of \texttt{pdftotext -layout} (Poppler 26.01.0) applied to that preprint.
+In Proposition~2.5 of \cite{ISV25} the conclusion is printed as an equality\footnote{The statement of \cite[Proposition~2.5]{ISV25} (p.~9) prints ``$\Lambda_b=c_1\Lambda_0/C_2$''. Since $\Lambda_b$ is defined as the largest admissible constant, and the proof shows that (1.4) holds for $b$ with the constant $c_1\Lambda_0/C_2$, the conclusion is $\Lambda_b\ge c_1\Lambda_0/C_2$, as in the summary on p.~4 of \cite{ISV25}. We use it in this form.}; we use it as an inequality.
+
+\section{Facts used from Imbert--Silvestre--Villani}\label{sec:framework}
+
+For a kernel $b\ge0$ on $S^{d-1}$, $\Lambda_b$ is the largest constant such that, for every smooth $f:S^{d-1}\to(0,\infty)$ with $f(\sigma)=f(-\sigma)$,
+\begin{equation}\label{eq:14}
+  \int_{S^{d-1}}\Gamma_2^{B,\Delta}(\log f,\log f)\,f\dd\sigma\ \ge\ \Lambda_b\iint_{S^{d-1}\times S^{d-1}}\frac{(f(\sigma')-f(\sigma))^2}{f(\sigma')+f(\sigma)}\,b(\sigma'\cdot\sigma)\dd\sigma'\dd\sigma,
+\end{equation}
+where $\Gamma_2^{B,\Delta}$ is the iterated carr\'e du champ defined in \cite[Section~4]{ISV25}; this is \cite[(1.4)]{ISV25}.
+The following facts are used.
+
+\begin{enumerate}[(F1)]
+\item \emph{Theorem 1.2 of \cite{ISV25}.} If $B=|v-v_*|^\gamma b(\cos\theta)$ and $|\gamma|\le2\sqrt{\Lambda_b}$, the Fisher information is non-increasing along the flow.
+\item \emph{Symmetrisation} \cite[p.~4]{ISV25}. Since \eqref{eq:14} concerns even functions only, $\Lambda_b$ does not change when $b(c)$ is replaced by $\frac12[b(c)+b(-c)]$.
+\item \emph{Comparison} \cite[(1.7) and Proposition~2.5]{ISV25}. If
+\begin{equation}\label{eq:comp}
+  c_1\,[b_0(c)+b_0(-c)]\le b(c)+b(-c)\le C_2\,[b_0(c)+b_0(-c)]\qquad(c\in[-1,1]),
+\end{equation}
+then $\Lambda_b\ge(c_1/C_2)\Lambda_{b_0}$. A pointwise bound $c_1b_0\le b\le C_2b_0$ on $(0,\pi)$ implies \eqref{eq:comp}.
+\item \emph{Linearity} \cite[Lemma~4.6]{ISV25}. $\Gamma_2^{B,\Delta}(f,f)=\frac12\int|\nabla f(\sigma')-\nabla f(\sigma)|^2_{\sigma',\sigma}\,b(\sigma'\cdot\sigma)\dd\sigma'$, with the notation of \cite[(4.7)]{ISV25}; in particular it is linear in $b$ and non-negative.
+\item \emph{Subordinate kernels} \cite[Section~9]{ISV25}. Let $\Lloc>0$ be a constant such that, for every smooth $f:S^{d-1}\to(0,\infty)$ with $f(\sigma)=f(-\sigma)$,
+\begin{equation}\label{eq:92}
+  \Lloc\int_{S^{d-1}}\frac{|\nabla f|^2}{f}\dd\sigma\ \le\ \int_{S^{d-1}}\Gamma_2(\log f,\log f)\,f\dd\sigma,
+\end{equation}
+where $\Gamma_2(g,g)=\frac12\Delta|\nabla g|^2-\nabla g\cdot\nabla\Delta g$ is the iterated carr\'e du champ of the Laplace--Beltrami operator \cite[Section~4]{ISV25}; this is \cite[(9.2)]{ISV25}.
+If $b=\int_0^\infty h_t\,\omega(t)\dd t$ with $\omega\ge0$, where $h_t$ is the heat kernel of $S^{d-1}$, then
+\begin{equation}\label{eq:93}
+  \Lambda_b\ge d\,\frac{\int_0^\infty\omega(t)(1-e^{-2\Lloc t})\dd t}{\int_0^\infty\omega(t)(1-e^{-2dt})\dd t}.
+\end{equation}
+\cite[Proposition~9.3]{ISV25} states \eqref{eq:93} with $\Lloc=d+3-1/(d-1)$, the constant for which \cite[Theorem~9.4]{ISV25} asserts \eqref{eq:92}.
+Its proof uses Theorem~9.4 only in \cite[Lemma~9.7]{ISV25}, which integrates \eqref{eq:92} along the heat flow, so \eqref{eq:93} holds for every constant $\Lloc$ for which \eqref{eq:92} holds.
+For $d=3$ we use $\Lloc=11/2$ from \cite[Theorem~9.4]{ISV25}, which ISV credit to Ji \cite{Ji24}; ISV also state that \eqref{eq:92} was proved earlier by Guillen and Silvestre \cite{GS23} with the optimal constant in 2D and with $\Lloc=4.73$ in 3D \cite[p.~26]{ISV25}.
+For $d=2$, Lemma~\ref{lem:loc2d} below proves \eqref{eq:92} with $\Lloc=4$.
+\item \emph{Fractional Laplacian} \cite[Corollary~9.10]{ISV25}. The kernel $b_s$ of $(-\Delta)^s$ on $S^{d-1}$ has the form in (F5) with $\omega(t)=c_s\,t^{-1-s}$ for a constant $c_s>0$, and \eqref{eq:93} gives $\Lambda_{b_s}\ge\Lloc^s\,d^{1-s}$ for every $\Lloc$ as in (F5); in 2D, with $\Lloc=4$, $\Lambda_{b_s}\ge2^{1+s}$.
+\end{enumerate}
+
+A sum of two kernels of the form $\int h_t\,\omega_i\dd t$ with $\omega_i\ge0$ has the same form with the weight $\omega_1+\omega_2\ge0$, so (F5) applies to it directly; this is how the mixture in Theorem~\ref{thm:2D}(a) is treated.
+A cruder but more general principle follows from (F4).
+
+\begin{lemma}[mixtures]\label{lem:mix}
+If $b_1,b_2\ge0$ and $\kappa>0$, then $\Lambda_{b_1+b_2}\ge\min(\Lambda_{b_1},\Lambda_{b_2})$ and $\Lambda_{\kappa b_1}=\Lambda_{b_1}$.
+\end{lemma}
+
+\begin{proof}
+By (F4) the left side of \eqref{eq:14} is $L_{b}(f)=\int\Gamma_2^{B,\Delta}(\log f,\log f)f\dd\sigma$, which is linear in $b$; the double integral on the right, $D_b(f)\ge0$, is linear in $b$ as well.
+If $L_{b_i}(f)\ge\Lambda_{b_i}D_{b_i}(f)$ for $i=1,2$, then $L_{b_1+b_2}(f)=L_{b_1}(f)+L_{b_2}(f)\ge\min(\Lambda_{b_1},\Lambda_{b_2})\,(D_{b_1}(f)+D_{b_2}(f))=\min(\Lambda_{b_1},\Lambda_{b_2})\,D_{b_1+b_2}(f)$.
+Scaling $b$ by $\kappa$ multiplies both sides by $\kappa$.
+\end{proof}
+
+The certificates do not use Lemma~\ref{lem:mix}: \eqref{eq:93} with the summed weight gives a better constant for the mixture, and the other references are single kernels.
+
+The constant used in 2D is the case $d=2$ of \cite[Theorem~9.4]{ISV25}, where $d+3-1/(d-1)=4$.
+The following short proof is included so that the 2D results do not rely on the proofs in \cite{GS23,Ji24}.
+
+\begin{lemma}[the constant $\Lloc$ in 2D]\label{lem:loc2d}
+For $d=2$, \eqref{eq:92} holds with $\Lloc=4$: for every smooth $f:S^1\to(0,\infty)$ with $f(\sigma)=f(-\sigma)$,
+\[
+  4\int_{S^1}\frac{|\nabla f|^2}{f}\dd\sigma\ \le\ \int_{S^1}\Gamma_2(\log f,\log f)\,f\dd\sigma .
+\]
+The constant $4$ cannot be increased.
+\end{lemma}
+
+\begin{proof}
+Parametrise $S^1$ by arc length $\theta\in[0,2\pi)$, so that $\nabla$ and $\Delta$ act as $\partial_\theta$ and $\partial_\theta^2$, and write $'$ for $\partial_\theta$.
+The condition $f(\sigma)=f(-\sigma)$ says that $f$ is $\pi$-periodic.
+For a smooth function $u$, $\Gamma_2(u,u)=\frac12(u'^2)''-u'u'''=u''^2$.
+Let $h=\sqrt f$, which is smooth, positive and $\pi$-periodic.
+Then $|\nabla f|^2/f=4h'^2$ and, since $(\log f)''=2(h''/h-h'^2/h^2)$,
+\[
+  \Gamma_2(\log f,\log f)\,f=4\Bigl(h''-\frac{h'^2}{h}\Bigr)^2 .
+\]
+Since $(h'^3)'=3h'^2h''$, an integration by parts gives $\int h''h'^2/h\dd\theta=\frac13\int h'^4/h^2\dd\theta$, and therefore
+\[
+  \int\Gamma_2(\log f,\log f)\,f\dd\theta=4\int h''^2\dd\theta+\frac43\int\frac{h'^4}{h^2}\dd\theta\ \ge\ 4\int h''^2\dd\theta .
+\]
+The function $h'$ is $\pi$-periodic with mean zero, so its Fourier series on $[0,2\pi)$ contains only the frequencies $\pm2,\pm4,\dots$, and Parseval's identity gives $\int h''^2\dd\theta\ge4\int h'^2\dd\theta$.
+Hence the right side of \eqref{eq:92} is at least $16\int h'^2\dd\theta=4\int|\nabla f|^2/f\dd\theta$.
+For $f=1+\varepsilon\cos2\theta$, $\int|\nabla f|^2/f\dd\theta=4\pi\varepsilon^2+O(\varepsilon^3)$ and $\int\Gamma_2(\log f,\log f)f\dd\theta=16\pi\varepsilon^2+O(\varepsilon^3)$ as $\varepsilon\to0$, so no constant larger than $4$ is possible.
+\end{proof}
+
+Evenness enters only through the absence of the frequencies $\pm1$: for $f=1+\varepsilon\cos\theta$ the ratio of the two sides of \eqref{eq:92} tends to $1$.
+
+\section{Proof of Theorem~\ref*{thm:S}}\label{sec:S}
+
+Throughout, $m\ge1$, $0<s<1$, $R(z)=\Gamma(z+s)/\Gamma(z-s)$, $c=(m-1)/2$, and $P_\ell$ is the zonal spherical harmonic of degree $\ell$ on $S^m$ with $P_\ell(1)=1$.
+Since $1/\Gamma$ is entire, $R$ is analytic wherever $\Gamma(z+s)$ is.
+
+\begin{lemma}[Funk--Hecke symbol]\label{lem:FH}
+For every $\ell\ge0$,
+\[
+  \int_{S^m}\bigl(1-P_\ell(\cos\theta)\bigr)\sin(\theta/2)^{-m-2s}\dd\sigma'=K_{m,s}\bigl[R(\ell+\tfrac m2)-R(\tfrac m2)\bigr],\qquad K_{m,s}=\frac{2^m\pi^{m/2}|\Gamma(-s)|}{\Gamma(\frac m2+s)} .
+\]
+\end{lemma}
+
+\begin{proof}
+For $0<\lambda<m$, the Funk--Hecke formula gives the eigenvalue of the kernel $|x-y|^{-\lambda}$ on spherical harmonics of degree $\ell$ on $S^m$:
+\[
+  \mu_\ell(\lambda)=2^{m-\lambda}\pi^{m/2}\,\frac{\Gamma(\frac{m-\lambda}2)}{\Gamma(\frac\lambda2)}\,\frac{\Gamma(\ell+\frac\lambda2)}{\Gamma(\ell+m-\frac\lambda2)} .
+\]
+This is \cite[Corollary~4.3, (4.7)]{FL12} after the reflection and duplication formulas; Frank and Lieb note that it appears in \cite{Bec93}.
+Hence $\int(1-P_\ell)|x-y|^{-\lambda}\dd\sigma'=\mu_0(\lambda)-\mu_\ell(\lambda)$ for $0<\lambda<m$.
+The left side is analytic in $\lambda$ on $\{\operatorname{Re}\lambda<m+2\}$, because $1-P_\ell(\cos\theta)=O(\theta^2)$ and $\dd\sigma'\sim\theta^{m-1}\dd\theta$.
+The right side equals
+\[
+  2^{m-\lambda}\pi^{m/2}\,\Gamma\bigl(\tfrac{m-\lambda}2\bigr)\Bigl[\frac1{\Gamma(m-\frac\lambda2)}-\frac{\Gamma(\ell+\frac\lambda2)}{\Gamma(\frac\lambda2)\Gamma(\ell+m-\frac\lambda2)}\Bigr],
+\]
+which is meromorphic; in the strip $0<\operatorname{Re}\lambda<m+2$ its only possible singularity is the pole of $\Gamma(\frac{m-\lambda}2)$ at $\lambda=m$, where the bracket vanishes, so it is removable.
+By the identity theorem the two sides agree at $\lambda=m+2s$.
+There $\Gamma(\frac{m-\lambda}2)=\Gamma(-s)<0$, the gamma ratios become $R(\ell+\frac m2)$ and $R(\frac m2)$, and $|x-y|=2\sin(\theta/2)$ contributes the factor $2^{m+2s}$; the powers of $2$ combine to $2^m$.
+\end{proof}
+
+Lemma~\ref{lem:FH} agrees with the hypersingular representation of the operator $\Gamma(\mathcal B+\frac12+s)/\Gamma(\mathcal B+\frac12-s)$, $\mathcal B=\sqrt{-\Delta+c^2}$, which Jin, Li and Xiong \cite[(1.4)]{JLX14} attribute to Pavlov and Samko \cite{PS84}.
+It was also checked in ball arithmetic against direct quadrature and an exact series (Section~\ref{sec:computation}).
+
+Let $F(w)=R(\frac12+w)=\Gamma(a+w)/\Gamma(b+w)$ with $a=\frac12+s$, $b=\frac12-s$.
+It is analytic on $\{\operatorname{Re}w>-a\}$, a neighbourhood of the closed quarter plane $\overline Q$, $Q=\{\operatorname{Re}w>0,\ \operatorname{Im}w>0\}$.
+
+\begin{lemma}[Pick property]\label{lem:pick}
+$\operatorname{Im}F>0$ on $Q$.
+\end{lemma}
+
+\begin{proof}
+On $w>0$, $F$ is real.
+On $w=it$, $t>0$, the reflection formula $\Gamma(b+it)\Gamma(a-it)=\pi/\sin(\pi(b+it))$ gives $F(it)=|\Gamma(a+it)|^2\sin(\pi(b+it))/\pi$, so
+\[
+  \operatorname{Im}F(it)=\pi^{-1}|\Gamma(a+it)|^2\sin(\pi s)\sinh(\pi t)>0 .
+\]
+By Stirling's formula \cite[5.11.12]{DLMF}, $F(w)=w^{2s}(1+O(|w|^{-1}))$ uniformly on $\overline Q$, so $|F(w)|\le C(1+|w|)^{2s}$ there.
+Fix $\beta\in(2s,2)$ and $\varepsilon>0$, and let $u_\varepsilon=\operatorname{Im}F+\varepsilon\operatorname{Re}[(e^{-i\pi/4}w)^\beta]$.
+On $\overline Q$, $|\arg(e^{-i\pi/4}w)|\le\pi/4$, so $\operatorname{Re}[(e^{-i\pi/4}w)^\beta]\ge\cos(\beta\pi/4)|w|^\beta\ge0$.
+Thus $u_\varepsilon$ is harmonic in $Q$, non-negative on $\partial Q$, and tends to $+\infty$ uniformly as $|w|\to\infty$ in $\overline Q$, since $\beta>2s$.
+The minimum principle on $Q\cap\{|w|<r\}$ for large $r$ gives $u_\varepsilon\ge0$ on $Q$; letting $\varepsilon\to0$ gives $\operatorname{Im}F\ge0$ on $Q$.
+As $\operatorname{Im}F$ is harmonic, non-negative and positive on the imaginary axis, the strong minimum principle gives $\operatorname{Im}F>0$ in $Q$.
+\end{proof}
+
+The same boundary computation is Lemma~4 of \cite{Bou26}.
+
+\begin{lemma}[complete Bernstein property]\label{lem:cbf}
+$\Phi_s(\mu)=F(\sqrt{\mu+c^2})-F(c)$, with the principal square root, is a complete Bernstein function with no drift and no killing term:
+$\Phi_s(\mu)=\int_0^\infty(1-e^{-\mu t})\,\mathfrak m(t)\dd t$, where $\mathfrak m$ is completely monotone and $\int_0^\infty\min(1,t)\,\mathfrak m(t)\dd t<\infty$.
+\end{lemma}
+
+\begin{proof}
+The map $\mu\mapsto\sqrt{\mu+c^2}$ sends the upper half-plane onto $Q$, so $\operatorname{Im}\Phi_s>0$ there by Lemma~\ref{lem:pick}.
+$\Phi_s$ is analytic on $\C\setminus(-\infty,-c^2]\supseteq\C\setminus(-\infty,0]$ and real on $(-c^2,\infty)$.
+On that half-line $\operatorname{Im}\Phi_s(x+iy)>0=\operatorname{Im}\Phi_s(x)$ for $y>0$, so $\Phi_s'(x)=\partial_y\operatorname{Im}\Phi_s(x)\ge0$ by the Cauchy--Riemann equations; with $\Phi_s(0)=0$ this gives $\Phi_s\ge0$ on $(0,\infty)$.
+A function $(0,\infty)\to[0,\infty)$ with an analytic extension to $\C\setminus(-\infty,0]$ that maps the upper half-plane into itself is a complete Bernstein function \cite[Theorem~6.2]{SSV12}, as stated in \cite[Theorem~2.1]{Cas26}.
+Its killing term is $\Phi_s(0+)=0$, and its drift is $\lim_{\mu\to\infty}\Phi_s(\mu)/\mu=0$, since $\Phi_s(\mu)\sim\mu^s$ by Stirling's formula.
+\end{proof}
+
+\begin{remark}
+Bouzeffour \cite[Theorem~1]{Bou26} proves that $\kappa^{2s}\Gamma(a+\nu)/\Gamma(b+\nu)$, $\nu=\sqrt{b^2+z/\kappa^2}$, is a complete Bernstein function of $z$ for all $\kappa>0$ and $0<s<1$.
+With $\kappa=1$, $\Phi_s(\mu)=m_{1,s}(\mu+\delta)-m_{1,s}(\delta)$ with $\delta=c^2-b^2$.
+For $m\ge2$, $\delta>0$, and a positive shift of a complete Bernstein function, minus its value at $0$, is again one (its L\'evy density is multiplied by $e^{-\delta t}$); so Lemma~\ref{lem:cbf} for $m\ge2$ follows from \cite[Theorem~1]{Bou26}.
+For $m=1$, $\delta=-b^2\le0$ and the shift reaches the branch point; this case is covered by the proof above.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:S}]
+Let $\omega_s=K_{m,s}\mathfrak m\ge0$ and $b_\omega=\int_0^\infty h_t\,\omega_s(t)\dd t$.
+The heat kernel satisfies $\int(1-P_\ell)h_t\dd\sigma'=1-e^{-\ell(\ell+m-1)t}$, and all integrands are non-negative, so by Tonelli and Lemma~\ref{lem:cbf}
+\[
+  \int(1-P_\ell)\,b_\omega\dd\sigma'=K_{m,s}\Phi_s(\ell(\ell+m-1))=K_{m,s}\bigl[R(\ell+\tfrac m2)-R(\tfrac m2)\bigr]=\int(1-P_\ell)\,R_s\dd\sigma'
+\]
+for every $\ell\ge1$, because $\sqrt{\ell(\ell+m-1)+c^2}=\ell+c$; the last equality is Lemma~\ref{lem:FH}.
+Write $t=\cos\theta$, $w_m(t)=(1-t^2)^{(m-2)/2}$ and $D=b_\omega-R_s$ as functions of $t\in[-1,1)$.
+The polynomials $(1-P_\ell(t))/(1-t)$, $\ell\ge1$, have degree exactly $\ell-1$, so they span all polynomials, and $\int_{-1}^1p(t)(1-t)D(t)w_m(t)\dd t=0$ for every polynomial $p$.
+Both $(1-t)R_sw_m$ and $(1-t)b_\omega w_m$ are integrable: the first behaves like $\theta^{1-2s}$ near $\theta=0$, and the integral of the second is $K_{m,s}\Phi_s(m)$ up to a constant factor (the case $\ell=1$).
+By the Weierstrass theorem the finite measure $(1-t)Dw_m\dd t$ vanishes, so $b_\omega=R_s$ almost everywhere.
+Kernels enter \eqref{eq:14} only through integrals, so $\Lambda_{R_s}=\Lambda_{b_\omega}$, and \eqref{eq:93} with $\int_0^\infty\omega_s(t)(1-e^{-\mu t})\dd t=K_{m,s}\Phi_s(\mu)$ gives the bound.
+\end{proof}
+
+For $S^2$, $\frac12+\sqrt{\mu+\frac14}$ equals $3$ at $\mu=6$ and $(1+\sqrt{45})/2$ at $\mu=11$; for $S^1$, $\frac12+\sqrt\mu$ equals $\frac52$ at $\mu=4$ and $\frac12+2\sqrt2$ at $\mu=8$.
+At $s=1$, $R(z)=z(z-1)$ and $\Phi_s(\mu)=\mu$, giving the limits $11/2$ in 3D and $4$ in 2D; at $s=\frac12$ in 2D, $\Phi_s(\mu)=\sqrt\mu$ and $\Lambda_{R_{1/2}}\ge2\sqrt2$.
+
+\section{The collision kernel}\label{sec:kernel}
+
+\subsection{Parametrisation}
+Following \cite[Appendix~A.1]{ISV25}, take the potential $\psi_0r^{1-q}/(q-1)$ with $\psi_0=\frac14$ (another value multiplies $\bcol$ by a constant, which does not change $\Lambda$).
+With impact parameter $p$, the deviation angle and the angular kernel are
+\[
+  \theta(p)=\pi-2p\int_{r_0}^\infty\frac{\dd r}{r^2\sqrt{1-p^2/r^2-4\psi_0/r^{q-1}}},\qquad \bcol(\cos\theta)=-\Bigl(\frac p{\sin\theta}\Bigr)^{d-2}\frac{\dd p}{\dd\theta} .
+\]
+Let $n=q-1$.
+Substitute $u=1/r$, then $u=u_0x$ where $u_0$ is the root of $1=p^2u_0^2+u_0^n$, then $\lambda=1/(pu_0)^2-1$, so that $u_0^n=\lambda/(1+\lambda)$, and finally $x=\sin\varphi$.
+The radicand becomes $(pu_0)^2(1-x^2)(1+\lambda g)$ with
+\begin{equation}\label{eq:g}
+  g(\varphi)=g_n(\varphi)=\frac{1-\sin^n\varphi}{\cos^2\varphi}\qquad(0\le\varphi<\tfrac\pi2),\qquad g_n(\tfrac\pi2)=\tfrac n2 .
+\end{equation}
+Hence $\theta=\Theta(\lambda)$ with
+\[
+  \Theta(\lambda)=\pi-2I(\lambda),\quad I(\lambda)=\int_0^{\pi/2}\frac{\dd\varphi}{\sqrt{1+\lambda g}},\qquad \Theta_\lambda:=\frac{\dd\Theta}{\dd\lambda}=\int_0^{\pi/2}\frac{g\dd\varphi}{(1+\lambda g)^{3/2}}>0,
+\]
+and $\varepsilon:=p^{-n}=\lambda(1+\lambda)^{(n-2)/2}$, $\varepsilon_\lambda=(1+\lambda)^{(n-4)/2}(1+\lambda n/2)>0$.
+So $\Theta$ is an increasing bijection of $(0,\infty)$ onto $(0,\pi)$, and
+\begin{equation}\label{eq:b}
+  \bcol=\frac{s\,\varepsilon^{-1-2s}\varepsilon_\lambda}{\sin\Theta\cdot\Theta_\lambda}\quad(d=3,\ sn=1),\qquad \bcol=\frac{2s\,\varepsilon^{-1-2s}\varepsilon_\lambda}{\Theta_\lambda}\quad(d=2,\ 2sn=1).
+\end{equation}
+Write $A=\Theta/\lambda=\int\frac{2g}{u(1+u)}\dd\varphi$ with $u=\sqrt{1+\lambda g}$, $C=(1+\lambda)^{3/2}\Theta_\lambda$, $B=(1+\lambda)^{1/2}I$, $G_1=\int_0^{\pi/2}g\dd\varphi$ and $G_{-1/2}=\int_0^{\pi/2}g^{-1/2}\dd\varphi$.
+Integrating by parts, $G_1=n\int_0^{\pi/2}\sin^n\varphi\dd\varphi=\sqrt\pi\,\Gamma(\frac{n+1}2)/\Gamma(\frac n2)$.
+
+\subsection{Exact forms of the ratio}
+In 3D let $\rho=\bcol/R_s=\bcol\sin(\Theta/2)^{2+2s}$.
+Using $sn=1$ and either $\sin(\Theta/2)=\frac{\lambda A}2\sinc(\Theta/2)$ or $\sin(\Theta/2)=\cos I$, $\cos(\Theta/2)=I\sinc I$:
+\begin{align*}
+  \rho&=\frac s2\Bigl(\frac A2\Bigr)^{1+2s}\sinc(\Theta/2)^{1+2s}\,\frac{(1+\lambda)^{2s-1/2}(1+\lambda n/2)}{\cos(\Theta/2)\,C}
+  =\frac s2\,\frac{(1+1/\lambda)^{2s}(1/\lambda+n/2)\cos(I)^{1+2s}}{B\,C\,\sinc I}.
+\end{align*}
+In 2D let $\rho_2=\bcol/\sin(\theta/2)^{-1-2s}$; with $2sn=1$,
+\[
+  \rho_2=2s\Bigl(\frac A2\Bigr)^{1+2s}\sinc(\Theta/2)^{1+2s}\,\frac{(1+\lambda)^{2s}(1+\lambda n/2)}{C}
+  =2s\,\frac{(1+1/\lambda)^{2s}(1/\lambda+n/2)\cos(I)^{1+2s}}{C}.
+\]
+By monotone convergence $A(0)=C(0)=G_1$ and $B(\infty)=C(\infty)=G_{-1/2}$, so $\rho(0+)=sG_1^{2s}/2^{2+2s}$ and $\rho(\infty)=1/(4G_{-1/2}^2)$.
+The small-angle constant $\lim_{\theta\to0}\bcol\theta^{2+2s}=sG_1^{2s}$ agrees with the formula of \cite[Appendix~A.1]{ISV25}, since $s=1/(q-1)$ and $G_1=\sqrt\pi\,\Gamma(q/2)/\Gamma((q-1)/2)$; at $q=9/4$ and $q=2.01$ it equals $1.019463053$ and $1.003701347$, in agreement with a separate double-precision evaluation of that formula.
+At $q=2$ in 3D, $g=1/(1+\sin\varphi)$, $G_{-1/2}=2$ and $\rho\equiv\frac1{16}$ (Rutherford's kernel $\sin(\theta/2)^{-4}$); at $q=2$ in 2D, $\rho_2\equiv\frac14$; at $q=3$, $g\equiv1$ and everything is explicit.
+These serve as positive controls.
+
+\subsection{Monotonicity}
+\begin{lemma}\label{lem:mono}
+\begin{enumerate}[(i)]
+\item $g_n$ is monotone in $\varphi$: decreasing for $n<2$, increasing for $n>2$; $\frac n2\le g\le1$ for $n\le2$ and $1\le g\le\frac n2$ for $n\ge2$. For fixed $\varphi$, $g_n$ is non-decreasing in $n$.
+\item For fixed $g>0$: $\frac{2g}{u(1+u)}=\frac2\lambda(1-\frac1u)$, $(1+\lambda g)^{-1/2}$ and $g(1+\lambda g)^{-3/2}$ are non-increasing in $\lambda$, so $A$, $I$ and $\Theta_\lambda$ are non-increasing and $\Theta$ is increasing. If $g\le1$, then $B$ and $C$ are non-decreasing in $\lambda$; if $g\ge1$, they are non-increasing.
+\item For fixed $\lambda$: $F_A(g)=\frac2\lambda(1-(1+\lambda g)^{-1/2})$ is increasing in $g$, $(1+\lambda g)^{-1/2}$ and $g^{-1/2}$ are decreasing, and $g(1+\lambda g)^{-3/2}$ is unimodal with its maximum at $g=2/\lambda$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+With $c=\cos^2\varphi$ and $k=n/2$, $g=(1-(1-c)^k)/c=k\int_0^1(1-cv)^{k-1}\dd v$, which gives (i) in $\varphi$; with $u=\sin^2\varphi\in[0,1)$, $g=(1-u^{k})/(1-u)$, which is non-decreasing in $k$ because $u^k$ is non-increasing in $k$.
+For (ii), $B=\int((1+\lambda)/(1+\lambda g))^{1/2}$ and $C=\int g((1+\lambda)/(1+\lambda g))^{3/2}$, and $\partial_\lambda\frac{1+\lambda}{1+\lambda g}=\frac{1-g}{(1+\lambda g)^2}$. Part (iii) is elementary.
+\end{proof}
+
+\subsection{Rigorous quadrature and enclosures over boxes}\label{sec:enclosure}
+Cut $[0,\pi/2]$ into pieces and enclose $g$ at the nodes in ball arithmetic (at an interior node, $g=-\operatorname{expm1}(\frac n2\log\sin^2\varphi)/\cos^2\varphi$, valid when $n$ is a ball).
+By Lemma~\ref{lem:mono}(i), on each piece $g$ lies in the hull of the two endpoint enclosures.
+For a monotone integrand the piece integral lies between the piece length times the values at the two ends of the hull; for the unimodal integrand of $\Theta_\lambda$ the maximum is at an end or at the peak $2/\lambda$ if the peak lies in the hull.
+Summing gives rigorous enclosures of $A$, $I$, $\Theta_\lambda$, $C$, $B$ and $G_{-1/2}$ at any exact $\lambda$.
+
+The $\lambda$-axis is cut at nodes $\lambda_j$ that are binary64 approximations of $2^{j/64}$, embedded exactly; the code checks exactly that the nodes are positive and strictly increasing and that the ends are exactly $2^{-12}$ and $2^{14}$.
+On $[\lambda_a,\lambda_b]$, Lemma~\ref{lem:mono}(ii) bounds every ingredient by its values at the two ends, and $\sinc$ and $\cos$ are decreasing on $[0,\pi/2]$; each exact form of $\rho$ is then evaluated in interval arithmetic over the box (the first form for $\lambda\le4$, the second for $\lambda\ge1/4$, intersected where both apply; disjoint enclosures fail safe).
+The tails use the limits: on $[0,\lambda_{\min}]$, $A\in[A(\lambda_{\min}),G_1]$, $C$ between $G_1$ and $C(\lambda_{\min})$, $\Theta\in[0,\Theta(\lambda_{\min})]$; on $[\lambda_{\max},\infty]$, with $\tau=1/\lambda\in[0,1/\lambda_{\max}]$, $I\in[0,I(\lambda_{\max})]$ and $B$, $C$ between their values at $\lambda_{\max}$ and $G_{-1/2}$.
+Since $\Theta$ is a bijection onto $(0,\pi)$, this bounds the ratio at every angle.
+The exponent $q$ enters through closed boxes $[q_a,q_b]$, with $n$ and $s$ carried as independent balls, so every bound holds for every $q$ in the box.
+Binary64 arithmetic is used only to build grids, to choose formula branches and to seed searches; each such choice is followed by an exact or interval check, so no floating-point bound enters the proof.
+
+\section{Three dimensions: proof of Theorem~\ref*{thm:3D}}\label{sec:3D}
+
+Here $s=1/(q-1)\in[3/4,1)$, $\gamma=1-4s$, and the reference is $R_s=\sin(\theta/2)^{-2-2s}$ on $S^2$, so that $\Lambda_{R_s}\ge3\Phi_s(11)/\Phi_s(6)$ by Theorem~\ref{thm:S}.
+The interval $[2,7/3]$ is covered by 32 boxes of width $1/96$.
+On each, the enclosure of Section~\ref{sec:enclosure} (256 pieces of equal length in $\varphi$, 64 points per octave in $\lambda$ on $[2^{-12},2^{14}]$, both tails) gives certified $c_1$ and $C_2$ with $c_1R_s\le\bcol\le C_2R_s$ pointwise; $\Lambda_{R_s}$ is bounded below over the $s$-range of the box; and the product is compared with an upper bound for $\gamma^2/4$.
+All 32 comparisons hold (Table~\ref{tab:3D}).
+
+The lower bound for $\Lambda_{R_s}$ uses $\Lloc=11/2$.
+Repeating every box with $\Lloc=4.73$, that is with $\Lambda_{R_s}\ge3\Phi_s(9.46)/\Phi_s(6)$, all boxes still pass, with $\Lambda_{R_s}\ge4.2624$ and a margin $\Lambda_{\bcol}-\gamma^2/4\ge1.9379$.
+This proves Theorem~\ref{thm:3D}.
+With the analytic bound $\Lambda_b\ge1$ for $q\ge7/3$ \cite[Proposition~7.11]{ISV25}, condition \eqref{eq:cond} holds for every $q>2$ in 3D.
+
+\begin{table}[ht]
+\centering
+\caption{Three dimensions: certified values (\texttt{gateB\_3d.py}). Numbers are rounded outward from the certified enclosures.}\label{tab:3D}
+\begin{tabular}{@{}lr@{}}
+\toprule
+quantity & certified value\\
+\midrule
+$\Lambda_{R_s}$, $s\in[3/4,1]$ & $\ge4.80193$; $\Lambda_{R_s}(3/4)\in[4.805207,4.805208]$; $\Lambda_{R_s}(1)=11/2$\\
+$\Lambda_{R_s}$ lower bound per $q$-box & from $4.7897$ ($q\to7/3$) to $5.4410$ ($q\to2$)\\
+$c_1/C_2$ & $\ge0.8431$ on every box; $\ge0.8936$ on $[2,193/96]$\\
+needed $c_1/C_2=\gamma^2/(4\Lambda_{R_s})$ & $\le0.4136$\\
+$\Lambda_{\bcol}$ & $\ge4.0391$ ($q\to7/3$); $\ge4.8624$ ($q\to2$)\\
+$q=2$ control: $\rho$ & every enclosure contains $1/16$; range $[0.06123,0.06378]$\\
+with $\Lloc=4.73$ & $\Lambda_{R_s}\ge4.2624$; $\Lambda_{\bcol}-\gamma^2/4\ge1.9379$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{\texorpdfstring{Two dimensions, $3/2<q\le901$}{Two dimensions, 3/2 < q <= 901}}\label{sec:2D}
+
+Here $s=1/(2(q-1))$, $\gamma=1-4s$, $d=2$ and $\Lloc=4$ (Lemma~\ref{lem:loc2d}).
+Three references are used.
+\begin{enumerate}[(R1)]
+\item $R_s=\sin(\theta/2)^{-1-2s}$ on $S^1$, with $\Lambda\ge2\Phi_s(8)/\Phi_s(4)$ (Theorem~\ref{thm:S}).
+\item $R_s+R_{1/2}$. By Theorem~\ref{thm:S} its weight is $\omega_s+\omega_{1/2}\ge0$, and Lemma~\ref{lem:FH} gives $\int\omega(1-e^{-\mu t})=K_{1,s}\Phi_s(\mu)+K_{1,1/2}\sqrt\mu$, $K_{1,1/2}=4\pi$. So \eqref{eq:93} gives
+\[
+  \Lambda\ge2\,\frac{\Phi_s(8)+\nu\sqrt8}{\Phi_s(4)+2\nu},\qquad \nu=\frac{K_{1,1/2}}{K_{1,s}}=\frac{2\sqrt\pi\,\Gamma(\frac12+s)}{|\Gamma(-s)|}.
+\]
+\item $P_s(\theta)=\sum_{k\in\mathbb Z}|\theta+2\pi k|^{-1-2s}$, the kernel of $(-\Delta)^s$ on $S^1$ up to a constant, with $\Lambda\ge2^{1+s}$ by (F6). With the Hurwitz zeta function, $P_s=\theta^{-1-2s}+(2\pi)^{-1-2s}[\zeta(1+2s,1+\frac\theta{2\pi})+\zeta(1+2s,1-\frac\theta{2\pi})]$; it is decreasing on $(0,\pi)$ (pair the terms $k$ and $-k-1$), and $P_{1/2}=1/(4\sin^2(\theta/2))$ is a positive control.
+\end{enumerate}
+For (R2) the pointwise comparison is used.
+For (R1) and (R3) the symmetrised comparison \eqref{eq:comp} is used: with $w=b_0(\theta)/(b_0(\theta)+b_0(\pi-\theta))$,
+\[
+  \frac{b(\theta)+b(\pi-\theta)}{b_0(\theta)+b_0(\pi-\theta)}=w\,\rho(\theta)+(1-w)\,\rho(\pi-\theta),\qquad \rho=b/b_0 .
+\]
+The right side is linear in $w$ and increasing in both values of $\rho$, so its extremes over a box are attained at the ends of the range of $w$ ($w$ is non-increasing in $\theta$ for both references).
+The values $\rho(\pi-\theta)$ are taken over every $\lambda$-box whose $\Theta$-range meets $\pi-[\Theta_a,\Theta_b]$.
+This window search is complete only if the $\Theta$-ranges are non-decreasing along the box list; the code verifies this with exact comparisons and would otherwise fall back to the ratio $0$ (it never does: 301 lists checked).
+
+The 2D enclosures are sharpened in two ways.
+The $\varphi$-mesh is graded, with nodes $\frac\pi2(k/M)^2$, $M=256$; and each integral is also enclosed through a control variate with the exact anchors $G_1$ and $G_{-1/2}$, the two enclosures being intersected:
+$A=G_1-\int(g-F_A)$ with $g-F_A\ge0$ increasing in $g$; $\Theta_\lambda=G_1-\int g(1-(1+\lambda g)^{-3/2})$; with $\tau=1/\lambda$, $I=\lambda^{-1/2}[G_{-1/2}-\int(g^{-1/2}-(g+\tau)^{-1/2})]$ and $\Theta_\lambda=\lambda^{-3/2}[G_{-1/2}-\int(g^{-1/2}-g(g+\tau)^{-3/2})]$, each correction integrand being monotone in $g$.
+For (R2) the $q$-boxes have width $1/200$. For (R1), 98 core boxes of widths $1/50$ to $1/4$ cover $[8/5,20]$, and the range is then extended at both ends by boxes that are halved whenever the comparison fails. For (R3) the boxes have widths that are powers of two, at most $q/8$, again halved whenever the comparison fails.
+
+\begin{table}[ht]
+\centering
+\caption{Two dimensions, $3/2<q\le901$ (\texttt{gateC\_2d.py}). Numbers are rounded outward.}\label{tab:2D}
+\begin{tabular}{@{}lllcc@{}}
+\toprule
+$q$ range & reference & comparison & boxes & min $c_1/C_2$\\
+\midrule
+$(3/2,8/5]$ & $R_s+R_{1/2}$ & pointwise & 20 & $0.698127$\\
+$[963/640,1459/64]\approx[1.5047,22.797]$ & $R_s$ & symmetrised & 129 & $0.090713$\\
+$[20,901]$ & $P_s$ & symmetrised & 61 & $0.124428$\\
+\bottomrule
+\end{tabular}
+\par\smallskip
+{\small Certified lower bounds for $\Lambda$ of the reference: (R2) $3.3516$--$3.9382$; (R1) $2.2681$--$3.9666$; (R3) $2.0007$--$2.0332$.}
+\end{table}
+
+On every box the product of the certified $c_1/C_2$ and the lower bound for $\Lambda$ of the reference exceeds the upper bound for $\gamma^2/4$.
+This proves parts (a)--(c) of Theorem~\ref{thm:2D}.
+The smallest ratio of the certified product to the bound for $\gamma^2/4$ is $1.50$ on the (R2) boxes and $1.15$ on the (R1) core boxes, where $c_1/C_2\ge0.1016$; the (R1) boxes beyond $[8/5,20]$ were added until the comparison failed, so their margins are small by construction (down to $1.00005$), and they are not needed for the theorem.
+On the (R3) boxes the smallest ratio is $1.0003$, on $[872,880]$, where the enclosure for fixed $q$ is weakest.
+These ratios are computed from the printed bounds and rounded down.
+Two remarks on the ends of the ranges.
+With $R_s$ alone the end $q\to3/2$ is blocked by the reference itself, not by the enclosures: in floating point the optimal symmetrised ratio tends to about $0.551$, below the $0.5625$ needed, and the certificate refuses the box $[3/2,1.501]$; the mixture (R2) removes this obstruction.
+The (R3) range stops at $901$ because the per-$q$ enclosure degrades as $q$ grows: its mesh is graded towards $\varphi=0$, while $g_n$ has a boundary layer of width $n^{-1/2}$ at $\varphi=\pi/2$, where the pieces have length about $\pi/M\approx0.012$, comparable with $n^{-1/2}\approx0.033$ at $n=900$.
+The certified ratio falls from $0.624$ at $q=20$ to $0.1244$ at $q=901$, whereas the floating-point value only falls from about $0.91$ to $0.75$.
+
+\section{\texorpdfstring{Two dimensions, $q\ge901$, uniformly in $q$}{Two dimensions, q >= 901, uniformly in q}}\label{sec:large}
+
+Let $n=q-1\ge N_0=900$ and $t=1/n=2s\in(0,1/N_0]$, so $\gamma=1-2t$.
+By \eqref{eq:b}, with $\varepsilon=\lambda(1+\lambda)^{(n-2)/2}$ and $tn=1$,
+\begin{equation}\label{eq:b2D}
+  b(\Theta(\lambda))=\frac{(1+\lambda)^{-3/2+t}\lambda^{-t}(t/\lambda+\frac12)}{\Theta_\lambda}
+  =\frac12\,W(\lambda)\,\frac{(1+1/\lambda)^t(1+2t/\lambda)}{V(\lambda)},
+\end{equation}
+where $W=(\lambda/(1+\lambda))^{3/2}$ and $V=\lambda^{3/2}\Theta_\lambda=\int g(1/\lambda+g)^{-3/2}\dd\varphi$.
+The reference is $b_0=tP_s$, with $\Lambda_{b_0}=\Lambda_{P_s}\ge2^{1+s}>2$ by (F6).
+Since $\gamma^2<1$, it suffices to show that the symmetrised ratio
+\[
+  r(\theta)=\frac{N(\theta)}{D(\theta)},\qquad N(\theta)=b(\theta)+b(\pi-\theta),\quad D(\theta)=tP_s(\theta)+tP_s(\pi-\theta),
+\]
+satisfies $c_1\le r\le C_2$ on $(0,\pi/2]$ with $c_1/C_2\ge1/8$; then $\Lambda_b\ge2c_1/C_2\ge1/4>\gamma^2/4$.
+As $q\to\infty$, $b\to\frac12\sin(\theta/2)$ and $D\to2/\pi$, so $r\to\frac\pi4(\sin\frac\theta2+\cos\frac\theta2)$, the hard-disc limit of \cite[p.~32]{ISV25}; the optimal ratio tends to $1/\sqrt2$.
+ISV explain why the condition must hold for all sufficiently large $q$, by comparison with hard discs, without an explicit threshold \cite[p.~32]{ISV25}; the aim here is a bound that is explicit and uniform in $q$.
+The difficulty is uniformity: as $n\to\infty$, $g_n$ converges to $\sec^2\varphi$ but $g_n(\pi/2)=n/2$, and the grazing region $\lambda\lesssim1/n$ shrinks.
+
+\subsection{\texorpdfstring{Bounds on $g_n$ and on $\Theta_\lambda$}{Bounds on g and on the derivative of Theta}}
+Let $G=\sec^2\varphi$.
+
+\begin{lemma}\label{lem:E0}
+For $n\ge2$:
+\begin{enumerate}[(i)]
+\item $1\le g_n\le\min(G,n/2)$, and $g_n$ is non-decreasing in $\varphi$ and in $n$; hence $g_{N_0}\le g_n\le G$ for every $n\ge N_0$.
+\item $I(\lambda;\infty)\le I(\lambda;n)\le I(\lambda;N_0)$, where $I(\lambda;\infty)=\arcsin((1+\lambda)^{-1/2})$; so $\Theta(\lambda;n)\le2\arctan\sqrt\lambda$.
+\item $A=\Theta/\lambda\le G_1$, and $A$ and $\Theta_\lambda$ are non-increasing in $\lambda$; $C=(1+\lambda)^{3/2}\Theta_\lambda$ is non-increasing and $V$ is non-decreasing in $\lambda$.
+\item $G_1\le\sqrt{n/2-1}+\frac n2\arcsin\sqrt{2/n}\le\frac{1+\pi/2}{\sqrt2}\sqrt n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) With $u=\sin^2\varphi$, $g_n=(1-u^{n/2})/(1-u)$; $u^{n/2}\le u$ gives $g\ge1$, $1-u^{n/2}\le1$ gives $g\le G$, and $g$ is the mean of $\frac n2x^{n/2-1}\le\frac n2$ over $[u,1]$. Monotonicity is Lemma~\ref{lem:mono}(i).
+(ii) $I$ is decreasing in $g$, and for $g=G$ the substitution $x=\sin\varphi$ gives $\int_0^1(1+\lambda-x^2)^{-1/2}\dd x$.
+(iii) $A=\int\frac{2g}{u(1+u)}$ with $u\ge1$; the rest is Lemma~\ref{lem:mono}(ii) with $g\ge1$, and $V=\int g(1/\lambda+g)^{-3/2}$.
+(iv) Integrate $\min(G,n/2)$: $G\le n/2$ exactly for $\varphi\le\arccos\sqrt{2/n}$; then use $\arcsin x\le\frac\pi2x$.
+\end{proof}
+
+\begin{lemma}\label{lem:E1}
+For every $\lambda>0$ and $n\ge2$,
+\[
+  \frac1{(1+\lambda)\sqrt\lambda}-\frac{\lambda^{-3/2}}{n+1}\ \le\ \Theta_\lambda(\lambda;n)\ \le\ \lambda^{-3/2}G_{-1/2}(n)\le\lambda^{-3/2}G_{-1/2}(N_0)\quad(n\ge N_0).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $g=(1-e)G$ with $e=\sin^n\varphi$.
+Since $g\le G$, $g(1+\lambda g)^{-3/2}\ge(1-e)G(1+\lambda G)^{-3/2}$.
+With $v=\tan\varphi$, $\int_0^{\pi/2}G(1+\lambda G)^{-3/2}\dd\varphi=\int_0^\infty(1+\lambda+\lambda v^2)^{-3/2}\dd v=\frac1{(1+\lambda)\sqrt\lambda}$.
+Further $\int eG(1+\lambda G)^{-3/2}\dd\varphi\le\lambda^{-3/2}\int_0^\infty(\frac{v^2}{1+v^2})^{n/2}(1+v^2)^{-3/2}\dd v$, and the substitution $u=1/(1+v^2)$ turns the last integral into $\frac12\int_0^1(1-u)^{(n-1)/2}\dd u=\frac1{n+1}$.
+The upper bound follows from $(1+\lambda g)^{-3/2}\le(\lambda g)^{-3/2}$ and from Lemma~\ref{lem:E0}(i).
+\end{proof}
+
+\begin{lemma}[tail]\label{lem:E2}
+Let $\Lambda_*>0$ and $t\le t_0=1/N_0$. For $\lambda\ge\Lambda_*$ and $n\ge N_0$,
+\[
+  \frac{(\Lambda_*/(1+\Lambda_*))^{3/2}}{2\,G_{-1/2}(N_0)}\ \le\ b\ \le\ \frac{(1+1/\Lambda_*)^{t_0}(1+2t_0/\Lambda_*)}{2\,\bigl(1-(1+1/\Lambda_*)/(N_0+1)\bigr)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Use \eqref{eq:b2D}. By Lemma~\ref{lem:E1}, $\frac\lambda{1+\lambda}-\frac1{n+1}\le V\le G_{-1/2}(N_0)$; $W$ is increasing and at most $1$, and $W/V\le(\lambda/(1+\lambda))^{1/2}/(1-(1+1/\lambda)/(n+1))$.
+\end{proof}
+
+\subsection{The grazing region}
+Split $b=b_1+b_2$ with $b_1=t\lambda^{-1-t}(1+\lambda)^{-3/2+t}/\Theta_\lambda$ and $b_2=\frac\lambda{2t}b_1=\frac12(1+1/\lambda)^t/C$.
+Since $\theta=\lambda A$,
+\[
+  Q:=\frac{b_1}{t\theta^{-1-t}}=A^t(1+\lambda)^t\,\frac AC .
+\]
+Let $F_A(x)=2(1-(1+x)^{-1/2})$ and $F_C(x)=x(1+x)^{-3/2}$, so that $\lambda A=\int F_A(\lambda g)$ and $\lambda\Theta_\lambda=\int F_C(\lambda g)$, and $F_A/F_C=r_0(x):=2(1+x)/(1+\sqrt{1+x})$, which increases from $r_0(0)=1$.
+
+\begin{lemma}\label{lem:E3}
+Let $0<\lambda\le\lambda_*\le X$ and $n\ge N_0$.
+\begin{enumerate}[(i)]
+\item $A/C\ge(1+\lambda)^{-3/2}$; if moreover $A\ge1$, then $Q\ge(1+\lambda)^{-3/2}$.
+\item If $\lambda n/2\le X$, then $A/C\le r_0(X)$.
+\item If $2X/n\le\lambda$ and $\kappa:=1-(1+\lambda_*)/(2X)>0$, then $A/C\le r_0(X)+2\,(\arcsin z_*/z_*)\,X^{-1/2}/\kappa$, where $z_*=\sqrt{\lambda_*/X}$.
+\item $A^t(1+\lambda)^t\le K_t:=\bigl(\frac{1+\pi/2}{\sqrt2}\sqrt{N_0}\bigr)^{1/N_0}(1+\lambda_*)^{1/N_0}$.
+\item If $t\le\lambda$, then $b_2\le\frac12(1+N_0)^{1/N_0}/C(\lambda_*)$, and $C(\lambda_*)\ge(1+\lambda_*)^{3/2}\bigl[\frac1{(1+\lambda_*)\sqrt{\lambda_*}}-\frac{\lambda_*^{-3/2}}{N_0+1}\bigr]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) $F_A\ge F_C$ gives $A\ge\Theta_\lambda=C(1+\lambda)^{-3/2}$.
+(ii) Then $\lambda g\le\lambda n/2\le X$ everywhere, so $F_A\le r_0(X)F_C$ and $A\le r_0(X)\Theta_\lambda\le r_0(X)C$.
+(iii) On $\{\lambda g\le X\}$, $F_A\le r_0(X)F_C$; on $\{\lambda g>X\}$, $F_A\le2$, and this set lies in $\{G>X/\lambda\}$, of measure $\arcsin\sqrt{\lambda/X}$. So $A\le r_0(X)C+2\arcsin(\sqrt{\lambda/X})/\lambda$.
+By Lemma~\ref{lem:E1}, $C\ge\lambda^{-1/2}(1+\lambda)^{1/2}[1-(1+\lambda)/(\lambda(n+1))]\ge\lambda^{-1/2}\kappa$, since $\lambda(n+1)>2X$.
+Hence $A/C\le r_0(X)+2(\arcsin z/z)X^{-1/2}/\kappa$ with $z=\sqrt{\lambda/X}\le z_*$, and $\arcsin z/z$ is increasing.
+(iv) By Lemma~\ref{lem:E0}(iii),(iv), $A^t\le(c_0\sqrt n)^{1/n}$ with $c_0=(1+\pi/2)/\sqrt2\ge1$; the derivative of $\frac1n\log(c_0\sqrt n)$ has the sign of $\frac12-\log c_0-\frac12\log n<0$ for $n\ge3$, so this is at most its value at $N_0$; and $(1+\lambda)^t\le(1+\lambda_*)^{1/N_0}$.
+(v) $(1+1/\lambda)^t\le(1+n)^{1/n}\le(1+N_0)^{1/N_0}$ for $\lambda\ge t$, $C$ is non-increasing, and the bound for $C(\lambda_*)$ is Lemma~\ref{lem:E1}.
+\end{proof}
+
+\subsection{The reference}
+\begin{lemma}\label{lem:E4}
+For $\theta\in(0,2\pi)$, $tP_s(\theta)=t\theta^{-1-t}+(2\pi)^{-1-t}[Z(1+\frac\theta{2\pi})+Z(1-\frac\theta{2\pi})]$ with $Z(a)=t\,\zeta(1+t,a)$, and
+\[
+  a^{-t}\le Z(a)\le a^{-t}+t\,a^{-1-t}\qquad(a>0,\ t>0).
+\]
+$D$ is convex on $(0,\pi)$ and symmetric about $\pi/2$, hence decreasing on $(0,\pi/2]$ with minimum $D(\pi/2)$; and $R(\theta):=D(\theta)-t\theta^{-1-t}>0$.
+\end{lemma}
+
+\begin{proof}
+The bounds on $Z$ are the integral test for $\sum_{k\ge0}(k+a)^{-1-t}$. Each term $|\theta+2\pi k|^{-1-t}$ is convex on $(0,2\pi)$.
+\end{proof}
+
+The bounds of Lemma~\ref{lem:E4} are evaluated with $t$ a ball $[0,1/N_0]$, so the pole of $\zeta$ at $1$ never enters.
+We also use the mediant inequality: for positive $a_i$, $b_i$, $\min_ia_i/b_i\le\sum a_i/\sum b_i\le\max_ia_i/b_i$.
+
+\subsection{Assembly}
+Fix $n\ge N_0$ and $\theta\in(0,\pi/2]$, and let $\theta=\Theta(\lambda;n)$. Set $\lambda_*=1/16$.
+
+\emph{Region G: $\lambda\le\lambda_*$.}
+Then $\theta\le\Theta(\lambda_*;n)\le2\arctan\frac14=:\theta_G<\pi/2$ (Lemma~\ref{lem:E0}(ii)), and $\pi-\theta=\Theta(\lambda';n)$ with $\lambda'>\lambda_*$.
+Also $A(\lambda)\ge A(\lambda_*)\ge7.64$, certified below.
+Lower bound: by the mediant inequality, $r\ge(b_1+b(\pi-\theta))/(t\theta^{-1-t}+R)\ge\min(Q,\,b(\pi-\theta)/R)$, and $Q\ge(1+\lambda_*)^{-3/2}$ by Lemma~\ref{lem:E3}(i).
+Upper bound for $\lambda\le t$: $r\le\max((b_1+b_2)/(t\theta^{-1-t}),\,b(\pi-\theta)/R)$, and $(b_1+b_2)/(t\theta^{-1-t})=Q(1+\lambda/2t)\le\frac32K_tr_0(\frac12)$ by Lemma~\ref{lem:E3}(ii) with $X=\frac12$ (here $\lambda n/2\le\frac12$) and (iv).
+Upper bound for $t\le\lambda\le\lambda_*$: $r\le\max(Q,\,(b_2+b(\pi-\theta))/R)$, with $Q\le K_t[r_0(\frac52)+2(\arcsin z_*/z_*)(\frac52)^{-1/2}/\kappa]$, $\kappa=1-\frac{17/16}5>0$, by Lemma~\ref{lem:E3}(ii) or (iii) with $X=\frac52$, and $b_2$ from Lemma~\ref{lem:E3}(v).
+The partner values $b(\pi-\theta)$ come from region H below, and $R$ is bounded on $[0,\theta_G]$ by Lemma~\ref{lem:E4}.
+
+\emph{Region H: $\lambda\ge\lambda_*$; enclosures valid for all $n\ge N_0$ at once.}
+Use the $\varphi$-mesh $\varphi_k=\frac\pi2(1-(1-k/M)^2)$, $M=3000$, graded towards $\pi/2$ where the boundary layer lies.
+On $[\varphi_k,\varphi_{k+1}]$ every $g_n$ with $n\ge N_0$ lies in $[g_{N_0}(\varphi_k),G(\varphi_{k+1})]$ by Lemma~\ref{lem:E0}(i), with $G(\pi/2)=+\infty$ allowed. Hence, with $\Delta\varphi_k=\varphi_{k+1}-\varphi_k$,
+\[
+  I(\lambda;n)\le\sum_k\Delta\varphi_k\,(1+\lambda g_{N_0}(\varphi_k))^{-1/2},\qquad
+  \Theta_\lambda(\lambda;n)\le\sum_k\Delta\varphi_k\max_{x\in[g_{N_0}(\varphi_k),G(\varphi_{k+1})]}x(1+\lambda x)^{-3/2},
+\]
+$G_{-1/2}(N_0)\le\sum_k\Delta\varphi_k\,g_{N_0}(\varphi_k)^{-1/2}$, $I\ge I(\lambda;\infty)$, and $\Theta_\lambda$ is bounded below by Lemma~\ref{lem:E1}.
+The $\lambda$-nodes are the binary64 values of $2^{j/32}$ from $2^{-4}=\lambda_*$ to $2^{24}$ (897 nodes, checked exactly), followed by the tail of Lemma~\ref{lem:E2}.
+On $[\lambda_a,\lambda_b]$, $\Theta\in[\pi-2I_{\rm hi}(\lambda_a),\,\pi-2I(\lambda_b;\infty)]$, and $b$ is enclosed in two ways that are intersected: as $\beta(\lambda)/\Theta_\lambda$ with $\beta=(1+\lambda)^{-3/2}(1+1/\lambda)^t(t/\lambda+\frac12)$, both decreasing in $\lambda$; and by the second form of \eqref{eq:b2D}, with $W$ and $V$ increasing. The script checks that every box, the tail box included, has finite end points, $\Theta_{\rm lo}\le\Theta_{\rm hi}$ and $b_{\rm lo}\le b_{\rm hi}$.
+For each box whose $\Theta$-range meets $(0,\pi/2]$, the partner values are the hull of $b$ over all boxes whose $\Theta$-range meets $\pi$ minus that range, found by scanning all boxes, so no ordering is assumed; $D$ is bounded on the range by its values at the ends (Lemma~\ref{lem:E4}), with $D(\pi/2)$ as lower bound when the range reaches $\pi/2$.
+
+\begin{table}[ht]
+\centering
+\caption{Two dimensions, $q\ge901$ (\texttt{gateC\_ext2d.py}), certified for all $n\ge900$ at once.}\label{tab:large}
+\begin{tabular}{@{}ll@{}}
+\toprule
+quantity & certified value\\
+\midrule
+region H ($\lambda\ge1/16$), $r$ & $[0.9393,1.1372]$ (129 primary boxes)\\
+tail & $G_{-1/2}(N_0)\le1.001831$; $b\in[0.49908,0.50056]$\\
+region G inputs & $\Theta(1/16)\le0.4900$; $A(1/16)\ge7.64$; $R\in[0.63518,0.63804]$\\
+region G partner values & $b(\pi-\theta)\in[0.48321,0.50056]$\\
+region G, lower bound & $\min(Q,\ b(\pi-\theta)/R)\ge\min(0.9130,\ 0.7573)$\\
+region G, upper bound & $\max(2.0319,\ 4.0697,\ 0.9842)$; $b_2\le0.1246$; $C(1/16)\ge4.0453$\\
+conclusion & $c_1\ge0.7573$, $C_2\le4.0697$, $c_1/C_2\ge0.1860>1/8$, $\Lambda_b\ge0.3721$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:large} lists the certified values; together they prove Theorem~\ref{thm:2D}(d).
+The margin over the requirement $1/8$ is a factor $1.48$.
+The constant $C_2\le4.0697$ comes from the analytic Lemma~\ref{lem:E3} and is crude: in floating point, at $n=900$, $r$ ranges over about $[0.831,1.111]$, and the optimal symmetrised ratio is about $0.7475$ at $n=900$, $0.7198$ at $n=10^4$, $0.7084$ at $n=10^6$ and $0.7072$ at $n=10^8$, tending to $1/\sqrt2$.
+
+\begin{remark}\label{rem:Lloc}
+By (F6), $\Lambda_{P_s}\ge\Lloc^s\,2^{1-s}$. For $q\ge901$, $s\le1/1800$, so any $\Lloc\ge1$ gives $\Lambda_{P_s}\ge2^{1-1/1800}>1.999$ and $\Lambda_b>0.37$: part~(d) of Theorem~\ref{thm:2D} does not depend on the precise value of $\Lloc$. Parts~(a)--(c) use $\Lloc=4$ (Lemma~\ref{lem:loc2d}), with smaller margins.
+\end{remark}
+
+\section{The computation}\label{sec:computation}
+
+The certificates use ball (midpoint--radius) arithmetic from Arb \cite{Joh17}, now part of FLINT \cite{FLINT}, through python-flint~0.9.0. The working precision is 96 bits in \texttt{gateB\_3d.py} and \texttt{gateC\_2d.py} and 128 bits in \texttt{fh\_symbol\_check.py} and \texttt{gateC\_ext2d.py}.
+Every condition is printed as a PASS or FAIL line, and a run exits with a nonzero status unless every condition holds; the scripts contain no \texttt{assert} statements and are run with \texttt{python -I -O}.
+
+\begin{description}
+\item[Symbol check (\texttt{fh\_symbol\_check.py}).] Lemma~\ref{lem:FH} is compared with direct quadrature of the left side and with an exact sum of Beta integrals (using $P_\ell(1-2x)={}_2F_1(-\ell,\ell+m-1;\frac m2;x)$), for $m\in\{1,2,3\}$, $s\in\{\frac3{10},\frac35,\frac{19}{25},\frac9{10},\frac{99}{100}\}$ and $\ell=1,\dots,10$: 150 overlaps; a wrong shift $(m+1)/2$ is rejected in all 45 cases. Time $0.5$\,s.
+\item[3D (\texttt{gateB\_3d.py}).] Section~\ref{sec:3D}; 37\,s.
+\item[2D, $q\le901$ (\texttt{gateC\_2d.py}).] Section~\ref{sec:2D}; 250 PASS lines; about 1040\,s.
+\item[2D, $q\ge901$ (\texttt{gateC\_ext2d.py}).] Section~\ref{sec:large}; 4.7\,s.
+\end{description}
+Times are wall-clock times on one thread of an arm64 desktop computer running macOS.
+
+\emph{Positive controls.} The Rutherford cases $q=2$ in 3D ($\rho\equiv1/16$) and 2D ($\rho_2\equiv1/4$); the closed form at $q=3$ in 2D; the small-angle formula of \cite[Appendix~A.1]{ISV25}; the closed form of $G_1$; $\Lambda_{R_s}=11/2$ at $s=1$; $P_{1/2}=1/(4\sin^2(\theta/2))$.
+\emph{Negative controls}, each detected as a failure: in 3D, the generic constant $\Lambda=1$; a reference exponent shifted by $-1/20$; a demand of $c_1/C_2$ above the floating-point value at four exponents; the wrong Rutherford constants $1/15$ and $1/17$; the false bound $\Lambda_{R_s}\ge4.81$.
+In 2D ($q\le901$), nine control lines of six kinds, including $R_s$ alone and $P_s$ alone near $q=3/2$ and a mixture with a wrong weight.
+In \texttt{gateC\_ext2d.py}: values of $\Theta_\lambda$ computed for single $n$ and scaled by $1.05$ miss the uniform enclosure; the kernel multiplied by $(\theta/\pi)^2$ gives only $c_1/C_2\ge0.0660<1/8$; the demand $c_1/C_2\ge0.71$ is refused; Lemma~\ref{lem:E3}(iii) with $X=\frac12$ is refused by its guard $\kappa>0$; and a planted box with its $\Theta$-range or its $b$-range reversed is rejected.
+The script \texttt{gateC\_ext2d.py} also checks that its uniform enclosures meet per-$n$ enclosures, computed with the quadrature used for $q\le901$, at $n=900,4000$ and $\lambda=\frac14,1,16$.
+
+\section{Limitations}\label{sec:limits}
+
+\begin{itemize}
+\item The results use the statements of \cite{ISV25} recalled in Section~\ref{sec:framework} as they appear in the preprint arXiv:2409.01183v1; the published text was not compared with the preprint directly. Ding \cite{Din26}, who cites the published version, refers to five results of \cite{ISV25} (Theorem~1.2, Propositions~7.6, 7.11 and~9.11, Lemma~8.1) under the same numbers as the preprint and summarises their conclusions consistently with it, without restating them in full. Two of them, Theorem~1.2 and Proposition~7.11, are used here.
+\item The constant $\Lloc$ of \eqref{eq:92} enters the lower bounds for the references. In 2D the value $\Lloc=4$ is proved in Lemma~\ref{lem:loc2d}, and part~(d) of Theorem~\ref{thm:2D} needs only $\Lloc\ge1$. In 3D the value $11/2$ is \cite[Theorem~9.4]{ISV25}, for whose proof ISV refer to Ji \cite{Ji24}; that proof is not reproduced here. Theorem~\ref{thm:3D} also holds with $\Lloc=4.73$, the 3D value of Guillen and Silvestre \cite{GS23} quoted in \cite[p.~26]{ISV25}.
+\item The Funk--Hecke formula is taken from \cite{FL12}, and the characterisation of complete Bernstein functions from \cite{SSV12} as stated in \cite{Cas26}; the monograph \cite{SSV12}, \cite{Bec93} and \cite{PS84} were not consulted.
+\item The proof relies on the correctness of Arb's ball arithmetic and of the code that implements the lemmas. It is not formally verified in a proof assistant. The proofs and the code were checked internally, including an AI-assisted adversarial review; they have not been peer reviewed.
+\item The certified constants are not optimal. The end points $963/640$, $1459/64$ and $901$ of the 2D ranges depend on the mesh and box sizes. In part~(d) the margin is a factor $1.48$; the analytic upper constant $4.07$ of the grazing region is about $3.7$ times the floating-point maximum of the ratio.
+\item The kernel $\bcol$ is not shown to be subordinate. ISV note that for large $q$ in 2D it is not monotone decreasing on $[0,\pi/2]$, so that it cannot be \cite[p.~32]{ISV25}. The hard-disc limit $q=\infty$ itself is not part of Theorem~\ref{thm:2D}; ISV treat hard discs separately \cite[p.~4]{ISV25}.
+\end{itemize}
+
+\section*{Related work}
+The floating-point computations of \cite{ISV25} are documented in \cite{Sil24}.
+Bouzeffour \cite{Bou26} proves the complete Bernstein property of gamma ratios at a shifted square root, which contains the main step of Theorem~\ref{thm:S} for $m\ge2$; it does not discuss spheres.
+Du \cite[Lemma~A.1]{Du26}, posted on 22 December 2026, proves \eqref{eq:cond} analytically in three dimensions for $2<q\le3$, with $\Lambda_{\bcol}\ge1+\frac{13}{32}(2s)^{1+2s}$.
+There the reference kernel $R_s$ on $S^2$ is shown to be a mixture of heat kernels with a positive weight, through the skew-product decomposition of Brownian motion; $\Lambda_{R_s}\ge17/4$ follows from \cite[Proposition~9.3]{ISV25} with the local constant $11/2$ \cite{Ji24}, and $\bcol$ is compared with $R_s$ analytically.
+Theorem~\ref{thm:3D} was obtained without knowledge of \cite{Du26}; it gives sharper constants on the smaller range $2<q\le7/3$, and no priority is claimed for it.
+Our first search, on 24 December 2026, screened \cite{Du26} by its title and abstract, which do not mention this result; a re-check found it the same day, before release.
+A screen of the full texts of the 49 works citing \cite{ISV25} in OpenAlex and of the 52 arXiv records whose abstracts contain ``Fisher information'' and ``Boltzmann'' (90 works: 85 screened in full text, five only through OpenAlex full-text search) found no other proof of \eqref{eq:cond} in the ranges where \cite{ISV25} used floating-point computation, and found the representation of Theorem~\ref{thm:S} only in \cite{Du26}, for $m=2$ and with a positive weight.
+In two dimensions, Villani's notes support the range $q>3/2$ by a numerical comparison \cite[\S22]{Vil25} and observe that, by continuity, a positivity criterion proved there covers an unspecified range of $q$ around the Maxwell case $q=3$ \cite[Example~19.2]{Vil25}.
+These searches are bounded, not exhaustive; the record is in the bundle.
+In the other direction, Ding \cite[Theorem~1.1]{Din26} constructs, for each $s\in(0,1/2]$, a compact set of Hausdorff and Fourier dimension $s$ in the projective circle such that every even angular probability measure carried by the set has $\Lambda=0$; for every such measure and every nonconstant radial factor in a class that contains the powers $|v-v_*|^\gamma$, $-2<\gamma\le2$, the Fisher information strictly increases on a time interval along a solution with positive analytic initial data.
+These measures are singular with respect to arc length; the inverse-power-law kernels treated here have densities, and \cite{Din26} does not consider them.
+
+\section*{Data and code availability}
+The verification bundle accompanying this paper contains the certificate code (folder \texttt{cert}), a floating-point probe that is not part of the proof (folder \texttt{float}), the reference outputs of every run, the written proofs in plain text (\texttt{PROOFS.md}), the report of results (\texttt{REPORT.md}), the record of the prior-art search (\texttt{PRIOR\_ART\_SEARCH.md}), a replay script \texttt{cert/run\_all.sh} that compares each run with its reference output, and a script \texttt{verify.sh} that re-runs the certificates in a fresh folder and compares verdicts, exit statuses and certified numbers.
+The reference runs used CPython~3.13.5 and python-flint~0.9.0 on an arm64 desktop computer running macOS~27.3.
+Version 0.1.0-candidate of the bundle is archived on Zenodo, {\urlstyle{rm}\href{https://doi.org/10.5281/zenodo.25594692}{doi:~\nolinkurl{10.5281/zenodo.25594692}}}, and is also available from the repository \url{https://github.com/ipitchford/boltzmann-fisher-information-power-laws-proved}.
+
+\section*{Licence}
+The text of this paper is dedicated to the public domain under CC0-1.0. The code in the bundle is released under the MIT licence.
+
+% Bibliography generated by BibTeX (plainnat) from refs.bib and embedded here.
+\begin{thebibliography}{17}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Beckner(1993)]{Bec93}
+William Beckner.
+\newblock Sharp {S}obolev inequalities on the sphere and the {M}oser--{T}rudinger inequality.
+\newblock \emph{Ann. of Math. (2)}, 138\penalty0 (1):\penalty0 213--242, 1993.
+
+\bibitem[Bouzeffour(2026)]{Bou26}
+F.~Bouzeffour.
+\newblock Complete {B}ernstein functions from gamma ratios with square root arguments.
+\newblock \emph{Mathematics}, 14\penalty0 (21):\penalty0 3886, 2026.
+\newblock \doi{10.3390/math14213886}.
+
+\bibitem[Castillo(2026)]{Cas26}
+K.~Castillo.
+\newblock Complete {B}ernstein functions and scaled ultraspherical zeros.
+\newblock arXiv:2609.19186, 2026.
+
+\bibitem[Ding(2026)]{Din26}
+Weiran Ding.
+\newblock Salem sets of collision angles for the planar {B}oltzmann equation.
+\newblock Zenodo, 2026.
+\newblock Version 1, 2 December 2026. \doi{10.5281/zenodo.24743750}.
+
+\bibitem[DLMF()]{DLMF}
+DLMF.
+\newblock {NIST} digital library of mathematical functions.
+\newblock \url{https://dlmf.nist.gov/}, \S5.11, 2026.
+\newblock Eq.~5.11.12.
+
+\bibitem[Du(2026)]{Du26}
+Kai Du.
+\newblock Cumulative collisions and quantitative chaos in {K}ac's program.
+\newblock arXiv:2612.36337v1, 2026.
+
+\bibitem[Frank and Lieb(2012)]{FL12}
+Rupert~L. Frank and Elliott~H. Lieb.
+\newblock A new, rearrangement-free proof of the sharp {H}ardy--{L}ittlewood--{S}obolev inequality.
+\newblock In \emph{Spectral Theory, Function Spaces and Inequalities}, Oper. Theory Adv. Appl. Birkh{\"a}user, Basel, 2012.
+\newblock \doi{10.1007/978-3-0348-0263-5_4}.
+\newblock arXiv:1010.5821.
+
+\bibitem[Guillen and Silvestre(2023)]{GS23}
+Nestor Guillen and Luis Silvestre.
+\newblock The {L}andau equation does not blow up.
+\newblock arXiv:2311.09420, 2023.
+\newblock Reference [17] of \cite{ISV25}; the constants quoted from it were not checked in it.
+
+\bibitem[Imbert et~al.(2026)Imbert, Silvestre, and Villani]{ISV25}
+Cyril Imbert, Luis Silvestre, and C{\'e}dric Villani.
+\newblock On the monotonicity of the {F}isher information for the {B}oltzmann equation.
+\newblock \emph{Invent. Math.}, 243\penalty0 (1):\penalty0 127--179, 2026.
+\newblock \doi{10.1007/s00222-025-01376-3}.
+\newblock Published online 7 October 2025. Cited here from the preprint arXiv:2409.01183v1 (2 September 2024).
+
+\bibitem[Ji(2024)]{Ji24}
+Sehyun Ji.
+\newblock Bounds for the optimal constant of the {B}akry--{\'e}mery {$\Gamma_2$} criterion inequality on {$\mathbb{RP}^{d-1}$}.
+\newblock arXiv:2408.13954, 2024.
+\newblock Reference [24] of \cite{ISV25}; not consulted.
+
+\bibitem[Jin et~al.(2014)Jin, Li, and Xiong]{JLX14}
+Tianling Jin, YanYan Li, and Jingang Xiong.
+\newblock On a fractional {N}irenberg problem, part {I}: blow up analysis and compactness of solutions.
+\newblock \emph{J. Eur. Math. Soc. (JEMS)}, 2014.
+\newblock \doi{10.4171/jems/456}.
+\newblock arXiv:1111.1332.
+
+\bibitem[Johansson(2017)]{Joh17}
+Fredrik Johansson.
+\newblock Arb: efficient arbitrary-precision midpoint-radius interval arithmetic.
+\newblock \emph{IEEE Trans. Comput.}, 66\penalty0 (8):\penalty0 1281--1292, 2017.
+\newblock \doi{10.1109/TC.2017.2690633}.
+
+\bibitem[Pavlov and Samko(1984)]{PS84}
+P.~M. Pavlov and S.~G. Samko.
+\newblock A description of spaces {$L^\alpha_p(S_{n-1})$} in terms of spherical hypersingular integrals.
+\newblock \emph{Dokl. Akad. Nauk SSSR}, 276\penalty0 (3):\penalty0 546--550, 1984.
+\newblock English translation: Soviet Math. Dokl. 29 (1984) 549--553. Not consulted; cited through \cite{JLX14}.
+
+\bibitem[Schilling et~al.(2012)Schilling, Song, and Vondra{\v{c}}ek]{SSV12}
+Ren{\'e}~L. Schilling, Renming Song, and Zoran Vondra{\v{c}}ek.
+\newblock \emph{Bernstein Functions: Theory and Applications}, volume~37 of \emph{De Gruyter Studies in Mathematics}.
+\newblock De Gruyter, Berlin, second edition, 2012.
+\newblock Theorem~6.2 is used as stated in \cite{Cas26}, Theorem~2.1; the book was not consulted.
+
+\bibitem[Silvestre(2024)]{Sil24}
+Luis Silvestre.
+\newblock Collision kernels.
+\newblock \url{https://github.com/luissilvestre/collisionkernel}, 2024.
+\newblock Code for the numerical experiments of \cite{ISV25}.
+
+\bibitem[{The FLINT team}(2026)]{FLINT}
+{The FLINT team}.
+\newblock {FLINT}: {F}ast {L}ibrary for {N}umber {T}heory, and its {P}ython bindings python-flint.
+\newblock \url{https://flintlib.org}, 2026.
+\newblock Version 3.x, through python-flint 0.9.0.
+
+\bibitem[Villani(2025)]{Vil25}
+C{\'e}dric Villani.
+\newblock Fisher information in kinetic theory.
+\newblock arXiv:2501.00925v5, 2025.
+
+\end{thebibliography}
+
+\end{document}

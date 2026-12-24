@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using these metadata."
+type: software
+title: "The Imbert–Silvestre–Villani condition for inverse-power-law collision kernels in dimensions two and three: a computer-assisted proof"
+abstract: "Unrefereed research candidate. Imbert, Silvestre and Villani proved that the Fisher information ∫|∇f|²/f dv is non-increasing along the space-homogeneous Boltzmann flow with collision kernel |v − v*|^γ b(cos θ) whenever |γ| ≤ 2√Λ_b, where Λ_b is the best constant in a functional inequality on the sphere attached to the angular kernel b (Invent. Math. 243 (2026) 127–179; cited here from arXiv:2409.01183v1). For a repulsive inverse-power-law potential (force proportional to r^(−q)) the angular kernel has no closed form. They checked the condition by floating-point computation in two dimensions for every q > 3/2, and in three dimensions for the very soft potentials 2 < q < 7/3, which their analytic bound Λ_b ≥ 1 (Proposition 7.11, settling q ≥ 7/3) does not cover; they noted that a proof that the collision kernel itself is a mixture of heat kernels seemed out of reach. Theorem 3 (two dimensions, every q > 3/2): Λ_b > γ²/4, by comparison with the reference kernels R_s + R_{1/2}, R_s and P_s (the kernel of (−Δ)^s on the circle) on overlapping ranges of q; for q ≥ 901 the bound Λ_b ≥ 0.3721 > 1/4 holds for all q at once, through analytic estimates at grazing angles. This replaces the two-dimensional floating-point check by a proof. Lemma 2.2: on the circle the local inequality (9.2) of Imbert, Silvestre and Villani holds with the constant 4, which cannot be increased (the case d = 2 of their Theorem 9.4, with a short proof). Theorem 1: for m ≥ 1 and 0 < s < 1 the chordal Riesz kernel sin(θ/2)^(−m−2s) on the sphere S^m is a mixture of heat kernels with a completely monotone weight; consequently its constant satisfies Λ_{R_s} ≥ d Φ_s(2Λlocal)/Φ_s(2d), d = m + 1. For m ≥ 2 the key step, that Φ_s is a complete Bernstein function, follows from a theorem of Bouzeffour (Mathematics 14 (2026) 3886, Theorem 1); the proof given is independent and also covers m = 1. For m = 2, Du (arXiv:2612.36337v1, Appendix A) had already shown that the kernel is a mixture of heat kernels with a positive weight. Theorem 2 (three dimensions, 2 < q ≤ 7/3): an independent, computer-assisted proof, with sharper constants, of a case that Du (arXiv:2612.36337v1, Lemma A.1, posted on 22 December 2026) had already proved analytically for 2 < q ≤ 3: c1 R_s ≤ b_col ≤ C2 R_s with c1/C2 ≥ 0.8431, Λ_{R_s} ≥ 4.7897 and Λ_b ≥ 4.0391 > 9/4 ≥ γ²/4, where the bound of Du is about 2.12 at q = 7/3. This uses the local constant 11/2 of Theorem 9.4 of Imbert, Silvestre and Villani, whose proof they credit to Ji; with the older value 4.73 of Guillen and Silvestre, Λ_b − γ²/4 ≥ 1.9379. Corollary 4: for inverse-power-law potentials with q > 3/2 in two dimensions and q > 2 in three, the hypothesis |γ| ≤ 2√Λ_b of Theorem 1.2 of Imbert, Silvestre and Villani holds, and in the proof of their Theorem 1.1 for these potentials the floating-point step is replaced by a proof; in three dimensions Du's Lemma A.1 had already replaced it by an analytic proof (for 2 < q ≤ 3). Their Theorem 1.2, Proposition 7.11 and the other results used are cited from the preprint and not re-proved; the 2D constant 4 is proved; the 3D bound uses their Theorem 9.4 (proof credited by them to Ji) and also holds with 4.73; the hard-disc limit q = ∞ is not treated. Their Theorem 1.6 (global smooth solutions for very soft potentials in three dimensions) assumes the hypothesis; for 2 < q < 7/3 Theorem 2 supplies it, as does Du's Lemma A.1, and the other assumptions of that theorem were not re-examined. Not claimed: that the collision kernel itself is subordinate; optimal constants; anything about hard discs; a re-check of the proofs of Imbert, Silvestre and Villani (their statements are used as they appear in arXiv:2409.01183v1, and the published text was not compared with it directly); the other assumptions of their Theorem 1.6; a formal (proof-assistant) verification; priority. Computer-assisted proof: every certified number is an enclosure in ball (midpoint–radius interval) arithmetic with Arb (FLINT 3.6.0, through python-flint 0.9.0) at 96 or 128 bits; binary64 is used only to build grids, choose formula branches and seed searches, and each such use is followed by exact or interval checks. Written proofs of every analytic step are in the paper and PROOFS.md. verify.sh re-runs the certificates in a fresh folder and compares exit statuses, verdicts and certified numbers with the reference outputs; the release replay (verify.sh full, CPython 3.13.5 on macOS arm64) matched all five runs; the final revision changed text only (every program, run list and reference output is byte-identical to the replayed files), and verify.sh quick on the final package matched all four of its runs. Written with AI assistance; checked internally, including two rounds of AI-assisted adversarial review of the proofs and the code on 24 December 2026, the second returning PASS. Not peer reviewed; not formally verified in a proof assistant."
+authors:
+  - name: "Anonymous"
+version: "0.1.0-candidate"
+date-released: "2026-12-24"
+doi: "10.5281/zenodo.25594692"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25594692"
+    description: "This version"
+  - type: doi
+    value: "10.5281/zenodo.25594691"
+    description: "All versions (concept DOI)"
+repository-code: "https://github.com/ipitchford/boltzmann-fisher-information-power-laws-proved"
+url: "https://evidencepress.org/releases/boltzmann-fisher-information-power-laws-proved/"
+license:
+  - CC0-1.0
+  - MIT
+keywords:
+  - "Boltzmann equation"
+  - "Fisher information"
+  - "inverse-power-law potentials"
+  - "very soft potentials"
+  - "collision kernel"
+  - "subordination"
+  - "complete Bernstein functions"
+  - "Riesz kernel"
+  - "heat kernel on spheres"
+  - "computer-assisted proof"
+  - "ball arithmetic"
+  - "interval arithmetic"
+  - "Arb"
+preferred-citation:
+  type: article
+  title: "The Imbert–Silvestre–Villani condition for inverse-power-law collision kernels in dimensions two and three: a computer-assisted proof"
+  authors:
+    - name: "Anonymous"
+  year: 2026
+  doi: "10.5281/zenodo.25594692"
+  publisher:
+    name: "Zenodo"
+  notes: "Version 0.1.0-candidate; unrefereed"
